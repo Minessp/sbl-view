@@ -632,7 +632,8 @@ export class EquipmentView {
 
   private buildSwing(e: Extract<ResolvedEquipment, { kind: 'swing' }>) {
     const arms = [this.mesh(this.geo(padGeometry(1, 1, 1, 0.12)), this.mat('steel')), this.mesh(this.geo(padGeometry(1, 1, 1, 0.12)), this.mat('steel'))];
-    const X = 0.26;
+    // Braços por fora dos braços do sujeito (as mãos seguram pegadores pendurados neles).
+    const X = 0.36;
     for (const s of [-1, 1]) {
       const hub = this.mesh(this.geo(rod(0.06, 0.08, 24)), this.mat('chrome'));
       hub.rotation.z = Math.PI / 2;
@@ -645,7 +646,7 @@ export class EquipmentView {
       arms.forEach((m, i) => {
         const s = i === 0 ? -1 : 1;
         const p0 = new Vector3(r.pivot[0] + s * X, r.pivot[1] + 0.06, r.pivot[2]);
-        const p1 = new Vector3(r.end[0] + s * X * 0.85, r.end[1], r.end[2]);
+        const p1 = new Vector3(r.end[0] + s * X, r.end[1], r.end[2]);
         tB.copy(p1).sub(p0);
         const len = tB.length();
         m.position.copy(p0).addScaledVector(tB, 0.5);
@@ -687,9 +688,9 @@ export class EquipmentView {
       lever.quaternion.setFromUnitVectors(UP, tB.clone().normalize());
       lever.scale.set(0.05, L + 0.05, 0.035);
       orient(hub, [p0.x, p0.y, p0.z], [1, 0, 0]);
-      // Chifre de carga do outro lado do eixo, só por fora do braço (por dentro passa a torre da estação), com uma anilha.
+      // Chifre de carga do outro lado do eixo, por fora da torre da estação (que fica por fora do braço), com uma anilha.
       tB.normalize();
-      const hornAt: Vec3 = [p0.x - 0.11, p0.y - tB.y * 0.12, p0.z - tB.z * 0.12];
+      const hornAt: Vec3 = [p0.x - 0.19, p0.y - tB.y * 0.12, p0.z - tB.z * 0.12];
       orient(horn, hornAt, [1, 0, 0]);
       orient(plate, [hornAt[0] - 0.03, hornAt[1], hornAt[2]], [1, 0, 0]);
       tB.set(c0[0] - off, c0[1], c0[2]);

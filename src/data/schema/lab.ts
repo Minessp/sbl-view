@@ -15,8 +15,8 @@ export const LabVariation = z.object({
   /** Exercício da biblioteca (id do clipe). */
   exercise: z.string().regex(/^[a-z_]+$/),
   id: z.string().regex(/^[a-z_]+$/),
-  /** O que muda: pegada, inclinação do banco, altura da polia, posição dos pés. */
-  kind: z.enum(['grip', 'incline', 'pulley', 'feet']),
+  /** O que muda: pegada, inclinação do banco, altura da polia, posição dos pés, amplitude. */
+  kind: z.enum(['grip', 'incline', 'pulley', 'feet', 'range']),
   label: z.string(),
   options: z
     .array(

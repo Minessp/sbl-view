@@ -319,5 +319,63 @@
       "confidence": "especulativo",
       "note": "Hipótese mecânica pelo modelo; 4,2 cm (baixos) e 8,5 cm (altos) ao longo da plataforma."
     }
+  },
+  {
+    "exercise": "standing_calf_raise",
+    "id": "range",
+    "kind": "range",
+    "label": "Amplitude",
+    "options": [
+      {
+        "id": "long",
+        "label": "parcial alongada",
+        "patches": [
+          {
+            "path": "tracks.dof=ankle_dorsi.keys.1.deg",
+            "op": "set",
+            "value": -8
+          }
+        ]
+      },
+      {
+        "id": "full",
+        "label": "completa",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "short",
+        "label": "parcial encurtada",
+        "patches": [
+          {
+            "path": "tracks.dof=ankle_dorsi.keys.0.deg",
+            "op": "set",
+            "value": -8
+          }
+        ]
+      }
+    ],
+    "text": "A parcial alongada fica na metade de baixo (calcanhar abaixo do degrau até a linha dele), onde o gastrocnêmio está comprido; a encurtada, na metade de cima. No leg press a parcial alongada cresceu o gastrocnêmio medial mais que a completa e a encurtada (+15,2% contra +6,7% e +3,4%). Em pé, parciais alongadas depois da falha somaram crescimento à série completa, e em treinados a parcial alongada empatou com a completa mais parciais. A encurtada sozinha foi a que menos cresceu.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "kassiano2023"
+        },
+        {
+          "refId": "larsen2025_calf_pastfailure"
+        },
+        {
+          "refId": "larsen2025_calf_initial"
+        },
+        {
+          "refId": "goli2026_calf"
+        },
+        {
+          "refId": "kassiano2023_rom_review"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "Kassiano 2023: 42 mulheres não treinadas, leg press horizontal, 8 semanas. Larsen 2025 (dois estudos, em pé no Smith, não treinados e treinados) e Goli 2026 (em pé, volume igualado: empate). A encurtada só foi testada no leg press."
+    }
   }
 ]

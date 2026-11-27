@@ -11,9 +11,18 @@ import { GEAR_LIMIT, gearHits } from './gearContacts';
 
 const GEAR_ENFORCED = new Set<string>([
   'squat', 'front_squat', 'goblet_squat', 'deadlift', 'romanian_deadlift', 'bench_press', 'lat_pulldown', 'barbell_row', 'seated_cable_row',
-  'barbell_curl',
+  'barbell_curl', 'hack_squat', 'pendulum_squat', 'leg_press', 'bulgarian_split_squat', 'reverse_lunge', 'sissy_squat', 'reverse_nordic',
+  'leg_extension', 'reclined_leg_extension', 'standing_calf_raise',
 ]);
 const GEAR_EXCEPTIONS: Record<string, string> = {};
+// Pares em que a cápsula exagera a pele (conferidos de perto na folha): só esse par sai da conta, com o motivo.
+const SHOULDER_PAD = [/^trunk×pad\d$/, 'ombreira no trapézio: o domo da cápsula do tronco acusa ~5 cm a mais que a pele (`foco=ombro`)'] as const;
+const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
+  hack_squat: SHOULDER_PAD,
+  pendulum_squat: SHOULDER_PAD,
+  standing_calf_raise: SHOULDER_PAD,
+  leg_press: [/^pelvis×block0$/, 'glúteo no assento: com o quadril fletido a cápsula da pelve passa da pele (`foco=quadril`)'],
+};
 
 describe('atravessamento contra o equipamento desenhado', () => {
   it('nada passa do limite fora dos contatos declarados', () => {
@@ -29,6 +38,7 @@ describe('atravessamento contra o equipamento desenhado', () => {
         view.update(f, false);
         for (const h of gearHits(view, c, f)) {
           if (h.depthM <= GEAR_LIMIT[h.kind]) continue;
+          if (SOFT_PAIRS[ex.id]?.[0].test(`${h.a}×${h.b}`)) continue;
           const k = `${h.a}×${h.b}`;
           if ((worst.get(k)?.d ?? 0) < h.depthM) worst.set(k, { d: h.depthM, u: f.u });
         }

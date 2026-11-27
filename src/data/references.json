@@ -312,5 +312,37 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/29541130/",
     "verified": true,
     "note": "Resumo conferido: 18 homens, 8 semanas. Flexão ajustada à carga de 40% de 1RM do supino e supino a 40% deram ganho parecido de espessura do peitoral e do tríceps."
+  },
+  {
+    "id": "larsen2025_calf_pastfailure",
+    "citation": "Larsen S, Swinton PA, Sandberg NØ, et al. Resistance training beyond momentary failure: the effects of past-failure partials on muscle hypertrophy in the gastrocnemius. Frontiers in Psychology. 2025;16:1494323.",
+    "doi": "10.3389/fpsyg.2025.1494323",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39995432/",
+    "verified": true,
+    "note": "Resumo conferido: 23 homens não treinados, 10 semanas, panturrilha em pé no Smith, uma perna em cada condição. Parciais alongadas depois da falha: gastrocnêmio medial +9,6% contra +6,7% só até a falha (evidência forte, BF 13,3)."
+  },
+  {
+    "id": "larsen2025_calf_initial",
+    "citation": "Larsen S, Sandberg NØ, Schoenfeld BJ, et al. Resistance training beyond momentary failure: the effects of past-failure partials versus initial partials on calf muscle hypertrophy among a resistance-trained cohort. European Journal of Sport Science. 2025;25(9):e70030.",
+    "doi": "10.1002/ejsc.70030",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40850937/",
+    "verified": true,
+    "note": "Resumo conferido: 23 treinados, 8 semanas, panturrilha unilateral no Smith. Parcial alongada (até a dorsiflexão máxima) contra completa + parciais depois da falha: diferença a favor da parcial (+0,40 mm), incerta (BF 1,2); as duas cresceram de médio a grande."
+  },
+  {
+    "id": "goli2026_calf",
+    "citation": "Goli A, Attarieh P, Nunes JP, et al. Does performing partial repetitions beyond momentary failure enhance muscle hypertrophy in volume-load-equated calf-raise resistance training? International Journal of Exercise Science. 2026;19(4):4003.",
+    "doi": "10.70252/IJES2026403",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42006449/",
+    "verified": true,
+    "note": "Resumo conferido: 16 homens não treinados, 10 semanas, panturrilha em pé unilateral. Com volume-carga igualado, completa até a falha e metade das séries + parciais alongadas deram o mesmo (+8% cada); por série, as parciais renderam o dobro."
+  },
+  {
+    "id": "kassiano2023_rom_review",
+    "citation": "Kassiano W, Costa B, Nunes JP, et al. Which ROMs lead to Rome? A systematic review of the effects of range of motion on muscle hypertrophy. Journal of Strength and Conditioning Research. 2023;37(5):1135-1144.",
+    "doi": "10.1519/JSC.0000000000004415",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36662126/",
+    "verified": true,
+    "note": "Resumo conferido: revisão sistemática, 11 estudos. Completa e parcial no início da amplitude (músculo alongado) cresceram mais que a parcial no fim em vários músculos; recomenda combinar parcial alongada e completa."
   }
 ]

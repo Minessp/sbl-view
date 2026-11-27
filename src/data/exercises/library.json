@@ -268,8 +268,8 @@
     ],
     "length": {
       "emphasis": "alongado",
-      "text": "Com o joelho estendido o gastrocnêmio fica alongado também no joelho. Em 12 semanas, a panturrilha em pé cresceu muito mais o gastrocnêmio que a sentada (lateral +12,4% contra +1,7%; medial +9,2% contra +0,6%), com o sóleo igual nas duas. Descer o calcanhar abaixo do degrau usa a faixa alongada, que no leg press cresceu mais o gastrocnêmio que a amplitude completa.",
-      "source": [{ "refId": "kinoshita2023_calf" }, { "refId": "kassiano2023" }],
+      "text": "Com o joelho estendido o gastrocnêmio fica alongado também no joelho. Em 12 semanas, a panturrilha em pé cresceu muito mais o gastrocnêmio que a sentada (lateral +12,4% contra +1,7%; medial +9,2% contra +0,6%), com o sóleo igual nas duas. Descer o calcanhar abaixo do degrau usa a faixa alongada, que no leg press cresceu mais o gastrocnêmio que a amplitude completa; em pé, parciais alongadas somadas à série completa também cresceram mais. No Lab dá para comparar as três amplitudes.",
+      "source": [{ "refId": "kinoshita2023_calf" }, { "refId": "kassiano2023" }, { "refId": "larsen2025_calf_pastfailure" }],
       "confidence": "provavel",
       "note": "Kinoshita 2023: 14 não treinados, uma perna em cada condição. Kassiano 2023 foi no leg press horizontal; aqui vale por analogia."
     }
@@ -742,14 +742,17 @@
   },
   {
     "id": "sissy_squat",
-    "name": "Agachamento sissy",
+    "name": "Sissy Squat",
     "aliases": ["sissy squat", "agachamento sissy", "sissy"],
     "pattern": "agachamento",
     "equipment": ["peso_corporal"],
     "status": "hipotese",
     "summary": "Quadril estendido e calcanhares subindo; os joelhos vão à frente e o corpo inclina para trás numa linha só.",
     "how": {
-      "setup": ["Em pé, pés na largura do quadril, braços à frente para equilibrar.", "Quadril estendido do início ao fim."],
+      "setup": [
+        "Em pé ao lado de uma coluna do rack, uma mão segurando nela; a outra no peito (ou com uma anilha).",
+        "Pés na largura do quadril, quadril estendido do início ao fim."
+      ],
       "execution": [
         { "text": "Comece em pé, joelhos estendidos.", "u": 1 },
         { "text": "Suba os calcanhares e leve os joelhos à frente, corpo inclinando para trás numa linha.", "u": 0.5 },
@@ -783,7 +786,7 @@
     "status": "hipotese",
     "summary": "Ajoelhado, quadril estendido, inclinar o corpo inteiro para trás dobrando só os joelhos e voltar.",
     "how": {
-      "setup": ["Ajoelhado sobre um apoio macio, joelhos na largura do quadril.", "Tronco ereto, quadril estendido, mãos no peito."],
+      "setup": ["Ajoelhado sobre um apoio macio, joelhos na largura do quadril.", "Tronco ereto, quadril estendido, mãos na cintura."],
       "execution": [
         { "text": "Comece ajoelhado com o corpo reto.", "u": 1 },
         { "text": "Incline o corpo inteiro para trás dobrando só os joelhos.", "u": 0.5 },
