@@ -10,7 +10,7 @@
  *
  * Puro. Os parâmetros chegam do JSON (validados no teste pelo clipe gerado, que passa no schema `MotionClip`).
  */
-import type { Angle, Equipment, Load, MotionClip, Reach, Tempo } from '@/data/schema/motion';
+import type { Angle, DegKeys, Equipment, Load, MotionClip, Reach, Tempo } from '@/data/schema/motion';
 import { createSquatSolver } from '../exercises/squat';
 import type { EngineSkeleton } from '../kinematics/types';
 import type { Vec3 } from '../math/vec';
@@ -319,6 +319,8 @@ export interface RowParams {
   /** Inclinação do tronco (graus; + à frente) por u. */
   readonly pitch: Angle;
   readonly hipFlex: number;
+  /** Flexão lombar por u: parte da inclinação vai na coluna, porque a pelve girando no ísquio leva o quadril e mexe o joelho. */
+  readonly lean?: DegKeys;
   readonly halfWidth: number;
   readonly path: readonly {
     readonly u: number;
@@ -347,7 +349,7 @@ export function rowClip(p: RowParams): Base {
       pitch: p.pitch,
     },
     hold: { hip_flex: p.hipFlex, ...(side === 'r' ? LEFT_ARM_RELAXED : {}), ...p.hold },
-    tracks: [],
+    tracks: p.lean ? [{ dof: 'lumbar_flex', keys: p.lean }] : [],
     reach: [
       {
         limb: 'leg',
@@ -398,7 +400,7 @@ export interface SquatParams {
   readonly loadKg: number;
   /** Halter seguro no peito (goblet) em vez da barra. */
   readonly implement?: 'barbell' | 'dumbbell';
-  /** Braços só por FK pelo `hold` (apoio frontal): a barra segue as mãos. O IK com a mão colada no ombro não tem ramo estável. */
+  /** Braços só por FK pelo `hold` (apoio frontal): a barra fica no ombro (`bar`), as mãos só encostam. O IK com a mão colada no ombro não tem ramo estável. */
   readonly fkArms?: boolean;
   readonly hold?: Readonly<Record<string, number>>;
   readonly tempo: Tempo;
@@ -457,8 +459,12 @@ export function squatClip(p: SquatParams, ctx: MoldContext): Base {
           },
         ],
     // Goblet: as palmas aparam a cabeça de cima do halter, dedos meio fechados em volta dela.
-    ...(p.implement === 'dumbbell' ? { fingers: { r: 0.4, l: 0.4 } } : {}),
-    equipment: p.implement === 'dumbbell' ? [{ kind: 'dumbbell', hands: 'shared' }] : [{ kind: 'barbell', plates: p.plates }, { kind: 'station', id: 'power_rack' }],
+    // Apoio frontal: a barra assenta no ombro e os dedos ficam meio abertos junto dela (o punho para em 70° de extensão).
+    ...(p.implement === 'dumbbell' ? { fingers: { r: 0.4, l: 0.4 } } : p.fkArms ? { fingers: { r: 0.7, l: 0.7 } } : {}),
+    equipment:
+      p.implement === 'dumbbell'
+        ? [{ kind: 'dumbbell', hands: 'shared' }]
+        : [{ kind: 'barbell', plates: p.plates, ...(p.fkArms ? { on: p.bar } : {}) }, { kind: 'station', id: 'power_rack' }],
     load: { kind: 'gravity' },
     tempo: p.tempo,
     view: p.view,

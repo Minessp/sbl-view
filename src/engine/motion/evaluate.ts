@@ -14,6 +14,7 @@ import {
   cross,
   DEG,
   distance,
+  dot,
   length,
   lerp,
   mirrorX,
@@ -167,7 +168,7 @@ export function compileClip(clip: MotionClip, sk: EngineSkeleton, masses: readon
     };
   };
   const g = clip.grip ?? defaultGrip(sk);
-  const hasBar = clip.equipment.some((e) => e.kind === 'barbell' || (e.kind === 'cable' && e.handle === 'bar' && !e.mirror));
+  const hasBar = clip.equipment.some((e) => (e.kind === 'barbell' && !e.on) || (e.kind === 'cable' && e.handle === 'bar' && !e.mirror));
   const supinated = (s: 'r' | 'l') => (hold[`forearm_pro_${s}`] ?? 0) < 80;
   return {
     clip,
@@ -372,6 +373,49 @@ function plumbTarget(c: CompiledClip, pose: Pose, side: 'r' | 'l', shoulder: Vec
   return [shoulder[0], y, z];
 }
 
+/**
+ * Eixo do joelho com o pé parado: a perna gira em torno da linha quadril–tornozelo até o joelho chegar ao plano vertical da
+ * linha do pé (sobre o 2º dedo). O eixo do pé puro deixava a perna num plano vertical e o joelho caía para dentro.
+ */
+const KNEE_TWIST_DEG = 15;
+function kneeOverFoot(hip: Vec3, ankle: Vec3, thigh: number, shank: number, foot: Quat): Vec3 {
+  const axis = rotate(foot, [1, 0, 0]);
+  const toe = rotate(foot, [0, 0, 1]);
+  const fwd = normalize([toe[0], 0, toe[2]]);
+  const n: Vec3 = [fwd[2], 0, -fwd[0]];
+  const ha = sub(ankle, hip);
+  const d = length(ha);
+  if (d < 1e-6) return axis;
+  const e = scale(ha, 1 / d);
+  const a = (d * d + thigh * thigh - shank * shank) / (2 * d);
+  const r = Math.sqrt(Math.max(0, thigh * thigh - a * a));
+  // Perna quase reta: o plano da dobra some e a rotação da coxa sai do eixo do pé.
+  const w = smoothstep(0.02, 0.08, r);
+  const ax = sub(axis, scale(e, dot(axis, e)));
+  if (w <= 0 || length(ax) < 1e-6) return axis;
+  // Giro θ a partir do plano que o eixo do pé daria (e1 = joelho nesse plano, à frente).
+  let e1 = normalize(cross(e, normalize(ax)));
+  if (dot(e1, fwd) < 0) e1 = scale(e1, -1);
+  const e2 = cross(e, e1);
+  // n·(centro + r(cos θ e1 + sen θ e2) − tornozelo) = 0, a solução mais perto de θ = 0; sem solução, o ponto mais perto.
+  const k0 = dot(n, sub(add(hip, scale(e, a)), ankle));
+  const al = dot(n, e1),
+    be = dot(n, e2);
+  const rho = Math.hypot(al, be);
+  if (rho < 1e-9) return axis;
+  const phi = Math.atan2(be, al);
+  const ac = Math.acos(Math.max(-1, Math.min(1, -k0 / (r * rho))));
+  const wrap = (t: number) => Math.atan2(Math.sin(t), Math.cos(t));
+  const [t1, t2] = [wrap(phi + ac), wrap(phi - ac)];
+  const want = Math.abs(t1) <= Math.abs(t2) ? t1 : t2;
+  // O joelho não gira: o giro passa para o pé (adução), então fica limitado a KNEE_TWIST_DEG, sem quina (tanh).
+  const cap = KNEE_TWIST_DEG * DEG;
+  const t = w * cap * Math.tanh(want / cap);
+  const knee = add(scale(e1, Math.cos(t)), scale(e2, Math.sin(t)));
+  const h = normalize(cross(knee, e));
+  return dot(h, axis) < 0 ? scale(h, -1) : h;
+}
+
 /** Pé plantado sem alvo: ponta e abertura no chão, tiradas do quadro de joelhos mais estendidos (fica parado na repetição). */
 interface PlantedFoot {
   readonly tip: Vec3;
@@ -493,7 +537,11 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
       pose = fk();
     }
     for (let it = 0; it < (held.length ? 4 : 0); it++) {
-      for (const h of held) Object.assign(rad, solveTwoBone(h.chain, pose, h.foot.jointOffset, h.ankle, h.pole, rad, rotate(h.ref.q, [1, 0, 0])).angles);
+      for (const h of held) {
+        const hip = must(pose.world, `thigh_${h.side}`, 'segmento').position;
+        const hinge = kneeOverFoot(hip, h.ankle, length(h.chain.mid.jointOffset), length(h.foot.jointOffset), h.ref.q);
+        Object.assign(rad, solveTwoBone(h.chain, pose, h.foot.jointOffset, h.ankle, h.pole, rad, hinge).angles);
+      }
       pose = fk();
       for (const h of held) Object.assign(rad, anglesFromRotation(h.foot, quatMul(quatConj(must(pose.world, `shank_${h.side}`, 'segmento').rotation), h.ref.q)));
       pose = fk();
@@ -572,16 +620,18 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
   const sk = c.sk;
   const handAxis = (side: 'r' | 'l') => rotate(must(pose.world, `hand_${side}`, 'segmento').rotation, [1, 0, 0]);
   switch (eq.kind) {
-    case 'barbell':
+    case 'barbell': {
+      const on = eq.on && localOf(sk, 'trunk', eq.on, 'r').local;
       return [
         {
           kind: 'barbell',
-          center: lerp(grips.r, grips.l, 0.5),
-          axis: normalize(sub(grips.l, grips.r)),
+          center: on ? pointToWorld(pose, 'trunk', on) : lerp(grips.r, grips.l, 0.5),
+          axis: on ? rotate(must(pose.world, 'trunk', 'segmento').rotation, [1, 0, 0]) : normalize(sub(grips.l, grips.r)),
           plates: eq.plates,
           bar: eq.bar ?? (eq.plates > 0 ? 'olympic' : 'curl'),
         },
       ];
+    }
     case 'rail':
       return [{ kind: 'rail', from: eq.from, to: eq.to, gauge: eq.gauge }];
     case 'swing': {

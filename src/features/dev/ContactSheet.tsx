@@ -3,7 +3,7 @@
  * 1 × vista lateral e 3/4) com o corpo e o equipamento de verdade (mesmos materiais do palco), o id, os graus
  * principais, o erro das restrições e o atravessamento medido (`engine/motion/collide.ts` e, contra a malha desenhada,
  * `scene/motion/gearContacts.ts`). `&ids=a,b,c` empilha várias.
- * `&estacao=power_rack,...` e `&halter=hex` (prévias sem mexer no clipe), `&tema=claro`, `&foco=mao` (perto da mão direita), `&dedos=0..1` (força o fechamento das mãos), `&pele=vidro|nao`, `&lod=lo|mid|hi|ultra` (padrão mid).
+ * `&estacao=power_rack,...` e `&halter=hex` (prévias sem mexer no clipe), `&tema=claro`, `&foco=mao` (perto da mão direita), `&foco=braco` (cotovelo direito), `&vista=frente` (frente e cima), `&dedos=0..1` (força o fechamento das mãos), `&pele=vidro|nao`, `&lod=lo|mid|hi|ultra` (padrão mid).
  * Quando termina de desenhar, `<html data-sheet="ready">` (para o script de captura, que fica fora do repositório).
  * Texto fora do i18n: é ferramenta.
  */
@@ -12,6 +12,7 @@ import { Color, Mesh, SRGBColorSpace, MeshBasicMaterial, PerspectiveCamera, Plan
 import { muscleDefs } from '@/data';
 import { penetrations } from '@/engine/motion/collide';
 import { evaluateClip, type CompiledClip } from '@/engine/motion/evaluate';
+import { jointPosition } from '@/engine/kinematics/fk';
 import type { Vec3 } from '@/engine/math/vec';
 import { fitDistance, orbitPosition } from '@/features/atlas/explorer/orbit';
 import { clipEntries, compiledClip, compileLoose, expandEntry } from '@/features/library/motion';
@@ -30,6 +31,7 @@ const US = [0, 0.2, 0.4, 0.6, 0.8, 1] as const;
 const q = new URLSearchParams(location.search);
 const ids = (q.get('ids') ?? q.get('id') ?? '').split(',').filter(Boolean);
 const hand = q.get('foco') === 'mao';
+const arm = q.get('foco') === 'braco';
 // `&dedos=0..1`: força quanto as mãos fecham (comparar aberta e fechada).
 const fingers = q.has('dedos') ? Number(q.get('dedos')) : null;
 // `&estacao=power_rack,flat_bench`: põe estações no clipe só aqui (prévia antes de ir para clips.json).
@@ -51,6 +53,11 @@ const VIEWS = hand
   ? [
       { name: 'mão, por fora', yaw: -0.75, pitch: 0.45 },
       { name: 'mão, por dentro', yaw: 0.8, pitch: -0.25 },
+    ]
+  : q.get('vista') === 'frente'
+  ? [
+      { name: 'frente', yaw: 0, pitch: 0.08 },
+      { name: 'cima', yaw: 0, pitch: 1.35 },
     ]
   : [
       // Lado um pouco de frente: de perfil puro as anilhas tapam o tronco nos exercícios com barra.
@@ -133,8 +140,8 @@ export default function ContactSheet() {
             const hits = [...penetrations(f, c), ...gearHits(gear, c, f, 0.01)].sort((a, b) => b.depthM - a.depthM);
             const worst = hits[0];
             VIEWS.forEach((v, vi) => {
-              const target: Vec3 = hand ? f.grips.r : box.center;
-              const dist = hand ? 0.42 : fitDistance(box.size, v.yaw, CELL.w / CELL.h, 1.08);
+              const target: Vec3 = hand ? f.grips.r : arm ? jointPosition(f.pose, 'forearm_r') : box.center;
+              const dist = hand ? 0.42 : arm ? 0.95 : fitDistance(box.size, v.yaw, CELL.w / CELL.h, 1.08);
               const p = orbitPosition({ yaw: v.yaw, pitch: v.pitch, dist, target });
               cam.position.set(p[0], p[1], p[2]);
               cam.lookAt(target[0], target[1], target[2]);

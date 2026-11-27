@@ -169,7 +169,7 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
   #define FORE_R ${h.fore[0]}
   #define FORE_L ${h.fore[1]}
   const vec3 WRIST_R = ${v(h.wrist)};
-  const float ELBOW_Y = ${f(h.elbowY)};
+  const vec3 ELBOW_R = ${v(h.elbow)};
   attribute vec4 skinIndex;
   attribute vec4 skinWeight;
   attribute float aSlot;
@@ -197,13 +197,20 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
   varying vec4 vS1;
   varying float vSlot;
   ${GRIP_GLSL}
-  // Pronação repartida: o termo do antebraço gira em Y pelo punho, de 0 no cotovelo à pronação inteira no punho (a mão
-  // leva a pronação toda; sem isto a pele do punho torcia num ponto só e rasgava).
-  mat4 twist(float y, vec3 w, float a) {
-    float t = a * clamp((ELBOW_Y - y) / (ELBOW_Y - w.y), 0.0, 1.0);
-    float c = cos(t), s = sin(t);
-    vec3 o = w - vec3(c * w.x + s * w.z, w.y, -s * w.x + c * w.z);
-    return mat4(c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, s, 0.0, c, 0.0, o, 1.0);
+  // Pronação repartida: o termo do antebraço gira de 0 no cotovelo à pronação inteira no punho (a mão leva a pronação
+  // toda), concentrado perto do punho: linear, os ventres perto do cotovelo espiralavam. Eixo pelo punho na direção do
+  // antebraço: só na vertical, o meio do antebraço (fora dela) entortava em arco.
+  mat4 twist(float y, vec3 w, vec3 e, float a) {
+    float k = clamp((e.y - y) / (e.y - w.y), 0.0, 1.0);
+    float t = a * k * k;
+    // Perto do punho o eixo vira o da mão (vertical): vértices com peso na mão giram em volta dele e a pele acompanha.
+    vec3 d = normalize(mix(normalize(e - w), vec3(0.0, 1.0, 0.0), smoothstep(0.5, 1.0, k)));
+    float c = cos(t), s = sin(t), q = 1.0 - c;
+    mat3 R = mat3(c + d.x * d.x * q, d.y * d.x * q + d.z * s, d.z * d.x * q - d.y * s,
+                  d.x * d.y * q - d.z * s, c + d.y * d.y * q, d.z * d.y * q + d.x * s,
+                  d.x * d.z * q + d.y * s, d.y * d.z * q - d.x * s, c + d.z * d.z * q);
+    vec3 o = w - R * w;
+    return mat4(vec4(R[0], 0.0), vec4(R[1], 0.0), vec4(R[2], 0.0), vec4(o, 1.0));
   }
 
   void main() {
@@ -228,8 +235,8 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
     #if FORE_R >= 0
     float fr = dot(skinWeight, vec4(equal(skinIndex, vec4(float(FORE_R)))));
     float fl = dot(skinWeight, vec4(equal(skinIndex, vec4(float(FORE_L)))));
-    if (fr > 0.0 && uTwist.x != 0.0) M += uJoints[FORE_R] * (twist(pos.y, WRIST_R, uTwist.x) - mat4(1.0)) * fr;
-    if (fl > 0.0 && uTwist.y != 0.0) M += uJoints[FORE_L] * (twist(pos.y, WRIST_R * vec3(-1.0, 1.0, 1.0), uTwist.y) - mat4(1.0)) * fl;
+    if (fr > 0.0 && uTwist.x != 0.0) M += uJoints[FORE_R] * (twist(pos.y, WRIST_R, ELBOW_R, uTwist.x) - mat4(1.0)) * fr;
+    if (fl > 0.0 && uTwist.y != 0.0) M += uJoints[FORE_L] * (twist(pos.y, WRIST_R * vec3(-1.0, 1.0, 1.0), ELBOW_R * vec3(-1.0, 1.0, 1.0), uTwist.y) - mat4(1.0)) * fl;
     #endif
     float u = (aSlot + 0.5) / uStateW;
     vS0 = texture2D(uState, vec2(u, 0.25));
@@ -475,9 +482,9 @@ export interface HandJoints {
   readonly hand: readonly [number, number];
   /** Índices de `forearm_r`, `forearm_l`. */
   readonly fore: readonly [number, number];
-  /** Centro do punho direito e altura do cotovelo na ligação (o esquerdo é o espelho em X). */
+  /** Centros do punho e do cotovelo direitos na ligação (o esquerdo é o espelho em X). */
   readonly wrist: readonly [number, number, number];
-  readonly elbowY: number;
+  readonly elbow: readonly [number, number, number];
 }
 
 export interface BodyMaterialOptions {

@@ -52,6 +52,9 @@ export interface LayerControl {
 }
 
 const BODY_HEIGHT = 1.75;
+/** Cotovelo na ligação; sem a junta, 26 cm acima do punho. */
+const elbowOf = (e: readonly number[] | undefined, w: readonly number[]): [number, number, number] =>
+  e ? [e[0] ?? 0, e[1] ?? 0, e[2] ?? 0] : [w[0] ?? 0, (w[1] ?? 0) + 0.26, w[2] ?? 0];
 const VIEWPORT = new Vector4();
 const CENTER = new Vector3();
 const EYE = new Vector3();
@@ -137,7 +140,7 @@ export class BodyInstance {
       hand: [at('hand_r'), at('hand_l')],
       fore: [at('forearm_r'), at('forearm_l')],
       wrist: [wrist[0], wrist[1], wrist[2]],
-      elbowY: this.bind.get('forearm_r')?.[1] ?? wrist[1] + 0.26,
+      elbow: elbowOf(this.bind.get('forearm_r'), wrist),
     };
     this.layers = Object.fromEntries(LAYERS.map((l) => [l, mk(l)])) as Record<BodyLayer, BodyUniforms>;
     const mat = (l: BodyLayer, pick: boolean) =>

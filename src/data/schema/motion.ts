@@ -121,12 +121,15 @@ export type StationId = z.infer<typeof StationId>;
 export const Equipment = z.discriminatedUnion('kind', [
   /**
    * Barra entre as duas pegadas. `bar`: olímpica (2,2 m, mangas e anilhas; padrão com anilhas), curta (barra fixa de
-   * rosca, padrão sem anilhas) ou fixa (barra de pegada da estação de barra fixa, com montantes até o chão).
+   * rosca, padrão sem anilhas) ou fixa (barra de pegada da estação de barra fixa, com montantes até o chão). `on`: barra
+   * apoiada no tronco (ponto na pose neutra), não nas mãos; a pronação não gira pela barra (apoio frontal: o punho não
+   * chega à extensão que a mão ao longo da barra pediria).
    */
   z.object({
     kind: z.literal('barbell'),
     plates: z.number().int().min(0).max(4),
     bar: z.enum(['olympic', 'curl', 'fixed']).optional(),
+    on: Vec3.optional(),
   }),
   /**
    * Halter em cada mão, só na direita (`hands: 'r'`) ou um só nas duas (`shared`: em pé, as palmas sob a cabeça de cima,
