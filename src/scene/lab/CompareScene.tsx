@@ -115,6 +115,7 @@ function CompareBody({ spec, model, main }: { spec: CompareSpec; model: BodyMode
       frame.current = f;
       body.setPose(clip.sk, dir.pose(clip.sk, f.deg, f.root) ?? f.pose);
       body.setGrip(f.fingers.r, f.fingers.l);
+      body.setToes(f.toes.r, f.toes.l);
       const base = rest.current;
       if (base) {
         body.fill('strain', 0);

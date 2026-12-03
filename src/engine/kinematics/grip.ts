@@ -127,3 +127,6 @@ export function gripBend(p: Vec3, g: number, hand: HandSpec | GripRig): Vec3 {
   if (m <= 0) return q;
   return add(rig.thumb.base, rotateAxis(sub(q, rig.thumb.base), rig.thumb.axis, rig.thumb.angle * g * m));
 }
+
+/** Da ponta dos dedos do pé (`foot.tip`) à linha das cabeças dos metatarsos, no 2º dedo (m, corpo de 1,75 m; malha óssea `hi`). */
+export const TOE_LENGTH = 0.0675;

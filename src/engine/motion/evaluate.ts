@@ -7,6 +7,7 @@ import { MIDFOOT_AHEAD_OF_ANKLE } from '../exercises/squat';
 import { forwardKinematics, pointToWorld } from '../kinematics/fk';
 import { mirrorId } from '../kinematics/skeleton';
 import type { EngineSkeleton, Pose } from '../kinematics/types';
+import { TOE_LENGTH } from '../kinematics/grip';
 import { must } from '../math/arr';
 import {
   add,
@@ -235,6 +236,7 @@ export type ResolvedEquipment =
       readonly axis: Vec3;
       readonly plates: number;
       readonly bar: 'olympic' | 'curl' | 'fixed';
+      readonly pad: boolean;
     }
   | { readonly kind: 'rail'; readonly from: Vec3; readonly to: Vec3; readonly gauge: number }
   | { readonly kind: 'swing'; readonly pivot: Vec3; readonly end: Vec3 }
@@ -280,6 +282,10 @@ export interface MotionFrame {
   readonly grips: Readonly<Record<'r' | 'l', Vec3>>;
   /** Quanto cada mão fecha (0 espalmada … 1 fechada). */
   readonly fingers: Readonly<Record<'r' | 'l', number>>;
+  /** Dobra dos dedos do pé (rad; + = extensão) para seguirem no apoio (alvo `ball` com `flat`). */
+  readonly toes: Readonly<Record<'r' | 'l', number>>;
+  /** Onde cada pé com alvo `ball` apoia (mundo): a ponta ou, com `flat`, a cabeça dos metatarsos. */
+  readonly balls: Readonly<Partial<Record<'r' | 'l', Vec3>>>;
   readonly equipment: readonly ResolvedEquipment[];
   /** Ponto de aplicação e direção (unitária) da carga. */
   readonly load: { readonly point: Vec3; readonly dir: Vec3 } | null;
@@ -462,6 +468,7 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
   const feet: {
     side: 'r' | 'l';
     ball: Vec3;
+    local: Vec3;
     q: Quat;
     hinge: Vec3;
     chain: TwoBoneChain;
@@ -477,21 +484,21 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
       // Abertura: + = ponta do pé para fora (direito para −X, esquerdo para +X).
       const yawQ = quatFromAxisAngle([0, 1, 0], side === 'r' ? -yaw : yaw);
       const q = quatMul(yawQ, pitchQ);
-      const foot = must(sk.byId, `foot_${side}`, 'segmento');
       const pt = r.ball ? placeAt(r.ball, u) : [0, 0, 0] as Vec3;
       const ball = side === 'l' ? mirrorX(pt) : pt;
+      const local = ballLocal(sk, side, tg.flat !== undefined);
       feet.push({
         side,
         ball,
+        local,
         q,
         hinge: rotate(yawQ, [1, 0, 0]),
         chain: r.chains[side],
-        ankle: sub(ball, rotate(q, foot.tip)),
+        ankle: sub(ball, rotate(q, local)),
         pole: side === 'l' ? mirrorX(r.spec.pole) : r.spec.pole,
       });
     }
   }
-  const tipOf = (side: 'r' | 'l') => must(sk.byId, `foot_${side}`, 'segmento').tip;
   for (let it = 0; it < (feet.length ? 4 : 0); it++) {
     for (const f of feet) {
       const res = solveTwoBone(f.chain, pose, must(sk.byId, `foot_${f.side}`, 'segmento').jointOffset, f.ankle, f.pole, rad, f.hinge);
@@ -503,9 +510,9 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
       Object.assign(rad, anglesFromRotation(must(sk.byId, `foot_${f.side}`, 'segmento'), quatMul(quatConj(shank.rotation), f.q)));
     }
     pose = fk();
-    for (const f of feet) f.ankle = add(f.ankle, sub(f.ball, pointToWorld(pose, `foot_${f.side}`, tipOf(f.side))));
+    for (const f of feet) f.ankle = add(f.ankle, sub(f.ball, pointToWorld(pose, `foot_${f.side}`, f.local)));
   }
-  for (const f of feet) error = Math.max(error, distance(pointToWorld(pose, `foot_${f.side}`, tipOf(f.side)), f.ball));
+  for (const f of feet) error = Math.max(error, distance(pointToWorld(pose, `foot_${f.side}`, f.local), f.ball));
 
   // ---- Pés plantados sem alvo: a planta assenta no chão (sem rolar com a abdução). A ponta aponta para onde apontaria com a
   // perna estendida (quadril e joelho a 0): com o quadril fletido a mesma rotação não gira mais em torno da vertical, e a
@@ -629,6 +636,7 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
           axis: on ? rotate(must(pose.world, 'trunk', 'segmento').rotation, [1, 0, 0]) : normalize(sub(grips.l, grips.r)),
           plates: eq.plates,
           bar: eq.bar ?? (eq.plates > 0 ? 'olympic' : 'curl'),
+          pad: eq.pad ?? false,
         },
       ];
     }
@@ -770,11 +778,45 @@ export function evaluateClip(c: CompiledClip, u: number): MotionFrame {
     root: fr.root,
     grips: fr.grips,
     fingers: c.fingers,
+    toes: toesOf(c, u),
+    balls: ballsOf(c, fr.pose),
     equipment,
     load: loadOf(c, u, fr, equipment),
     contacts: contactsOf(c.sk, fr.pose),
     error: fr.error,
   };
+}
+
+function ballsOf(c: CompiledClip, pose: Pose): Partial<Record<'r' | 'l', Vec3>> {
+  const out: Partial<Record<'r' | 'l', Vec3>> = {};
+  for (const r of c.legs) {
+    const tg = r.spec.target;
+    if (tg.kind !== 'ball') continue;
+    for (const s of r.sides) out[s] = pointToWorld(pose, `foot_${s}`, ballLocal(c.sk, s, tg.flat !== undefined));
+  }
+  return out;
+}
+
+/** Pé que passa da inclinação em que a sola assenta (`flat`): os dedos ficam no apoio e a junta da base estende. */
+function toesOf(c: CompiledClip, u: number): Record<'r' | 'l', number> {
+  const t = { r: 0, l: 0 };
+  for (const r of c.legs) {
+    const tg = r.spec.target;
+    if (tg.kind !== 'ball' || tg.flat === undefined || !r.pitch) continue;
+    // Flexão dos dedos até 35° (calcanhar abaixo do apoio), extensão até 60°.
+    const a = Math.min(60, Math.max(-35, evalCurve(r.pitch, u) - tg.flat)) * DEG;
+    for (const s of r.sides) t[s] = a;
+  }
+  return t;
+}
+
+/**
+ * Ponto do pé que vai ao alvo `ball`, no frame do pé: a ponta dos dedos ou, com `flat`, a cabeça dos metatarsos, onde o
+ * pé gira sobre a borda do apoio e os dedos dobram.
+ */
+export function ballLocal(sk: EngineSkeleton, side: 'r' | 'l', flat: boolean): Vec3 {
+  const tip = must(sk.byId, `foot_${side}`, 'segmento').tip;
+  return flat ? add(tip, [0, 0, -TOE_LENGTH * (sk.stature / 1.75)]) : tip;
 }
 
 function loadOf(c: CompiledClip, u: number, fr: ReturnType<typeof solveFrame>, eq: readonly ResolvedEquipment[]): MotionFrame['load'] {

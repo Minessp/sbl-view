@@ -405,7 +405,6 @@ describe('clipes de movimento', () => {
   // Suavidade em 97 amostras: a velocidade angular de cada segmento (mundo) não salta entre amostras vizinhas. Pega o
   // microtravamento que o teste de estalo deixa passar (braço que para de repente, joelho que trava reto).
   const SMOOTH_EXCEPTIONS: Record<string, string> = {
-    tibialis_raise: 'o alvo da ponta do pé passa do alcance: o joelho trava reto em u 0,70 (clipe a refazer pelo dossiê)',
     low_to_high_cable_fly: 'o caminho da pegada passa do alcance no fim: o cotovelo chega reto e para em u 0,93 (clipe a refazer)',
     deadlift: 'equilíbrio: o tornozelo oscila 0,6° quando a barra passa do joelho (u 0,41)',
   };

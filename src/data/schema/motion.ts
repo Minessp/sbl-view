@@ -68,7 +68,8 @@ export const ReachTarget = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('attach'), segment: z.string(), point: Vec3 }),
   z.object({ kind: z.literal('hang'), out: z.number().min(0).max(0.3).optional() }),
   z.object({ kind: z.literal('plumb'), ahead: z.number().optional() }),
-  z.object({ kind: z.literal('ball'), point: Place, pitch: Angle.optional(), yaw: Angle.optional() }),
+  /** `flat`: inclinação do pé (graus) em que a sola assenta no apoio; fora dela os dedos dobram e ficam nele. */
+  z.object({ kind: z.literal('ball'), point: Place, pitch: Angle.optional(), yaw: Angle.optional(), flat: z.number().optional() }),
 ]);
 export type ReachTarget = z.infer<typeof ReachTarget>;
 
@@ -130,6 +131,8 @@ export const Equipment = z.discriminatedUnion('kind', [
     plates: z.number().int().min(0).max(4),
     bar: z.enum(['olympic', 'curl', 'fixed']).optional(),
     on: Vec3.optional(),
+    /** Espuma no meio da barra (elevação pélvica): a barra apoia no quadril sem marcar o osso. */
+    pad: z.boolean().optional(),
   }),
   /**
    * Halter em cada mão, só na direita (`hands: 'r'`) ou um só nas duas (`shared`: em pé, as palmas sob a cabeça de cima,

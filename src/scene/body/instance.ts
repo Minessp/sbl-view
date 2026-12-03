@@ -72,6 +72,8 @@ export class BodyInstance {
   readonly grip = { value: new Vector2(0, 0) };
   /** Pronação repartida no antebraço: direita (x), esquerda (y), rad. */
   readonly twist = { value: new Vector2(0, 0) };
+  /** Extensão dos dedos do pé: direito (x), esquerdo (y), rad. */
+  readonly toe = { value: new Vector2(0, 0) };
   readonly layers: Readonly<Record<BodyLayer, BodyUniforms>>;
   private readonly state: Float32Array;
   private readonly texture: DataTexture;
@@ -133,12 +135,14 @@ export class BodyInstance {
       uGlass: this.glass,
       uGrip: this.grip,
       uTwist: this.twist,
+      uToe: this.toe,
     });
     const at = (id: string) => model.jointIds.indexOf(id);
     const wrist = this.bind.get('hand_r') ?? [0, 0, 0];
     const hands: HandJoints = {
       hand: [at('hand_r'), at('hand_l')],
       fore: [at('forearm_r'), at('forearm_l')],
+      foot: [at('foot_r'), at('foot_l')],
       wrist: [wrist[0], wrist[1], wrist[2]],
       elbow: elbowOf(this.bind.get('forearm_r'), wrist),
     };
@@ -359,6 +363,11 @@ export class BodyInstance {
     this.grip.value.set(r, l);
   }
 
+  /** Extensão dos dedos do pé (rad). */
+  setToes(r: number, l: number) {
+    this.toe.value.set(r, l);
+  }
+
   /** Vidro no lugar do pontilhado (opacidade abaixo de 1). */
   setGlass(on: boolean) {
     this.glass.value = on ? 1 : 0;
@@ -498,6 +507,7 @@ export class BodyInstance {
     }
     this.lens.value.set(0, 0, 0);
     this.grip.value.set(0, 0);
+    this.toe.value.set(0, 0);
     this.grow.value = 9;
     this.setGlass(false);
   }

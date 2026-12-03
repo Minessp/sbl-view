@@ -152,6 +152,7 @@ export class EquipmentView {
     if (e.bar === 'olympic') {
       // Eixo de 28 mm: centro liso, recartilhado onde as mãos pegam, colar interno, manga de 50 mm.
       this.mesh(this.geo(rod(0.014, 0.42)), chrome, g);
+      if (e.pad) this.mesh(this.geo(rod(0.045, 0.4, 28)), this.mat('pad'), g);
       for (const s of [-1, 1]) {
         // Recartilhado de 0,215 a 0,645 m do centro, com a marca lisa de 81 cm (1,2 cm) no meio.
         for (const [a, b] of [

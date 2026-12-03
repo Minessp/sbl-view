@@ -28,8 +28,8 @@ const WORLDS: readonly { mode: Mode; href: string; name: string; body: string; s
 const N = WORLDS.length;
 /** Faixa aberta vale OPEN fechadas. */
 const OPEN = 3;
-/** Em movimento, o agachamento (o Lab é dele); parado, o sissy, sem equipamento que cubra as faixas. */
-const CLIP: Record<Mode, string> = { atlas: 'sissy_squat', library: 'squat', lab: 'squat', training: 'sissy_squat' };
+/** Em movimento, o agachamento (o Lab é dele); parado, o goblet: só um halter, nada que cubra as faixas. */
+const CLIP: Record<Mode, string> = { atlas: 'goblet_squat', library: 'squat', lab: 'squat', training: 'goblet_squat' };
 /** Semana de exemplo do Treino: os quatro exercícios do "Ao vivo", 5 séries 2 vezes por semana, só o alvo conta. */
 const SAMPLE = ['squat', 'romanian_deadlift', 'bayesian_curl', 'lat_pulldown'];
 const SETS = 10;

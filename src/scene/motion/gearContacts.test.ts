@@ -12,16 +12,20 @@ import { GEAR_LIMIT, gearHits } from './gearContacts';
 const GEAR_ENFORCED = new Set<string>([
   'squat', 'front_squat', 'goblet_squat', 'deadlift', 'romanian_deadlift', 'bench_press', 'lat_pulldown', 'barbell_row', 'seated_cable_row',
   'barbell_curl', 'hack_squat', 'pendulum_squat', 'leg_press', 'bulgarian_split_squat', 'reverse_lunge', 'sissy_squat', 'reverse_nordic',
-  'leg_extension', 'reclined_leg_extension', 'standing_calf_raise',
+  'leg_extension', 'reclined_leg_extension', 'standing_calf_raise', 'seated_calf_raise', 'leg_press_calf_raise', 'tibialis_raise',
+  'seated_leg_curl', 'lying_leg_curl', 'seated_hip_abduction', 'leaned_hip_abduction', 'seated_hip_adduction', 'hip_thrust', 'back_extension',
+  'nordic_curl', 'stiff_leg_deadlift',
 ]);
 const GEAR_EXCEPTIONS: Record<string, string> = {};
 // Pares em que a cápsula exagera a pele (conferidos de perto na folha): só esse par sai da conta, com o motivo.
 const SHOULDER_PAD = [/^trunk×pad\d$/, 'ombreira no trapézio: o domo da cápsula do tronco acusa ~5 cm a mais que a pele (`foco=ombro`)'] as const;
+const LEG_PRESS_SEAT = [/^pelvis×block0$/, 'glúteo no assento: com o quadril fletido a cápsula da pelve passa da pele (`foco=quadril`)'] as const;
 const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
   hack_squat: SHOULDER_PAD,
   pendulum_squat: SHOULDER_PAD,
   standing_calf_raise: SHOULDER_PAD,
-  leg_press: [/^pelvis×block0$/, 'glúteo no assento: com o quadril fletido a cápsula da pelve passa da pele (`foco=quadril`)'],
+  leg_press: LEG_PRESS_SEAT,
+  leg_press_calf_raise: LEG_PRESS_SEAT,
 };
 
 describe('atravessamento contra o equipamento desenhado', () => {

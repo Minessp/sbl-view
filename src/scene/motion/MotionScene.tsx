@@ -265,6 +265,7 @@ export function PlayerBody({ main = false, hud: withHud = main }: { main?: boole
       }
       body.setPose(clip.sk, pose);
       body.setGrip(f.fingers.r, f.fingers.l);
+      body.setToes(f.toes.r, f.toes.l);
       const base = rest.current;
       if (base) {
         body.fill('strain', 0);

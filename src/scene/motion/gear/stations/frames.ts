@@ -142,7 +142,7 @@ export const hyperBench: StationBuilder = ({ frames, kit }) => {
   if (shank) {
     const up = normalize(sub(knee, ankle));
     const back = rotate(shank.rotation, [0, 0, -1]);
-    const c0 = add(add(ankle, scale(up, 0.07)), scale(back, 0.065));
+    const c0 = add(add(ankle, scale(up, 0.07)), scale(back, 0.105));
     const c: Vec3 = [0, c0[1], c0[2]];
     roller(kit, g, c, 0.36, 0.045);
     kit.beam(g, [0, c[1], c[2]], nearestOn(a, b, c), 0.04);

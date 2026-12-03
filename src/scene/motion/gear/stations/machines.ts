@@ -2,9 +2,9 @@
  * Máquinas: estrutura de tubo, eixo onde a articulação gira, braço que acompanha o movimento, carga (pilha ou anilhas) e
  * pegadores sob as mãos. Tudo sai das peças e da pose do próprio clipe (assento, encosto, rolos, trilhos, braço pendular),
  * então o eixo cai no joelho, no ombro ou no quadril do corpo de 1,75 m sem coordenada repetida.
- * - `leg_extension`, `leg_curl_seated`, `leg_curl_lying`: torre até o cubo da alavanca no joelho (a alavanca é do rolo).
+ * - `leg_extension`, `leg_curl_seated`, `leg_curl_lying`: torre até o cubo da alavanca no joelho (a alavanca é do rolo); a sentada tem apoio deitado nas coxas com pegadores nas pontas, quadro na frente e pilha atrás.
  * - `hack_squat`, `pendulum`, `leg_press`: trenó nos trilhos ou braço no eixo de trás, ombreiras, chifres de anilha.
- * - `calf_standing`, `calf_seated`: carro das ombreiras nas guias com pilha; alavanca do rolo da coxa com anilhas.
+ * - `calf_standing`, `calf_seated`: carro das ombreiras nas guias com pilha; braço com eixo sob o assento, entre as pernas, poste dos rolos dos joelhos e pino das anilhas na ponta.
  * - `hip_abductor` (abdução, adução, inclinada), `pec_deck` (e o inverso), `chest_press`, `shoulder_press`.
  */
 import { Group, Matrix4, type Mesh, Vector3 } from 'three';
@@ -14,9 +14,9 @@ import { buildSkeleton } from '@/engine/kinematics/skeleton';
 import type { MotionFrame } from '@/engine/motion/evaluate';
 import { add, cross, dot, length, lerp, normalize, rotate, scale, sub, type Vec3 } from '@/engine/math/vec';
 import { orient, placeBeam, stretch, type GearKit } from '../kit';
-import { ball, padGeometry, plateGeometry, rod, rollerGeometry, sheaveGeometry } from '../parts';
+import { ball, padGeometry, plateGeometry, rod, sheaveGeometry } from '../parts';
 import { weightStack } from '../stack';
-import { blocks, flatBench, foot, toWorld } from './bench';
+import { blocks, foot, tLeg, toWorld } from './bench';
 import type { StationBuilder, StationView } from './index';
 
 type Eq = MotionFrame['equipment'][number];
@@ -40,8 +40,10 @@ const handAxis = (f: MotionFrame, s: Side): Vec3 => {
 };
 
 let tips: Record<Side, Vec3> | null = null;
-/** Cabeça dos metatarsos (ponta do pé) no mundo: onde o pé encosta na plataforma do leg press. */
+/** Onde o pé encosta na plataforma do leg press: o ponto do alvo `ball` (ponta ou cabeça dos metatarsos). */
 function footTip(f: MotionFrame, s: Side): Vec3 {
+  const ball = f.balls[s];
+  if (ball) return ball;
   if (!tips) {
     const sk = buildSkeleton(skeletonDef);
     tips = { r: sk.byId.get('foot_r')?.tip ?? [0, 0, 0.15], l: sk.byId.get('foot_l')?.tip ?? [0, 0, 0.15] };
@@ -226,32 +228,62 @@ export const legCurlSeated: StationBuilder = ({ frames, kit }) => {
   if (!f || !seat) return { group: g };
   const ch = chair(kit, g, seat, all.find((e) => e.role === 'back'));
   const tower = leverTower(kit, g, f, [ch.x, F, seat.center[2]]);
-  // Rolo que trava as coxas logo atrás do joelho, preso por uma alavanca curta à torre.
+  // Apoio largo deitado sobre as coxas perto do joelho, preso ao quadro da frente por fora da perna direita; das pontas
+  // sobem os pegadores, inclinados para trás: com o braço esticado a pessoa empurra e as costas ficam no encosto.
   const hip = joint(f, 'thigh_r');
   const knee = joint(f, 'shank_r');
   const at = lerp(hip, knee, 0.8);
-  const c: Vec3 = [0, at[1] + 0.135, at[2]];
-  const roll = kit.mesh(kit.geo(rollerGeometry(0.05, 0.42)), kit.mat('pad'), g);
-  orient(roll, c, X);
-  const end: Vec3 = [-0.25, c[1], c[2]];
-  kit.rod(g, end, [0.25, c[1], c[2]], 0.012, 'chrome');
-  if (tower) {
-    kit.beam(g, [tower[0], c[1], c[2]], end, 0.045);
-    kit.beam(g, [tower[0], c[1], c[2]], [tower[0], tower[1] + 0.06, tower[2]], 0.05);
-    pinKnob(kit, g, [tower[0] - 0.03, (c[1] + tower[1]) / 2, (c[2] + tower[2]) / 2]);
+  const tilt = Math.atan2(hip[1] - knee[1], knee[2] - hip[2]);
+  const c: Vec3 = [0, at[1] + 0.12, at[2] + 0.04];
+  const pad = kit.mesh(kit.geo(padGeometry(0.5, 0.09, 0.2, 0.04)), kit.mat('pad'), g);
+  pad.position.set(c[0], c[1], c[2]);
+  pad.rotation.x = tilt;
+  const cover = kit.mesh(kit.geo(padGeometry(0.46, 0.014, 0.12, 0.006)), kit.mat('chrome'), g);
+  cover.position.set(c[0], c[1] + 0.05, c[2] - 0.02);
+  cover.rotation.x = tilt;
+  const col: Vec3 = [-0.44, F, c[2] - 0.08];
+  kit.beam(g, col, [col[0], c[1] + 0.06, col[2]], 0.08);
+  kit.beam(g, [col[0], F, col[2] - 0.2], [col[0], F, col[2] + 0.2], 0.06);
+  kit.beam(g, [col[0], c[1], col[2]], [-0.25, c[1], c[2]], 0.05);
+  pinKnob(kit, g, [col[0] - 0.04, c[1] - 0.12, col[2]]);
+  for (const s of SIDES) {
+    const base: Vec3 = [sx(s) * 0.27, c[1] + 0.03, c[2] + 0.07];
+    const ends = handle(kit, g)(f.grips[s], handAxis(f, s));
+    kit.beam(g, base, ends[0][1] < ends[1][1] ? ends[0] : ends[1], 0.035);
   }
-  fixedHandles(kit, g, f, (s) => [sx(s) * 0.25, c[1], c[2]]);
-  return { group: g };
+  const st: Vec3 = [-0.5, 0, seat.center[2] - 0.75];
+  const stack = stackAt(kit, g, st, 0, 1.35);
+  kit.beam(g, [st[0], F, st[2] + 0.18], [st[0], F, ch.rear], 0.06);
+  kit.beam(g, [st[0], F, ch.rear], [ch.x, F, ch.rear], 0.06);
+  // O cabo desce por fora até o pé da torre (a polia de dentro não aparece).
+  const hubAt: Vec3 = tower ? [tower[0], F + 0.06, tower[2]] : [col[0], F + 0.06, col[2]];
+  return {
+    group: g,
+    update(fr) {
+      stack.set(0.3 * fr.u, hubAt);
+    },
+  };
 };
 
 export const legCurlLying: StationBuilder = ({ frames, kit }) => {
   const g = new Group();
   const f = frames[0];
-  const bench = blocks(frames).find((e) => e.role === 'bench');
-  if (!f || !bench) return { group: g };
-  g.add(flatBench({ frames, kit }, {}).group);
-  const zEnd = bench.center[2] - bench.size[2] / 2 + 0.14;
-  leverTower(kit, g, f, [0, F, zEnd]);
+  // Banco com quebra no quadril: um estofado do tronco e outro das coxas, cada um com a longarina na própria inclinação.
+  const pads = blocks(frames)
+    .filter((e) => e.role === 'bench')
+    .sort((a, b) => b.center[2] - a.center[2]);
+  const bench = pads[0];
+  const legs = pads.at(-1);
+  if (!f || !bench || !legs) return { group: g };
+  const rail = (b: Block, z: number) => toWorld(b, [0, -b.size[1] / 2 - 0.04, z * (b.size[2] / 2 - 0.06)]);
+  const head = rail(bench, 1);
+  const tail = rail(legs, -1);
+  const knot = pads.length > 1 ? lerp(rail(bench, -1), rail(legs, 1), 0.5) : rail(bench, 0);
+  kit.beam(g, head, knot, 0.07);
+  kit.beam(g, knot, tail, 0.07);
+  tLeg(kit, g, 0, head[2], head[1], 0.24);
+  tLeg(kit, g, 0, tail[2] + 0.08, tail[1], 0.24);
+  leverTower(kit, g, f, [0, F, tail[2] + 0.08]);
   const under = bench.center[1] - bench.size[1] / 2 - 0.02;
   fixedHandles(kit, g, f, (s, m) => [sx(s) * 0.12, under, m[2]]);
   return { group: g };
@@ -319,38 +351,49 @@ export const calfSeated: StationBuilder = ({ frames, kit }) => {
   const all = blocks(frames);
   const seat = all.find((e) => e.role === 'seat');
   const step = all.find((e) => e.role === 'step');
-  const pad = find(f0, 'pad');
-  if (!f0 || !seat || !step || !pad) return { group: g };
-  const ch = chair(kit, g, seat);
-  const W = 0.27;
-  const zP = step.center[2] + step.size[2] / 2 + 0.2;
-  const yP = 0.3;
-  kit.beam(g, [ch.x, F, ch.front], [ch.x, F, zP + 0.08], 0.08);
-  kit.beam(g, [ch.x, F, step.center[2]], [ch.x, step.center[1], step.center[2]], 0.06);
-  for (const s of [-1, 1]) {
-    kit.beam(g, [s * W, yP + 0.05, zP], [s * W, F, zP], 0.07);
-    hub(kit, g, [s * (W + 0.05), yP, zP], X);
-  }
-  kit.beam(g, [-W, F, zP], [W, F, zP], 0.07);
-  cross_(kit, g, 0, zP + 0.08, W + 0.06);
-  const levers = SIDES.map(() => mover(kit, g, 0.06));
-  const horns = SIDES.map(() => horn(kit, g));
-  const bar = kit.tube(g, 'chrome');
+  const c0 = find(f0, 'pad')?.centers[0];
+  if (!f0 || !seat || !step || !c0) return { group: g };
+  // Como as compactas de anilha (Body-Solid PSC-43X): o braço gira num eixo logo abaixo do assento, corre para a frente
+  // entre as pernas e leva o poste dos rolos dos joelhos e, na ponta, o pino das anilhas; descansa num batente na frente.
+  const sz = seat.center[2];
+  const P: Vec3 = [0, seat.center[1] - seat.size[1] / 2 - 0.04, sz];
+  const h = c0[1] - P[1];
+  const zH = step.center[2] + 0.32;
+  const front = zH + 0.1;
+  const rear = sz - 0.12;
+  kit.beam(g, [0, F, rear], [0, F, front], 0.07);
+  cross_(kit, g, 0, rear, 0.26);
+  cross_(kit, g, 0, front, 0.3);
+  kit.beam(g, [0, F, sz], [0, P[1] - 0.03, sz], 0.07);
+  for (const s of [-1, 1]) kit.beam(g, [s * 0.04, P[1] - 0.05, sz], [s * 0.04, P[1] + 0.01, sz], 0.012);
+  hub(kit, g, P, X, 0.022, 0.1);
+  kit.beam(g, [0, F, step.center[2]], [0, step.center[1] - step.size[1] / 2, step.center[2]], 0.05);
+  const stop: Vec3 = [0, P[1] - 0.04, zH - 0.12];
+  kit.beam(g, [0, F, stop[2]], stop, 0.05);
+  kit.mesh(kit.geo(padGeometry(0.06, 0.02, 0.06, 0.008)), kit.mat('rubber'), g).position.set(0, stop[1] + 0.005, stop[2]);
+  const arm = mover(kit, g, 0.055);
+  const post = mover(kit, g, 0.045);
+  const horn = kit.tube(g, 'chrome');
+  const plates = [0, 1].map(() => kit.mesh(kit.geo(plateGeometry(0.4, 0.035)), kit.mat('iron'), g));
+  const rod = kit.tube(g, 'chrome');
   const grips = SIDES.map(() => handle(kit, g));
-  const stems = SIDES.map(() => mover(kit, g, 0.03));
+  const stems = SIDES.map(() => mover(kit, g, 0.028));
   return {
     group: g,
     update(f) {
-      const p = find(f, 'pad');
-      const c = p?.centers[0];
+      const c = find(f, 'pad')?.centers[0];
       if (!c) return;
-      stretch(bar, [-W - 0.03, c[1], c[2]], [W + 0.03, c[1], c[2]], 0.016);
+      const Q: Vec3 = [0, c[1] - h, c[2]];
+      const d = sub(Q, P);
+      const E = add(P, scale(d, (zH - P[2]) / (d[2] || 1)));
+      arm(add(P, scale(normalize(d), -0.08)), E);
+      post(Q, [0, c[1], c[2]]);
+      stretch(rod, [-0.25, c[1], c[2]], [0.25, c[1], c[2]], 0.014);
+      stretch(horn, add(E, [0, -0.05, 0]), add(E, [0, 0.28, 0]), 0.024);
+      plates.forEach((pl, i) => orient(pl, [E[0], E[1] + 0.05 + i * 0.037, E[2]], [0, 1, 0]));
       SIDES.forEach((s, i) => {
-        const q: Vec3 = [sx(s) * (W + 0.05), c[1], c[2]];
-        levers[i]?.([sx(s) * (W + 0.05), yP, zP], q);
-        horns[i]?.(add(q, [sx(s) * 0.03, 0.02, 0.02]), [sx(s), 0, 0]);
         const ends = grips[i]?.(f.grips[s], handAxis(f, s));
-        if (ends) stems[i]?.(mount(ends, s), [f.grips[s][0], c[1], c[2]]);
+        if (ends) stems[i]?.(ends[0][1] < ends[1][1] ? ends[0] : ends[1], [sx(s) * 0.12, c[1] + 0.02, c[2]]);
       });
     },
   };
@@ -413,7 +456,8 @@ export const hipAbductor: StationBuilder = ({ frames, kit }) => {
           pl.position.set(back[0], back[1], back[2]);
           pl.rotation.set(0, yaw, 0);
         }
-        const behind = add(c, scale(side, 0.05));
+        // Adução: a haste sobe por baixo do apoio (por dentro, as dos dois lados se cruzavam no fim).
+        const behind = abd ? add(c, scale(side, 0.05)) : c;
         const elbow: Vec3 = [behind[0], yA, behind[2]];
         const hp = hips[i] ?? h;
         arms[i]?.([hp[0], yA, hp[2]], elbow);

@@ -10,7 +10,7 @@
  */
 import { DoubleSide, FrontSide, ShaderMaterial, type DataTexture, type IUniform, type Matrix4, type Vector2, type Vector3 } from 'three';
 import { skeletonDef } from '@/data';
-import { FOLD_HALF, gripRig, handSpec, THUMB_MASK } from '@/engine/kinematics/grip';
+import { FOLD_HALF, gripRig, handSpec, THUMB_MASK, TOE_LENGTH } from '@/engine/kinematics/grip';
 import type { Rig } from './rig';
 
 export const STATE_ROWS = 2;
@@ -45,6 +45,8 @@ export type BodyUniforms = Rig & {
   uGrip: IUniform<Vector2>;
   /** Pronação de cada lado (rad, giro em Y da mão no antebraço), repartida ao longo do antebraço. Um objeto por instância. */
   uTwist: IUniform<Vector2>;
+  /** Extensão dos dedos do pé (rad), direito e esquerdo. Um objeto por instância. */
+  uToe: IUniform<Vector2>;
 };
 
 /** Funções de luz compartilhadas (corpo e equipamento). */
@@ -162,12 +164,31 @@ function gripGlsl(): string {
 }
 const GRIP_GLSL = gripGlsl();
 
+/** Dedos do pé direito na ligação: giram em X em volta da linha das cabeças dos metatarsos (oblíqua: a do 5º fica atrás). */
+function toeGlsl(): string {
+  const tip = skeletonDef.segments.find((s) => s.id === 'foot_r')?.tip ?? [-0.105, 0.012, 0.1455];
+  return /* glsl */ `
+  const vec3 TOE_O = ${v([tip[0], 0.03, tip[2] - TOE_LENGTH])};
+  vec3 toeBend(vec3 p, float a, inout vec3 n) {
+    float zm = TOE_O.z + 0.6 * (p.x - TOE_O.x);
+    float t = -a * smoothstep(zm - 0.012, zm + 0.012, p.z);
+    float c = cos(t), sn = sin(t);
+    vec2 d = p.yz - vec2(TOE_O.y, zm);
+    p.yz = vec2(TOE_O.y, zm) + vec2(d.x * c - d.y * sn, d.x * sn + d.y * c);
+    n.yz = vec2(n.y * c - n.z * sn, n.y * sn + n.z * c);
+    return p;
+  }`;
+}
+const TOE_GLSL = toeGlsl();
+
 const vertex = (joints: number, h: HandJoints) => /* glsl */ `
   #define JOINTS ${joints}
   #define HAND_R ${h.hand[0].toFixed(1)}
   #define HAND_L ${h.hand[1].toFixed(1)}
   #define FORE_R ${h.fore[0]}
   #define FORE_L ${h.fore[1]}
+  #define FOOT_R ${h.foot[0].toFixed(1)}
+  #define FOOT_L ${h.foot[1].toFixed(1)}
   const vec3 WRIST_R = ${v(h.wrist)};
   const vec3 ELBOW_R = ${v(h.elbow)};
   attribute vec4 skinIndex;
@@ -188,6 +209,7 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
   uniform float uStateW;
   uniform vec2 uGrip;
   uniform vec2 uTwist;
+  uniform vec2 uToe;
   varying vec3 vN;
   varying vec3 vView;
   varying vec3 vW;
@@ -197,6 +219,7 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
   varying vec4 vS1;
   varying float vSlot;
   ${GRIP_GLSL}
+  ${TOE_GLSL}
   // Pronação repartida: o termo do antebraço gira de 0 no cotovelo à pronação inteira no punho (a mão leva a pronação
   // toda), concentrado perto do punho: linear, os ventres perto do cotovelo espiralavam. Eixo pelo punho na direção do
   // antebraço: só na vertical, o meio do antebraço (fora dela) entortava em arco.
@@ -229,6 +252,19 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
       vec3 n2 = nrm * X;
       pos = mix(pos, gripBend(pos * X, uGrip.y, n2) * X, wl);
       nrm = normalize(mix(nrm, n2 * X, wl));
+    }
+    float tr = dot(skinWeight, vec4(equal(skinIndex, vec4(FOOT_R))));
+    float tl = dot(skinWeight, vec4(equal(skinIndex, vec4(FOOT_L))));
+    if (uToe.x != 0.0 && tr > 0.0) {
+      vec3 n2 = nrm;
+      pos = mix(pos, toeBend(pos, uToe.x, n2), tr);
+      nrm = normalize(mix(nrm, n2, tr));
+    }
+    if (uToe.y != 0.0 && tl > 0.0) {
+      const vec3 X = vec3(-1.0, 1.0, 1.0);
+      vec3 n2 = nrm * X;
+      pos = mix(pos, toeBend(pos * X, uToe.y, n2) * X, tl);
+      nrm = normalize(mix(nrm, n2 * X, tl));
     }
     mat4 M = uJoints[int(skinIndex.x)] * skinWeight.x + uJoints[int(skinIndex.y)] * skinWeight.y
            + uJoints[int(skinIndex.z)] * skinWeight.z + uJoints[int(skinIndex.w)] * skinWeight.w;
@@ -482,6 +518,8 @@ export interface HandJoints {
   readonly hand: readonly [number, number];
   /** Índices de `forearm_r`, `forearm_l`. */
   readonly fore: readonly [number, number];
+  /** Índices de `foot_r`, `foot_l` (dedos que estendem). */
+  readonly foot: readonly [number, number];
   /** Centros do punho e do cotovelo direitos na ligação (o esquerdo é o espelho em X). */
   readonly wrist: readonly [number, number, number];
   readonly elbow: readonly [number, number, number];

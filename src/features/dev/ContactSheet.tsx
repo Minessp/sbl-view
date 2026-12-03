@@ -138,6 +138,7 @@ export default function ContactSheet() {
           frames.forEach((f, col) => {
             body.setPose(c.sk, f.pose);
             body.setGrip(fingers ?? f.fingers.r, fingers ?? f.fingers.l);
+            body.setToes(f.toes.r, f.toes.l);
             body.commit();
             gear.update(f, false);
             const hits = [...penetrations(f, c), ...gearHits(gear, c, f, 0.01)].sort((a, b) => b.depthM - a.depthM);
