@@ -168,11 +168,11 @@
       "bilateral": true,
       "joint": "wrist_r",
       "dofs": [
-        { "id": "forearm_pro_r", "positive": "pronacao", "axis": "y", "sign": 1, "romDeg": [0, 160],
+        { "id": "forearm_pro_r", "positive": "pronacao", "axis": "bone", "sign": 1, "romDeg": [0, 160],
           "rom": { "source": [{ "refId": "greene1994" }], "confidence": "provavel",
             "note": "Zero = posição anatômica (supinação completa); 160° = 80° de supinação + 80° de pronação a partir da posição neutra. Aplicada no punho: o rádio não é segmento próprio." } },
-        { "id": "wrist_flex_r", "positive": "flexao", "axis": "x", "sign": -1, "romDeg": [-70, 80],
-          "rom": { "source": [{ "refId": "greene1994" }], "confidence": "provavel" } },
+        { "id": "wrist_flex_r", "positive": "flexao", "axis": "x", "sign": -1, "romDeg": [-85, 65],
+          "rom": { "source": [{ "refId": "greene1994" }], "confidence": "provavel", "note": "Greene: 70° de extensão e 80° de flexão a partir da mão alinhada ao antebraço. O zero do modelo é a mão relaxada da malha, 15,6° fletida (eixo punho → dedo médio × punho → cotovelo): a faixa anda 15°." } },
         { "id": "wrist_dev_r", "positive": "desvio_radial", "axis": "z", "sign": -1, "romDeg": [-30, 20],
           "rom": { "source": [{ "refId": "greene1994" }], "confidence": "provavel" } }
       ],

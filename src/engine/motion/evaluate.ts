@@ -190,9 +190,13 @@ export function compileClip(clip: MotionClip, sk: EngineSkeleton, masses: readon
   };
 }
 
+/** Passos do desvio do punho na grade da pegada (a amplitude inteira, ~5°; a busca ternária refina). */
+const DEV_STEPS = 10;
+
 /**
  * Pegada na barra: a pronação gira a mão até o eixo da palma (do polegar ao mínimo) ficar ao longo da barra. Supinada:
- * o mínimo aponta para a outra mão (rosca); pronada: para fora (supino, remada). Flexão e desvio do punho ficam como estão.
+ * o mínimo aponta para a outra mão (rosca); pronada: para fora (supino, remada). O giro é em volta do antebraço, então
+ * o que ele não alcança (barra fora do perpendicular ao antebraço) o desvio do punho completa, dentro da amplitude.
  */
 function alignBarGrip(c: CompiledClip, pose: Pose, rad: Record<string, number>): boolean {
   if (!c.bar) return false;
@@ -207,22 +211,56 @@ function alignBarGrip(c: CompiledClip, pose: Pose, rad: Record<string, number>):
     const want = c.bar[side] ? toOther : scale(toOther, -1);
     const forearm = must(pose.world, `forearm_${side}`, 'segmento');
     const t = rotate(quatConj(forearm.rotation), want);
-    const rest = quatMul(quatFromAxisAngle(flex.axis, (rad[flex.id] ?? 0) * flex.sign), quatFromAxisAngle(dev.axis, (rad[dev.id] ?? 0) * dev.sign));
-    const w = rotate(rest, [side === 'r' ? 1 : -1, 0, 0]);
-    if (Math.hypot(t[0], t[2]) < 0.2) continue;
-    const phi = Math.atan2(t[0], t[2]) - Math.atan2(w[0], w[2]);
-    // Fora da amplitude, fica a ponta que deixa o eixo mais perto do pedido (não a que só passa menos da faixa).
-    let best = rad[pro.id] ?? 0,
-      miss = Infinity;
-    for (const k of [-2, -1, 0, 1, 2]) {
-      const v = Math.min(pro.max, Math.max(pro.min, (phi + k * 2 * Math.PI) / pro.sign));
-      const d = v * pro.sign - phi;
-      const m = Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
-      if (m < miss - 1e-9) {
-        miss = m;
-        best = v;
+    const ax = pro.axis;
+    const tp = sub(t, scale(ax, dot(t, ax)));
+    if (Math.hypot(...tp) < 0.2) continue;
+    const flexQ = quatFromAxisAngle(flex.axis, (rad[flex.id] ?? 0) * flex.sign);
+    // Por desvio: pronação analítica (ângulo de w até t em volta do antebraço) e o erro que sobra em 3D. O custo do desvio
+    // é liso (quadrático + parede perto das pontas): o ótimo anda contínuo e não bate na amplitude de uma vez.
+    const mid = (dev.max + dev.min) / 2,
+      half = (dev.max - dev.min) / 2;
+    const devCost = (dv: number) => 1.5 * dv * dv + 0.5 * ((dv - mid) / half) ** 8;
+    const solve = (dv: number) => {
+      const w = rotate(quatMul(flexQ, quatFromAxisAngle(dev.axis, dv * dev.sign)), [side === 'r' ? 1 : -1, 0, 0]);
+      const wp = sub(w, scale(ax, dot(w, ax)));
+      const phi = Math.atan2(dot(ax, cross(wp, tp)), dot(wp, tp));
+      let v = rad[pro.id] ?? 0,
+        score = Infinity;
+      // Fora da amplitude, fica a ponta que deixa o eixo mais perto do pedido (não a que só passa menos da faixa).
+      for (const k of [-2, -1, 0, 1, 2]) {
+        const x = Math.min(pro.max, Math.max(pro.min, (phi + k * 2 * Math.PI) / pro.sign));
+        const sc = Math.acos(Math.min(1, Math.max(-1, dot(rotate(quatFromAxisAngle(ax, x * pro.sign), w), t)))) + devCost(dv);
+        if (sc < score - 1e-9) {
+          score = sc;
+          v = x;
+        }
+      }
+      return { v, score };
+    };
+    // Grade na amplitude e depois busca ternária em volta do melhor: contínuo entre quadros (a grade sozinha salta).
+    const step = (dev.max - dev.min) / DEV_STEPS;
+    let bestDev = dev.min,
+      top = Infinity;
+    for (let i = 0; i <= DEV_STEPS; i++) {
+      const dv = dev.min + step * i;
+      const sc = solve(dv).score;
+      if (sc < top) {
+        top = sc;
+        bestDev = dv;
       }
     }
+    let lo = Math.max(dev.min, bestDev - step),
+      hi = Math.min(dev.max, bestDev + step);
+    for (let i = 0; i < 20; i++) {
+      const m1 = lo + (hi - lo) / 3,
+        m2 = hi - (hi - lo) / 3;
+      if (solve(m1).score < solve(m2).score) hi = m2;
+      else lo = m1;
+    }
+    bestDev = (lo + hi) / 2;
+    const best = solve(bestDev).v;
+    if (Math.abs(bestDev - (rad[dev.id] ?? 0)) > 1e-6) changed = true;
+    rad[dev.id] = bestDev;
     if (Math.abs(best - (rad[pro.id] ?? 0)) > 1e-6) changed = true;
     rad[pro.id] = best;
   }

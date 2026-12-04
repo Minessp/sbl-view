@@ -7,7 +7,8 @@ export const DofDef = z.object({
   id: z.string().regex(/^[a-z_]+$/),
   /** Nome do movimento positivo (chave i18n). */
   positive: z.string(),
-  axis: z.enum(['x', 'y', 'z']),
+  /** `bone`: ao longo do osso de cima, do ponto da junta até a origem do pai (pronação: punho → cotovelo). */
+  axis: z.enum(['x', 'y', 'z', 'bone']),
   sign: z.union([z.literal(1), z.literal(-1)]),
   /** Amplitude em graus [mín, máx]. */
   romDeg: z.tuple([z.number(), z.number()]),

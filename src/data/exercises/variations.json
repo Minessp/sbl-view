@@ -202,7 +202,12 @@
           {
             "path": "params.halfWidth",
             "op": "set",
-            "value": 0.38
+            "value": 0.46
+          },
+          {
+            "path": "params.path.1.y",
+            "op": "set",
+            "value": 1.07
           }
         ]
       }

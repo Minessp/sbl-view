@@ -221,13 +221,12 @@ const vertex = (joints: number, h: HandJoints) => /* glsl */ `
   ${GRIP_GLSL}
   ${TOE_GLSL}
   // Pronação repartida: o termo do antebraço gira de 0 no cotovelo à pronação inteira no punho (a mão leva a pronação
-  // toda), concentrado perto do punho: linear, os ventres perto do cotovelo espiralavam. Eixo pelo punho na direção do
-  // antebraço: só na vertical, o meio do antebraço (fora dela) entortava em arco.
+  // toda), concentrado perto do punho: linear, os ventres perto do cotovelo espiralavam. Eixo = o da pronação no motor
+  // (punho → cotovelo), o mesmo em que a mão gira: pele e mão andam juntas.
   mat4 twist(float y, vec3 w, vec3 e, float a) {
     float k = clamp((e.y - y) / (e.y - w.y), 0.0, 1.0);
     float t = a * k * k;
-    // Perto do punho o eixo vira o da mão (vertical): vértices com peso na mão giram em volta dele e a pele acompanha.
-    vec3 d = normalize(mix(normalize(e - w), vec3(0.0, 1.0, 0.0), smoothstep(0.5, 1.0, k)));
+    vec3 d = normalize(e - w);
     float c = cos(t), s = sin(t), q = 1.0 - c;
     mat3 R = mat3(c + d.x * d.x * q, d.y * d.x * q + d.z * s, d.z * d.x * q - d.y * s,
                   d.x * d.y * q - d.z * s, c + d.y * d.y * q, d.z * d.y * q + d.x * s,

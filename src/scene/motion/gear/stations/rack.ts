@@ -1,7 +1,7 @@
 /**
  * Gaiola (`power_rack`) e suporte de supino (`bench_rack`). A barra do clipe dita tudo: os ganchos J ficam na altura da
  * barra no ponto mais alto da repetição (onde ela é tirada e devolvida; `params.hookY` sobrescreve, m), a gaiola se
- * centra nela e as barras de segurança passam abaixo do ponto mais baixo.
+ * centra nela e as barras de segurança passam abaixo do ponto mais baixo. No suporte, `params.back` (m) recua os montantes.
  */
 import { BoxGeometry, Group, type BufferGeometry } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -122,7 +122,7 @@ export const benchRack: StationBuilder = ({ frames, kit }, params) => {
   const c = top?.center ?? [0, 1.1, 0];
   const hookTop = (params.hookY ?? c[1] - 0.06) - BAR_R;
   const X = params.width ?? 0.55;
-  const back = 0.13;
+  const back = params.back ?? 0.13;
   const side: [number, number] = [-hd[1], hd[0]];
   const posts: Vec3[] = [-1, 1].map((s) => [c[0] + side[0] * X * s + hd[0] * back, 0, c[2] + side[1] * X * s + hd[1] * back]);
   for (const p of posts) {

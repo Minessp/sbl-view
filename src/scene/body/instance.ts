@@ -20,7 +20,7 @@ import {
 } from 'three';
 import { skinMatrices, skinPoint, type SkinMatrixOptions } from '@/engine/kinematics/skinning';
 import type { EngineSkeleton, Pose } from '@/engine/kinematics/types';
-import { quatConj, quatMul } from '@/engine/math/vec';
+import { dot, quatConj, quatMul } from '@/engine/math/vec';
 import type { Palette, PaletteKey } from '../palette';
 import { createBodyMaterial, STATE_ROWS, type BodyUniforms, type HandJoints } from './material';
 import { rig } from './rig';
@@ -223,13 +223,14 @@ export class BodyInstance {
   setPose(sk: EngineSkeleton, pose: Pose, opts: Omit<SkinMatrixOptions, 'bind'> = {}) {
     const M = skinMatrices(sk, pose, this.model.jointIds, { ...opts, bind: this.bind });
     this.matrices = M;
-    // Pronação = giro em Y da mão no frame do antebraço (troca-giro em torno de Y; na ligação os frames são o mundo).
+    // Pronação = troca-giro da mão no frame do antebraço em volta do eixo da pronação (na ligação os frames são o mundo).
     for (const [k, s] of [['x', 'r'], ['y', 'l']] as const) {
       const f = pose.world.get(`forearm_${s}`)?.rotation;
       const h = pose.world.get(`hand_${s}`)?.rotation;
-      if (!f || !h) continue;
+      const axis = sk.byId.get(`hand_${s}`)?.dofs[0]?.axis;
+      if (!f || !h || !axis) continue;
       const q = quatMul(quatConj(f), h);
-      this.twist.value[k] = 2 * Math.atan2(Math.sign(q[3] || 1) * q[1], Math.abs(q[3]));
+      this.twist.value[k] = 2 * Math.atan2(Math.sign(q[3] || 1) * dot([q[0], q[1], q[2]], axis), Math.abs(q[3]));
     }
     this.joints.forEach((m, j) => {
       const o = j * 12;

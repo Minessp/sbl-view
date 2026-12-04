@@ -1,5 +1,5 @@
 import { must } from '../math/arr';
-import { DEG, mirrorX, sub, type Vec3 } from '../math/vec';
+import { DEG, mirrorX, normalize, sub, type Vec3 } from '../math/vec';
 import type { EngineDof, EngineSegment, EngineSkeleton } from './types';
 
 /** Formato mínimo que o motor aceita (o JSON validado satisfaz isto). */
@@ -13,7 +13,7 @@ export interface SkeletonInput {
     readonly bilateral: boolean;
     readonly dofs: readonly {
       readonly id: string;
-      readonly axis: 'x' | 'y' | 'z';
+      readonly axis: 'x' | 'y' | 'z' | 'bone';
       readonly sign: 1 | -1;
       readonly romDeg: readonly [number, number];
     }[];
@@ -43,7 +43,9 @@ export function buildSkeleton(input: SkeletonInput, stature = input.stature): En
   const k = stature / input.stature;
   const flat: FlatSeg[] = [];
 
+  const originOf = new Map(input.segments.map((s) => [s.id, s.origin]));
   for (const s of input.segments) {
+    const up = s.parent === null ? undefined : originOf.get(s.parent);
     const base: FlatSeg = {
       id: s.id,
       parent: s.parent,
@@ -51,7 +53,7 @@ export function buildSkeleton(input: SkeletonInput, stature = input.stature): En
       tip: [s.tip[0] * k, s.tip[1] * k, s.tip[2] * k],
       dofs: s.dofs.map((d) => ({
         id: d.id,
-        axis: AXES[d.axis],
+        axis: d.axis === 'bone' ? normalize(sub([...(up ?? s.tip)], [...s.origin])) : AXES[d.axis],
         sign: d.sign,
         min: d.romDeg[0] * DEG,
         max: d.romDeg[1] * DEG,
@@ -67,7 +69,8 @@ export function buildSkeleton(input: SkeletonInput, stature = input.stature): En
         dofs: base.dofs.map((d) => ({
           ...d,
           id: mirrorId(d.id),
-          // Eixo X: d.axis[0] === 1. Rotação em X se preserva no espelho; Y e Z invertem.
+          // Espelho de uma rotação em torno de v = rotação oposta em torno de v espelhado (em X o eixo volta ao mesmo).
+          axis: d.axis[0] === 1 ? d.axis : mirrorX(d.axis),
           sign: (d.axis[0] === 1 ? d.sign : -d.sign) as 1 | -1,
         })),
       });

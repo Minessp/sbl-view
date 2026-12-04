@@ -281,8 +281,7 @@ describe('clipes de movimento', () => {
     incline_y_raise: 'deltoide acima de 80° de elevação',
     incline_bench_press: 'peitoral clavicular acima de 50° de flexão',
     incline_dumbbell_press: 'peitoral clavicular acima de 50° de flexão',
-    low_to_high_cable_fly: 'peitoral clavicular acima de 50° de flexão',
-    reverse_wrist_curl: 'extensores do punho com o punho fletido',
+    chest_supported_row: 'romboides: caminho frágil na escápula retraída',
     shrug: 'levantador da escápula: caminho frágil na escápula elevada',
     reverse_nordic: 'reto femoral e vasto medial com o joelho além de 120°',
   };
@@ -405,7 +404,6 @@ describe('clipes de movimento', () => {
   // Suavidade em 97 amostras: a velocidade angular de cada segmento (mundo) não salta entre amostras vizinhas. Pega o
   // microtravamento que o teste de estalo deixa passar (braço que para de repente, joelho que trava reto).
   const SMOOTH_EXCEPTIONS: Record<string, string> = {
-    low_to_high_cable_fly: 'o caminho da pegada passa do alcance no fim: o cotovelo chega reto e para em u 0,93 (clipe a refazer)',
     deadlift: 'equilíbrio: o tornozelo oscila 0,6° quando a barra passa do joelho (u 0,41)',
   };
 
@@ -438,7 +436,6 @@ describe('clipes de movimento', () => {
   // Barra nas duas mãos: o eixo da palma (polegar → mínimo) corre ao longo da barra. Onde a pronação sozinha não basta
   // (punho ou rotação do ombro teriam de mudar junto), o exercício fica na lista com o motivo.
   const GRIP_EXCEPTIONS: Record<string, string> = {
-    chin_up: 'no alto da barra a supinação completa ainda deixa o punho desviado',
     reverse_wrist_curl: 'antebraços em diagonal sobre as coxas: nem a pronação no limite (160°) alinha a palma com a barra',
   };
 

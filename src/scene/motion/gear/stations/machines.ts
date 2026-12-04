@@ -80,6 +80,32 @@ const mount = ([a, b]: [Vec3, Vec3], s: Side): Vec3 => {
   return a[0] * sx(s) > b[0] * sx(s) ? a : b;
 };
 
+/**
+ * Pegador duplo das prensas convergentes (Precor, Intenza): punho horizontal ao longo da palma com tampa na ponta de
+ * dentro e, na de fora, um montante com a pegada neutra em borracha; a alavanca prende no topo do montante (devolvido).
+ */
+function dualHandle(kit: GearKit, g: Group) {
+  const grip = kit.tube(g, 'rubber');
+  const cap = kit.mesh(kit.geo(rod(0.02, 0.012, 24)), kit.mat('steel'), g);
+  const corner = kit.mesh(kit.geo(ball(0.02)), kit.mat('steel'), g);
+  const post = kit.tube(g, 'steel');
+  const neutral = kit.tube(g, 'rubber');
+  return (p: Vec3, axis: Vec3, s: Side): Vec3 => {
+    const ends: [Vec3, Vec3] = [add(p, scale(axis, -0.075)), add(p, scale(axis, 0.075))];
+    const out = mount(ends, s);
+    const inner = out === ends[0] ? ends[1] : ends[0];
+    const dir = normalize(sub(out, inner));
+    const c = add(out, scale(dir, 0.012));
+    stretch(grip, inner, c, 0.016);
+    orient(cap, inner, dir);
+    corner.position.set(c[0], c[1], c[2]);
+    const top: Vec3 = [c[0], c[1] + 0.2, c[2]];
+    stretch(post, c, top, 0.017);
+    stretch(neutral, [c[0], c[1] + 0.04, c[2]], [c[0], c[1] + 0.16, c[2]], 0.019);
+    return top;
+  };
+}
+
 /** Chifre de anilha saindo de `at` na direção `dir`, com anilha e trava. */
 function horn(kit: GearKit, g: Group) {
   const r = kit.tube(g, 'chrome');
@@ -554,7 +580,7 @@ export const chestPress: StationBuilder = ({ frames, kit }, params) => {
   const back = all.find((e) => e.role === 'back');
   if (!f0 || !fl || !seat || !back) return { group: g };
   const ch = chair(kit, g, seat, back);
-  // Alavancas penduradas num eixo alto à frente, sobre o meio do curso: a pegada anda quase em linha reta.
+  // Alavancas penduradas num eixo alto à frente, sobre o meio do curso: a pegada anda num arco raso.
   const pY = params.pivotY ?? 2.15;
   const pZ = params.pivotZ ?? (f0.grips.r[2] + fl.grips.r[2]) / 2;
   const half = Math.abs(f0.grips.r[0]) + 0.07;
@@ -571,20 +597,16 @@ export const chestPress: StationBuilder = ({ frames, kit }, params) => {
   kit.beam(g, [ch.x, F, ch.rear], [ch.x, F, zB], 0.08);
   // Pilha atrás do encosto, cabo até o meio do eixo alto.
   const stack = stackAt(kit, g, [0, 0, zB - 0.3], Math.PI, 1.7);
-  const levers = SIDES.map(() => mover(kit, g, 0.06));
-  const links = SIDES.map(() => mover(kit, g, 0.04));
-  const grips = SIDES.map(() => handle(kit, g));
+  // Alavanca em tubo do cubo direto ao topo do montante do pegador (o caminho do clipe é o arco em volta do eixo).
+  const levers = SIDES.map(() => kit.tube(g, 'steel'));
+  const grips = SIDES.map(() => dualHandle(kit, g));
   return {
     group: g,
     update(f) {
       SIDES.forEach((s, i) => {
-        const ends = grips[i]?.(f.grips[s], handAxis(f, s));
-        if (!ends) return;
-        const m = mount(ends, s);
-        const top: Vec3 = [sx(s) * (half + 0.05), pY, pZ];
-        const elbow: Vec3 = [sx(s) * (half + 0.05), m[1] + 0.06, m[2]];
-        levers[i]?.(top, elbow);
-        links[i]?.(elbow, m);
+        const top = grips[i]?.(f.grips[s], handAxis(f, s), s);
+        const lever = levers[i];
+        if (top && lever) stretch(lever, [sx(s) * (half + 0.05), pY, pZ], top, 0.028);
       });
       stack.set(length(sub(f.grips.r, f0.grips.r)) * 0.6, [0, pY + 0.1, pZ]);
     },

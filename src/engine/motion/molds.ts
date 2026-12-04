@@ -195,9 +195,10 @@ export interface PressParams {
   readonly implement?: 'barbell' | 'dumbbell' | 'machine';
   /** Meia largura da pegada (m, do meio da barra à mão). */
   readonly halfWidth: number;
-  /** Pegada direita: altura e profundidade por u. */
+  /** Pegada direita: altura e profundidade por u; `x` (meia largura) sobrescreve `halfWidth` (máquina convergente). */
   readonly path: readonly {
     readonly u: number;
+    readonly x?: number;
     readonly y: number;
     readonly z: number;
   }[];
@@ -207,9 +208,16 @@ export interface PressParams {
   readonly loadKg?: number;
   readonly benchTop?: number;
   readonly hold?: Readonly<Record<string, number>>;
+  /** Ponto da pegada na mão (pose neutra); barra e halter vão no calcanhar da palma (`PRESS_GRIP`). */
+  readonly grip?: Vec3;
   readonly tempo: Tempo;
   readonly view: View;
 }
+
+/** Calcanhar da palma, 30% do punho à ponta e 2,2 cm à frente do plano da palma: a carga fica sobre o antebraço. */
+export const PRESS_GRIP: Vec3 = [-0.276, 0.838, 0.064];
+/** Punho estendido ~20°: a palma vira para a carga e a barra assenta sobre o antebraço. */
+const PRESS_WRIST = -30;
 
 export function pressClip(p: PressParams): Base {
   const arms: Reach = {
@@ -217,7 +225,7 @@ export function pressClip(p: PressParams): Base {
     side: 'both',
     target: {
       kind: 'path',
-      keys: p.path.map((k) => ({ u: k.u, p: [-p.halfWidth, k.y, k.z] })),
+      keys: p.path.map((k) => ({ u: k.u, p: [-(k.x ?? p.halfWidth), k.y, k.z] })),
     },
     pole: p.pole,
   };
@@ -230,25 +238,29 @@ export function pressClip(p: PressParams): Base {
           p.support === 'standing'
             ? // Em pé a barra sai do gancho na altura da partida (a gaiola põe o gancho na barra mais alta).
               { kind: 'station', id: 'power_rack', params: { hookY: (p.path[0]?.y ?? 1.4) - 0.04 } }
-            : { kind: 'station', id: 'bench_rack' },
+            : { kind: 'station', id: 'bench_rack', ...(p.support === 'incline' ? { params: { back: 0.2 } } : {}) },
         ];
   const load: Load = kind === 'machine' ? { kind: 'guided' } : { kind: 'gravity' };
+  const grip = p.grip ?? (kind === 'machine' ? undefined : PRESS_GRIP);
+  const gripped = grip ? { grip } : {};
   if (p.support === 'incline' || p.support === 'seated') {
     const recline = p.recline ?? (p.support === 'seated' ? 10 : 45);
     const pitch = -recline;
     const seatY = p.seatY ?? 0.48;
     const rr = (recline * Math.PI) / 180;
-    const back: Vec3 = [0, seatY + 0.06 + 0.4 * Math.cos(rr), -0.17 - 0.4 * Math.sin(rr) - 0.02];
+    // Quanto mais deitado, mais a espuma do dorso pede folga (a cápsula do tronco gira em volta do assento).
+    const back: Vec3 = [0, seatY + 0.06 + 0.4 * Math.cos(rr), -0.17 - 0.4 * Math.sin(rr) - 0.02 - 0.04 * Math.sin(rr)];
     return {
       support: p.support,
       root: { mode: 'pin', segment: 'pelvis', point: SEAT_POINT, at: [0, seatY, 0], pitch },
-      hold: { forearm_pro: 85, wrist_flex: -10, hip_flex: thighLevel(pitch) - 5, hip_abd: 8, neck_flex: recline > 30 ? 20 : 0, ...p.hold },
+      hold: { forearm_pro: 85, wrist_flex: kind === 'machine' ? -10 : PRESS_WRIST, hip_flex: thighLevel(pitch) - 5, hip_abd: 8, neck_flex: recline > 30 ? 20 : 0, ...p.hold },
       tracks: [],
       reach: [feetOnFloor(0.56, -0.2), arms],
       ...(kind === 'machine' ? { fingers: { r: FINGERS.grip, l: FINGERS.grip } } : {}),
+      ...gripped,
       equipment: [
         ...bar,
-        { kind: 'block', role: 'seat', center: [0, seatY - 0.04, 0.04], size: [0.34, 0.08, 0.36] },
+        { kind: 'block', role: 'seat', center: [0, seatY - 0.04 - 0.03 * Math.sin(rr), 0.04], size: [0.34, 0.08, 0.36] },
         { kind: 'block', role: 'back', center: back, size: [0.3, 0.86, 0.07], pitch },
         ...(kind === 'machine' ? [] : [{ kind: 'station', id: 'adjustable_bench' } as const, ...rack]),
       ],
@@ -264,6 +276,7 @@ export function pressClip(p: PressParams): Base {
       hold: { hip_abd: 3, forearm_pro: 85, wrist_flex: -15, ...p.hold },
       tracks: [],
       reach: [arms],
+      ...gripped,
       balance: { massKg: p.loadKg ?? 40, rangeDeg: [-12, 12] },
       equipment: [...bar, ...rack],
       load,
@@ -281,7 +294,7 @@ export function pressClip(p: PressParams): Base {
       at: [0, top, 0],
       pitch: -90,
     },
-    hold: { forearm_pro: 85, wrist_flex: -10, neck_flex: 0, ...p.hold },
+    hold: { forearm_pro: 85, wrist_flex: PRESS_WRIST, neck_flex: 0, ...p.hold },
     tracks: [],
     reach: [
       {
@@ -292,6 +305,7 @@ export function pressClip(p: PressParams): Base {
       },
       arms,
     ],
+    ...gripped,
     equipment: [
       ...bar,
       // Da cabeça até pouco depois do quadril: as coxas descem para os pés livres da ponta.
