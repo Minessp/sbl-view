@@ -1404,7 +1404,7 @@
       ],
       "arm": {
         "flex": 0,
-        "abd": 8
+        "abd": -8
       },
       "pronation": 150,
       "implement": {
@@ -7144,14 +7144,14 @@
     "mold": "curl",
     "params": {
       "support": "seated",
-      "seatY": 0.56,
-      "lean": 15,
+      "seatY": 0.5,
+      "lean": 25,
       "elbow": [
         12,
-        120
+        98
       ],
       "arm": {
-        "flex": 45,
+        "flex": 44,
         "abd": 4
       },
       "pronation": 10,
@@ -7164,13 +7164,13 @@
           "role": "bench",
           "center": [
             0,
-            0.975,
-            0.264
+            0.85,
+            0.388
           ],
           "size": [
-            0.5,
+            0.62,
             0.05,
-            0.3
+            0.22
           ],
           "pitch": 48
         },
@@ -7186,7 +7186,10 @@
         "shortened": 0.5,
         "start": "stretched"
       },
-      "view": "side"
+      "view": "side",
+      "hold": {
+        "neck_flex": -8
+      }
     },
     "evidence": {
       "source": [
@@ -7294,12 +7297,12 @@
           "role": "bench",
           "center": [
             0,
-            1.11,
-            0.39
+            1.07,
+            0.47
           ],
           "size": [
             0.32,
-            0.66,
+            0.44,
             0.06
           ],
           "pitch": 45
@@ -7390,7 +7393,7 @@
         "keys": [
           {
             "u": 0,
-            "deg": 120
+            "deg": 112
           },
           {
             "u": 1,
@@ -7511,7 +7514,7 @@
       "segment": "pelvis",
       "point": [
         0,
-        0.775,
+        0.76,
         -0.035
       ],
       "at": [
@@ -7616,7 +7619,7 @@
       "segment": "pelvis",
       "point": [
         0,
-        0.775,
+        0.76,
         -0.035
       ],
       "at": [

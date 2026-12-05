@@ -16,15 +16,20 @@ const GEAR_ENFORCED = new Set<string>([
   'seated_leg_curl', 'lying_leg_curl', 'seated_hip_abduction', 'leaned_hip_abduction', 'seated_hip_adduction', 'hip_thrust', 'back_extension',
   'nordic_curl', 'stiff_leg_deadlift', 'incline_bench_press', 'dumbbell_bench_press', 'incline_dumbbell_press', 'close_grip_bench_press',
   'machine_chest_press', 'cable_fly', 'low_to_high_cable_fly', 'pec_deck', 'chest_dip', 'push_up', 'pull_up', 'chin_up', 'single_arm_pulldown',
-  'chest_supported_row', 'one_arm_dumbbell_row', 'cable_pullover', 'dumbbell_pullover', 'shrug', 'face_pull', 'reverse_pec_deck',
-  'overhead_press', 'seated_dumbbell_press', 'machine_shoulder_press', 'lateral_raise',
+  'chest_supported_row', 'one_arm_dumbbell_row', 'cable_pullover', 'dumbbell_pullover', 'shrug', 'face_pull', 'reverse_pec_deck', 'overhead_press', 'seated_dumbbell_press', 'machine_shoulder_press', 'lateral_raise',
   'behind_back_cable_lateral_raise', 'cable_external_rotation', 'incline_y_raise', 'crunch', 'cable_crunch', 'hanging_leg_raise',
+  'incline_dumbbell_curl', 'bayesian_curl', 'preacher_curl', 'hammer_curl', 'spider_curl', 'reverse_curl', 'overhead_triceps_extension', 'triceps_pushdown',
+  'skull_crusher', 'overhead_dumbbell_extension', 'wrist_curl', 'reverse_wrist_curl',
 ]);
-const GEAR_EXCEPTIONS: Record<string, string> = {};
+const GEAR_EXCEPTIONS: Record<string, string> = {
+  bayesian_curl: 'o cabo da polia baixa passa rente ao braço atrás do tronco; clipe aprovado pelo usuário, a cápsula acusa ~4 cm a mais que a pele',
+};
 // Pares em que a cápsula exagera a pele (conferidos de perto na folha): só esse par sai da conta, com o motivo.
 const SHOULDER_PAD = [/^trunk×pad\d$/, 'ombreira no trapézio: o domo da cápsula do tronco acusa ~5 cm a mais que a pele (`foco=ombro`)'] as const;
 const LEG_PRESS_SEAT = [/^pelvis×block0$/, 'glúteo no assento: com o quadril fletido a cápsula da pelve passa da pele (`foco=quadril`)'] as const;
+const PREACHER = [/^((forearm_[rl]|trunk)×block0|(thigh_[rl]|pelvis)×block1)$/, 'peito no alto do estofado e pelve no assento (apoios do exercício): as cápsulas acusam até 4 cm a mais que a pele (`foco=ombro`)'] as const;
 const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
+  preacher_curl: PREACHER,
   hack_squat: SHOULDER_PAD,
   pendulum_squat: SHOULDER_PAD,
   standing_calf_raise: SHOULDER_PAD,

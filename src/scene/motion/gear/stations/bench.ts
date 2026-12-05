@@ -124,10 +124,9 @@ export const preacherBench: StationBuilder = ({ frames, kit }) => {
   const pad = all.find((e) => e.role === 'bench' && Math.abs(e.pitch) >= 15);
   if (!seat || !pad) return { group: g };
   const x = pad.center[0];
-  const [w, h, d] = pad.size;
-  // Chapa sob a almofada, com o suporte no meio; ponta alta (lado da pessoa) leva o apoio da barra.
+  const h = pad.size[1];
+  // Chapa sob a almofada, com o suporte no meio.
   const under = toWorld(pad, [0, -h / 2 - 0.03, 0]);
-  const high = toWorld(pad, [0, h / 2, -d / 2]);
   const yS = 0.06;
   const zSeat = seat.center[2];
   const zBack = zSeat - 0.22;
@@ -148,16 +147,5 @@ export const preacherBench: StationBuilder = ({ frames, kit }) => {
   // Almofada: coluna até a chapa, com mão-francesa para a base.
   kit.beam(g, [x, yS, under[2]], [x, under[1], under[2]], 0.07);
   kit.beam(g, [x, yS, zFront], [x, (yS + under[1]) / 2, under[2]], 0.045);
-  // Apoio da barra: dois braços da coluna até acima da ponta alta, cada um com um gancho em U por fora da almofada.
-  const restY = high[1] + 0.06;
-  const restZ = high[2] + 0.07;
-  const fork = (sx: number) => {
-    const rx = x + sx * (w / 2 + 0.04);
-    kit.beam(g, [x + sx * 0.05, under[1] - 0.05, under[2]], [rx, restY - 0.03, restZ], 0.035);
-    kit.rod(g, [rx, restY - 0.03, restZ - 0.035], [rx, restY - 0.03, restZ + 0.035], 0.012, 'chrome');
-    for (const dz of [-0.035, 0.035]) kit.rod(g, [rx, restY - 0.03, restZ + dz], [rx, restY + 0.02, restZ + dz], 0.008, 'chrome');
-  };
-  fork(-1);
-  fork(1);
   return { group: g };
 };

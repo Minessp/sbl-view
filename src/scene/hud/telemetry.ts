@@ -184,7 +184,11 @@ export class Telemetry {
       : [];
     const handleAt = h.full && L ? L.point : null;
 
-    if (segs.length) this.live.geometry.setPositions(segs);
+    if (segs.length) {
+      this.live.geometry.setPositions(segs);
+      // O three fixa o teto de instâncias no 1º desenho; sem zerar, o que passa do 1º quadro (arco, marcas) some.
+      Reflect.deleteProperty(this.live.geometry, '_maxInstanceCount');
+    }
     this.live.visible = segs.length > 0;
     this.tag(HUD_TAGS.angle, angleAt, angleText, cam, rect);
     this.tag(HUD_TAGS.load, loadAt, undefined, cam, rect);

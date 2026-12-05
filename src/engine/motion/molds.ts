@@ -167,7 +167,7 @@ export function curlClip(p: CurlParams): Base {
       {
         kind: 'block',
         role: 'seat',
-        center: [0, seatY - 0.04, 0.04],
+        center: [0, seatY - 0.07, 0.04],
         size: [0.34, 0.08, 0.36],
       },
       {
