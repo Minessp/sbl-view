@@ -10,9 +10,9 @@ export interface TextField {
 }
 
 const KEYS = new Set(['name', 'label', 'note', 'text', 'summary', 'origin', 'insertion', 'unmodeled', 'short', 'locator', 'aliases', 'setup', 'mistakes', 'population']);
-// Referências: título, autores e licença ficam no original; só a citação das fontes do próprio SBL View é texto nosso.
+// Referências: título, autores e licença ficam no original; só a citação das fontes do próprio SBL View (sbl_*, joelho, estática) é texto nosso.
 const ONLY = new Map([['references', new Set(['note'])]]);
-const OWN_CITATION = /^sbl_/;
+const OWN_CITATION = /^(sbl_|knee_torque_angle_lit|statics_textbook)/;
 
 /** Campos de texto traduzíveis de um arquivo, com o dono (id do item da raiz ou `_`) e o caminho dentro dele. */
 export function textFields(data: unknown, file: string): TextField[] {

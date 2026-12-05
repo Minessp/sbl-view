@@ -41,10 +41,12 @@
   "note": "Abstract checked: 29 active women, handheld dynamometer fixed by a strap; extensor torque greater at 90° of flexion (1.43 ± 0.50 N·m/kg·m) and lower at 0° (0.83 ± 0.30), difference among the three positions."
  },
  "knee_torque_angle_lit": {
-  "note": "Specific source not yet chosen. The shape of the knee capacity curve in the Lab is illustrative."
+  "note": "Specific source not yet chosen. The shape of the knee capacity curve in the Lab is illustrative.",
+  "citation": "Knee dynamometry literature: peak isometric extensor torque between ~50° and ~60° of flexion in some studies; others report larger angles depending on convention and method."
  },
  "statics_textbook": {
-  "note": "A physical principle, not a number. See Winter (2009), the kinetics chapter, for the full treatment."
+  "note": "A physical principle, not a number. See Winter (2009), the kinetics chapter, for the full treatment.",
+  "citation": "Rigid-body statics applied to human movement: net joint moment = sum of the distal weights times the horizontal moment arm (quasi-static analysis)."
  },
  "maeo2021_hamstrings": {
   "note": "Abstract checked: seated leg curl > lying in hamstring volume (+14% vs +9%), 12 weeks, 20 untrained adults, within-subject design."
