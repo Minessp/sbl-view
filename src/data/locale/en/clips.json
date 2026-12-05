@@ -1,0 +1,12 @@
+{"$":{"Pose e caminho autorais, conferidos no modelo; não é captura de movimento.":"Authored pose and path, checked against the model; not motion capture.","Pose e caminho autorais, conferidos no modelo; não é captura de movimento. Fundo com os cotovelos abertos e o halter perto da orelha.":"Authored pose and path, checked against the model; not motion capture. Bottom with the elbows out and the dumbbell near the ear."},
+"squat":{"evidence.note":"Trunk from the Lab's static balance (high bar, 100 kg, 80 kg body); grip and arms authored."},
+"front_squat":{"evidence.note":"Trunk from the Lab's static balance with the bar in front (80 kg); grip authored."},
+"goblet_squat":{"evidence.note":"Trunk from the Lab's static balance with the dumbbell at the chest (24 kg)."},
+"bulgarian_split_squat":{"evidence.note":"Front leg (right) authored; the rear leg closes on the bench by IK."},
+"reverse_lunge":{"evidence.note":"Front leg (right) authored; the rear leg descends by IK to the floor."},
+"sissy_squat":{"evidence.note":"Hip extended; knees forward with the heel rising. Authored path."},
+"back_extension":{"evidence.note":"Hips fixed on the axis of the femoral heads; extended legs closed on the support by IK."},
+"leaned_hip_abduction":{"evidence.note":"Trunk leaning forward over the flexed hip. Authored pose."},
+"leg_press_calf_raise":{"evidence.note":"Ankle fixed in space; the platform follows the tip of the foot."},
+"one_arm_dumbbell_row":{"evidence.note":"Left knee and left hand on the bench, right foot on the floor: the left shin is fixed in the padding (root), the hand closes by IK."},
+"shrug":{"evidence.note":"Authored pose and path, checked against the model; not motion capture. Hands beside the thighs, arm loose."}}

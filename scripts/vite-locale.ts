@@ -2,7 +2,10 @@
  * Idioma no HTML: `lang`, título, descrição, Open Graph, aviso sem JavaScript e manifesto vêm daqui (marcadores
  * `%SBL_*%` no index.html). No `vite preview`, `/en/...` sem extensão serve o `en/index.html` (Cloudflare: `_redirects`).
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import type { Plugin } from 'vite';
+import { applyOverlay } from '../src/data/locale/overlay.ts';
 
 export type Locale = 'pt-BR' | 'en';
 
@@ -45,6 +48,24 @@ export function localeHtml(locale: Locale): Plugin {
         if (/^\/en(\/|$)/.test(path) && !/\.[a-z0-9]+$/i.test(path)) req.url = '/en/index.html';
         next();
       });
+    },
+  };
+}
+
+/** No build em inglês, cada JSON do banco com sobreposição em `src/data/locale/en/` sai já traduzido. */
+export function localeData(): Plugin {
+  return {
+    name: 'sbl-locale-data',
+    enforce: 'pre',
+    load(id) {
+      const path = id.split('?')[0]?.replaceAll('\\', '/') ?? '';
+      if (!/\/src\/data\/(?!locale\/).*\.json$/.test(path)) return null;
+      const file = basename(path, '.json');
+      const over = path.replace(/\/src\/data\/.*$/, `/src/data/locale/en/${file}.json`);
+      if (!existsSync(over)) return null;
+      this.addWatchFile(over);
+      const data = applyOverlay(JSON.parse(readFileSync(path, 'utf8')) as unknown, JSON.parse(readFileSync(over, 'utf8')), file);
+      return JSON.stringify(data);
     },
   };
 }

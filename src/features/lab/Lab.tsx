@@ -6,6 +6,7 @@ import { getReference } from '@/data';
 import type { Confidence } from '@/data/schema/evidence';
 import { depthAt } from '@/engine/exercises/squat';
 import { fmt, t } from '@/i18n/app';
+import { LOCALE } from '@/i18n/locale';
 import { useStage } from '@/scene/stageStore';
 import { EvidenceSeal } from '@/ui/EvidenceSeal';
 import { effortRefs, rawEffort, sampleAt } from './derive';
@@ -257,10 +258,11 @@ function Charts({ series }: { series: VariantSeries[] }) {
         <div className="chart-grid">
           {TRACKED_MUSCLES.map((m) => {
             const pick = (s: VariantSeries) => s.lengths[m.key] ?? [];
+            const name = LOCALE === 'en' ? m.latin : m.label;
             return (
               <LineChart
                 key={m.key}
-                title={m.label}
+                title={name}
                 unit={m.biarticular ? t.lab.units.biarticular : t.lab.units.pctStanding}
                 xLabels={t.lab.depthEnds}
                 x={X}
@@ -268,7 +270,7 @@ function Charts({ series }: { series: VariantSeries[] }) {
                 marker={u}
                 zeroLine
                 yFormat={pct}
-                description={describe(m.label, series, (s) => pick(s).map((v) => v * 100), t.sr.pct)}
+                description={describe(name, series, (s) => pick(s).map((v) => v * 100), t.sr.pct)}
               />
             );
           })}

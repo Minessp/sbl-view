@@ -2,7 +2,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, normalizePath } from 'vite';
-import { localeHtml } from './scripts/vite-locale.ts';
+import { localeData, localeHtml } from './scripts/vite-locale.ts';
 import { fontPreload } from './scripts/vite-preload.ts';
 import { pwa } from './scripts/vite-pwa.ts';
 
@@ -48,7 +48,7 @@ export default defineConfig(({ command, mode }) => {
     // Cloudflare Pages: raiz. GitHub Pages: BASE_PATH=/sbl-view/ no build.
     // (Caminho relativo './' quebraria assets em rotas aninhadas.)
     base: process.env.BASE_PATH ?? '/',
-    plugins: [react(), fontPreload(), pwa(), localeHtml(locale)],
+    plugins: [react(), fontPreload(), pwa(), localeHtml(locale), ...(locale === 'en' ? [localeData()] : [])],
     // Data do build (rodapé) e idioma do pacote.
     // MODE fica "production" no inglês: libs testam `MODE !== 'production'` e deixariam código de dev (e o chunk do palco diferiria).
     define: {

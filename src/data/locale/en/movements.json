@@ -1,0 +1,278 @@
+{
+ "$": {
+  "O joelho do modelo só flete e estende: sem rotação.": "The model's knee only flexes and extends: no rotation.",
+  "Os dedos do pé são rígidos no segmento do pé.": "The toes are rigid within the foot segment.",
+  "Costelas rígidas no segmento do tórax: o modelo não respira.": "The ribs are rigid within the thorax segment: the model does not breathe.",
+  "A cabeça do modelo só flete e estende sobre o atlas.": "The model's head only flexes and extends on the atlas.",
+  "A mandíbula é rígida no segmento da cabeça.": "The jaw is rigid within the head segment.",
+  "O hioide é rígido no segmento do pescoço.": "The hyoid is rigid within the neck segment.",
+  "Músculo da mímica: move pele e lábios, não um osso do esqueleto.": "Facial expression muscle: it moves skin and lips, not a skeleton bone.",
+  "O rádio não é segmento: a pronação gira a mão inteira, então pronador e supinador não mudam de comprimento no modelo.": "The radius is not a segment: pronation rotates the whole hand, so pronator and supinator do not change length in the model.",
+  "A mão é um segmento só: os dedos não se movem no modelo.": "The hand is a single segment: the fingers do not move in the model.",
+  "Sem articulação: aumenta a pressão dentro do abdome.": "No joint: raises the pressure inside the abdomen."
+ },
+ "hip_flexion": {
+  "label": "Hip flexion"
+ },
+ "hip_extension": {
+  "label": "Hip extension"
+ },
+ "hip_abduction": {
+  "label": "Hip abduction"
+ },
+ "hip_adduction": {
+  "label": "Hip adduction"
+ },
+ "hip_internal_rotation": {
+  "label": "Hip internal rotation"
+ },
+ "hip_external_rotation": {
+  "label": "Hip external rotation"
+ },
+ "knee_flexion": {
+  "label": "Knee flexion"
+ },
+ "knee_extension": {
+  "label": "Knee extension"
+ },
+ "knee_internal_rotation": {
+  "label": "Knee internal rotation"
+ },
+ "knee_external_rotation": {
+  "label": "Knee external rotation"
+ },
+ "ankle_dorsiflexion": {
+  "label": "Dorsiflexion"
+ },
+ "ankle_plantarflexion": {
+  "label": "Plantar flexion"
+ },
+ "ankle_inversion": {
+  "label": "Foot inversion"
+ },
+ "ankle_eversion": {
+  "label": "Foot eversion"
+ },
+ "toe_flexion": {
+  "label": "Toe flexion"
+ },
+ "toe_extension": {
+  "label": "Toe extension"
+ },
+ "toe_abduction": {
+  "label": "Toe abduction"
+ },
+ "toe_adduction": {
+  "label": "Toe adduction"
+ },
+ "trunk_flexion": {
+  "label": "Trunk flexion"
+ },
+ "trunk_extension": {
+  "label": "Trunk extension"
+ },
+ "trunk_lateral_flexion": {
+  "label": "Trunk lateral flexion"
+ },
+ "trunk_rotation_same": {
+  "label": "Trunk rotation to the same side"
+ },
+ "trunk_rotation_opposite": {
+  "label": "Trunk rotation to the opposite side"
+ },
+ "abdominal_compression": {
+  "label": "Abdominal compression"
+ },
+ "inspiration": {
+  "label": "Inspiration (raises the ribs)"
+ },
+ "expiration": {
+  "label": "Forced expiration (lowers the ribs)"
+ },
+ "neck_flexion": {
+  "label": "Neck flexion"
+ },
+ "neck_extension": {
+  "label": "Neck extension"
+ },
+ "neck_lateral_flexion": {
+  "label": "Neck lateral flexion"
+ },
+ "neck_rotation_same": {
+  "label": "Head rotation to the same side"
+ },
+ "neck_rotation_opposite": {
+  "label": "Head rotation to the opposite side"
+ },
+ "head_flexion": {
+  "label": "Head flexion (nodding)"
+ },
+ "head_extension": {
+  "label": "Head extension"
+ },
+ "head_lateral_flexion": {
+  "label": "Head tilt on the atlas"
+ },
+ "head_rotation": {
+  "label": "Head rotation on the axis"
+ },
+ "jaw_elevation": {
+  "label": "Jaw elevation (closing the mouth)"
+ },
+ "jaw_depression": {
+  "label": "Jaw depression (opening the mouth)"
+ },
+ "jaw_protrusion": {
+  "label": "Jaw protrusion"
+ },
+ "jaw_retrusion": {
+  "label": "Jaw retrusion"
+ },
+ "jaw_lateral": {
+  "label": "Jaw lateral movement to the opposite side"
+ },
+ "hyoid_elevation": {
+  "label": "Hyoid elevation (swallowing)"
+ },
+ "hyoid_depression": {
+  "label": "Depression of the hyoid and larynx"
+ },
+ "brow_raise": {
+  "label": "Raise the eyebrows and wrinkle the forehead"
+ },
+ "brow_lower": {
+  "label": "Frown and lower the eyebrows"
+ },
+ "scalp_back": {
+  "label": "Pull the scalp back"
+ },
+ "eye_close": {
+  "label": "Close the eyelids"
+ },
+ "nose_flare": {
+  "label": "Compress or flare the nostrils"
+ },
+ "lip_close": {
+  "label": "Close and purse the lips"
+ },
+ "cheek_compress": {
+  "label": "Compress the cheeks"
+ },
+ "mouth_corner_up": {
+  "label": "Raise the corner of the mouth (smile)"
+ },
+ "mouth_corner_lateral": {
+  "label": "Pull the corner of the mouth sideways"
+ },
+ "mouth_corner_down": {
+  "label": "Lower the corner of the mouth"
+ },
+ "upper_lip_raise": {
+  "label": "Raise the upper lip"
+ },
+ "lower_lip_lower": {
+  "label": "Lower the lower lip"
+ },
+ "chin_raise": {
+  "label": "Raise and wrinkle the chin skin"
+ },
+ "neck_skin_tense": {
+  "label": "Tense the neck skin"
+ },
+ "scapular_elevation": {
+  "label": "Scapular elevation"
+ },
+ "scapular_depression": {
+  "label": "Scapular depression"
+ },
+ "scapular_retraction": {
+  "label": "Scapular retraction"
+ },
+ "scapular_protraction": {
+  "label": "Scapular protraction"
+ },
+ "scapular_upward_rotation": {
+  "label": "Scapular upward rotation"
+ },
+ "scapular_downward_rotation": {
+  "label": "Scapular downward rotation"
+ },
+ "shoulder_flexion": {
+  "label": "Shoulder flexion"
+ },
+ "shoulder_extension": {
+  "label": "Shoulder extension"
+ },
+ "shoulder_abduction": {
+  "label": "Shoulder abduction"
+ },
+ "shoulder_adduction": {
+  "label": "Shoulder adduction"
+ },
+ "shoulder_horizontal_adduction": {
+  "label": "Shoulder horizontal adduction"
+ },
+ "shoulder_horizontal_abduction": {
+  "label": "Shoulder horizontal abduction"
+ },
+ "shoulder_internal_rotation": {
+  "label": "Shoulder internal rotation"
+ },
+ "shoulder_external_rotation": {
+  "label": "Shoulder external rotation"
+ },
+ "elbow_flexion": {
+  "label": "Elbow flexion"
+ },
+ "elbow_extension": {
+  "label": "Elbow extension"
+ },
+ "forearm_supination": {
+  "label": "Forearm supination"
+ },
+ "forearm_pronation": {
+  "label": "Forearm pronation"
+ },
+ "wrist_flexion": {
+  "label": "Wrist flexion"
+ },
+ "wrist_extension": {
+  "label": "Wrist extension"
+ },
+ "wrist_radial_deviation": {
+  "label": "Wrist radial deviation"
+ },
+ "wrist_ulnar_deviation": {
+  "label": "Wrist ulnar deviation"
+ },
+ "finger_flexion": {
+  "label": "Finger flexion"
+ },
+ "finger_extension": {
+  "label": "Finger extension"
+ },
+ "finger_abduction": {
+  "label": "Finger abduction"
+ },
+ "finger_adduction": {
+  "label": "Finger adduction"
+ },
+ "little_finger_opposition": {
+  "label": "Little finger opposition"
+ },
+ "thumb_flexion": {
+  "label": "Thumb flexion"
+ },
+ "thumb_extension": {
+  "label": "Thumb extension"
+ },
+ "thumb_abduction": {
+  "label": "Thumb abduction"
+ },
+ "thumb_adduction": {
+  "label": "Thumb adduction"
+ },
+ "thumb_opposition": {
+  "label": "Thumb opposition"
+ }
+}

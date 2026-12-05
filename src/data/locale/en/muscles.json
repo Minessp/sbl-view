@@ -1,0 +1,819 @@
+{
+ "$": {
+  "Glúteo máximo": "Gluteus maximus",
+  "Cap. 11, tabelas de músculos": "Ch. 11, muscle tables",
+  "Descrição clássica de livro-texto. A tabela do OpenStax é parcial e tem erros (ver a nota da referência).": "Classic textbook description. The OpenStax table is partial and has errors (see the reference note).",
+  "Glúteo médio": "Gluteus medius",
+  "Fora dela a linha central da malha passa sobre o eixo e o modelo deixa de representar o músculo; o gráfico para aqui.": "Beyond it, the mesh centerline passes over the axis and the model stops representing the muscle; the chart stops here.",
+  "Reto femoral": "Rectus femoris",
+  "Tuberosidade da tíbia, pelo tendão patelar": "Tibial tuberosity, via the patellar tendon",
+  "Cilindro nos côndilos e na patela: sem ele a linha central corta por dentro do joelho em flexão funda.": "Cylinder around the condyles and patella: without it the centerline cuts through the inside of the knee in deep flexion.",
+  "Vasto lateral": "Vastus lateralis",
+  "Vasto medial": "Vastus medialis",
+  "Vasto intermédio": "Vastus intermedius",
+  "Adutor magno": "Adductor magnus",
+  "Adutor longo": "Adductor longus",
+  "Flexor perto da posição em pé; com o quadril muito fletido, a linha de ação passa para trás do eixo e ele vira extensor.": "Flexor near the standing position; with the hip deeply flexed, the line of action passes behind the axis and it becomes an extensor.",
+  "Cabeça longa": "Long head",
+  "Cilindro atrás dos côndilos femorais: mantém a linha fora do osso em flexão funda.": "Cylinder behind the femoral condyles: keeps the line clear of the bone in deep flexion.",
+  "Cabeça curta": "Short head",
+  "Semitendíneo": "Semitendinosus",
+  "Túber isquiático": "Ischial tuberosity",
+  "Face medial da tíbia proximal (pata de ganso)": "Medial surface of the proximal tibia (pes anserinus)",
+  "Semimembranáceo": "Semimembranosus",
+  "Calcâneo, pelo tendão do calcâneo": "Calcaneus, via the calcaneal tendon",
+  "Cabeça medial": "Medial head",
+  "Cabeça lateral": "Lateral head",
+  "Sóleo": "Soleus",
+  "Tibial anterior": "Tibialis anterior",
+  "Reto do abdome": "Rectus abdominis",
+  "Oblíquo externo": "External oblique",
+  "Latíssimo do dorso": "Latissimus dorsi",
+  "Terço lateral da clavícula, acrômio e espinha da escápula": "Lateral third of the clavicle, acromion and spine of the scapula",
+  "Parte clavicular. Fora dela a linha central da malha passa sobre o eixo e o modelo deixa de representar o músculo; o gráfico para aqui.": "Clavicular part. Beyond it, the mesh centerline passes over the axis and the model stops representing the muscle; the chart stops here.",
+  "Braquial": "Brachialis",
+  "Cilindro no olécrano: sem ele a linha cruza o eixo do cotovelo em flexão funda.": "Cylinder on the olecranon: without it the line crosses the elbow axis in deep flexion.",
+  "Ponta do olécrano, 2,5 cm atrás do eixo do cotovelo: a linha central da malha termina quase sobre o eixo.": "Tip of the olecranon, 2.5 cm behind the elbow axis: the mesh centerline ends almost on the axis.",
+  "Esternocleidomastóideo": "Sternocleidomastoid",
+  "Glúteo mínimo": "Gluteus minimus",
+  "Tensor da fáscia lata": "Tensor fasciae latae",
+  "Sartório": "Sartorius",
+  "Grácil": "Gracilis",
+  "Corpo e ramo inferior do púbis": "Body and inferior ramus of the pubis",
+  "Pectíneo": "Pectineus",
+  "Adutor curto": "Adductor brevis",
+  "Tibial posterior": "Tibialis posterior",
+  "Sulco atrás do maléolo lateral, que desce abaixo do eixo do tornozelo: o tendão contorna essa polia antes de ir ao pé.": "Groove behind the lateral malleolus, which descends below the ankle axis: the tendon wraps around this pulley before reaching the foot.",
+  "Oblíquo interno": "Internal oblique",
+  "Para o mesmo lado.": "To the same side.",
+  "Quadrado do lombo": "Quadratus lumborum",
+  "Multífido": "Multifidus",
+  "Redondo maior": "Teres major",
+  "Levantador da escápula": "Levator scapulae",
+  "Serrátil anterior": "Serratus anterior",
+  "Peitoral menor": "Pectoralis minor",
+  "Processo coracoide da escápula": "Coracoid process of the scapula",
+  "Supraespinal": "Supraspinatus",
+  "Infraespinal": "Infraspinatus",
+  "Redondo menor": "Teres minor",
+  "Subescapular": "Subscapularis",
+  "Braquiorradial": "Brachioradialis",
+  "Ancôneo": "Anconeus",
+  "Pronador redondo": "Pronator teres",
+  "Plantar": "Plantaris",
+  "Poplíteo": "Popliteus",
+  "Extensor longo dos dedos": "Extensor digitorum longus",
+  "Extensor longo do hálux": "Extensor hallucis longus",
+  "Falange distal do hálux": "Distal phalanx of the big toe",
+  "Hálux.": "Big toe.",
+  "Flexor longo dos dedos": "Flexor digitorum longus",
+  "Sulco atrás do maléolo medial (o do flexor do hálux fica atrás do tálus), abaixo do eixo do tornozelo: o tendão contorna essa polia antes de ir ao pé.": "Groove behind the medial malleolus (the one for flexor hallucis is behind the talus), below the ankle axis: the tendon wraps around this pulley before reaching the foot.",
+  "Flexor longo do hálux": "Flexor hallucis longus",
+  "Abdutor do hálux": "Abductor hallucis",
+  "Tuberosidade do calcâneo e aponeurose plantar": "Calcaneal tuberosity and plantar aponeurosis",
+  "Cabeça oblíqua": "Oblique head",
+  "Cabeça transversa": "Transverse head",
+  "Abdutor do dedo mínimo do pé": "Abductor digiti minimi (foot)",
+  "Base da falange proximal do 5º dedo": "Base of the proximal phalanx of the 5th toe",
+  "5º dedo.": "5th toe.",
+  "Flexor curto do dedo mínimo": "Flexor digiti minimi brevis",
+  "Flexor curto dos dedos": "Flexor digitorum brevis",
+  "Quadrado plantar": "Quadratus plantae",
+  "Lumbricais do pé": "Lumbricals of the foot",
+  "Expansões extensoras do 2º ao 5º dedo": "Extensor expansions of toes 2 to 5",
+  "Articulações metatarsofalângicas.": "Metatarsophalangeal joints.",
+  "Articulações interfalângicas.": "Interphalangeal joints.",
+  "Bases das falanges proximais e expansões extensoras": "Bases of the proximal phalanges and extensor expansions",
+  "Interósseos dorsais": "Dorsal interossei",
+  "Extensor curto dos dedos": "Extensor digitorum brevis",
+  "Piramidal": "Pyramidalis",
+  "Transverso do abdome": "Transversus abdominis",
+  "Rotadores": "Rotatores",
+  "O modelo dobra a coluna lombar inteira em L5-S1 e o tórax é rígido: músculo curto entre vértebras vizinhas não muda de comprimento.": "The model bends the whole lumbar spine at L5-S1 and the thorax is rigid: a short muscle between neighboring vertebrae does not change length.",
+  "Papel respiratório discutido.": "Respiratory role debated.",
+  "Intercostais externos": "External intercostals",
+  "Intercostais internos": "Internal intercostals",
+  "Subclávio": "Subclavius",
+  "Longo do pescoço": "Longus colli",
+  "Longo da cabeça": "Longus capitis",
+  "Parte basilar do occipital": "Basilar part of the occipital bone",
+  "Reto anterior da cabeça": "Rectus capitis anterior",
+  "Reto lateral da cabeça": "Rectus capitis lateralis",
+  "Milo-hióideo": "Mylohyoid",
+  "Estilo-hióideo": "Stylohyoid",
+  "Corpo do hioide": "Body of the hyoid",
+  "Gênio-hióideo": "Geniohyoid",
+  "Omo-hióideo": "Omohyoid",
+  "Esterno-hióideo": "Sternohyoid",
+  "Esternotireóideo": "Sternothyroid",
+  "Cartilagem tireóidea": "Thyroid cartilage",
+  "Tíreo-hióideo": "Thyrohyoid",
+  "Temporal": "Temporalis",
+  "Pterigóideo medial": "Medial pterygoid",
+  "Temporoparietal": "Temporoparietalis",
+  "Corrugador do supercílio": "Corrugator supercilii",
+  "Prócero": "Procerus",
+  "Nasal": "Nasalis",
+  "Abaixador do septo nasal": "Depressor septi nasi",
+  "Levantador do lábio superior e da asa do nariz": "Levator labii superioris alaeque nasi",
+  "Levantador do lábio superior": "Levator labii superioris",
+  "Zigomático maior": "Zygomaticus major",
+  "Canto da boca": "Corner of the mouth",
+  "Zigomático menor": "Zygomaticus minor",
+  "Levantador do ângulo da boca": "Levator anguli oris",
+  "Risório": "Risorius",
+  "Bucinador": "Buccinator",
+  "Orbicular da boca": "Orbicularis oris",
+  "Abaixador do ângulo da boca": "Depressor anguli oris",
+  "Linha oblíqua da mandíbula": "Oblique line of the mandible",
+  "Abaixador do lábio inferior": "Depressor labii inferioris",
+  "Mentual": "Mentalis",
+  "Platisma": "Platysma",
+  "Coracobraquial": "Coracobrachialis",
+  "Flexor profundo dos dedos": "Flexor digitorum profundus",
+  "Flexor longo do polegar": "Flexor pollicis longus",
+  "Pronador quadrado": "Pronator quadratus",
+  "Supinador": "Supinator",
+  "Abdutor longo do polegar": "Abductor pollicis longus",
+  "Extensor curto do polegar": "Extensor pollicis brevis",
+  "Base da falange proximal do polegar": "Base of the proximal phalanx of the thumb",
+  "Extensor longo do polegar": "Extensor pollicis longus",
+  "Extensor do indicador": "Extensor indicis",
+  "Dedo mínimo.": "Little finger.",
+  "Lumbricais da mão": "Lumbricals of the hand",
+  "Articulações metacarpofalângicas.": "Metacarpophalangeal joints."
+ },
+ "gluteus_maximus": {
+  "origin": "Posterior surface of the ilium, sacrum, coccyx and sacrotuberous ligament",
+  "insertion": "Gluteal tuberosity of the femur and iliotibial tract",
+  "actions.2.unmodeled": "Only the upper fibers abduct; the centerline of the whole muscle passes below the axis and the model gives adduction.",
+  "actions.2.evidence.note": "Upper fibers.",
+  "parts.0.wrap.evidence.note": "Cylinder around the hip, behind and below: keeps the line clear of the bone with the hip deeply flexed."
+ },
+ "gluteus_medius": {
+  "origin": "External surface of the ilium, between the anterior and posterior gluteal lines",
+  "insertion": "Greater trochanter of the femur",
+  "actions.1.unmodeled": "Only the anterior fibers rotate internally; the centerline of the whole muscle gives an external rotation arm.",
+  "actions.1.evidence.note": "Anterior fibers."
+ },
+ "iliopsoas": {
+  "name": "Iliopsoas",
+  "origin": "Bodies and transverse processes of T12 to L5 (psoas) and iliac fossa (iliacus)",
+  "insertion": "Lesser trochanter of the femur",
+  "actions.1.evidence.note": "With the femur fixed, it flexes the pelvis and lumbar spine over the thigh.",
+  "parts.0.name": "Iliacus",
+  "parts.1.name": "Psoas major"
+ },
+ "rectus_femoris": {
+  "origin": "Anterior inferior iliac spine and superior rim of the acetabulum"
+ },
+ "vastus_lateralis": {
+  "origin": "Greater trochanter and lateral lip of the linea aspera"
+ },
+ "vastus_medialis": {
+  "origin": "Intertrochanteric line and medial lip of the linea aspera"
+ },
+ "vastus_intermedius": {
+  "origin": "Anterior and lateral surfaces of the femoral shaft"
+ },
+ "adductor_magnus": {
+  "origin": "Ischiopubic ramus and ischial tuberosity",
+  "insertion": "Linea aspera and adductor tubercle of the femur",
+  "actions.1.evidence.note": "A single path for the whole muscle: the line passes behind the axis only with the hip flexed. The ischiocondylar part, an extensor through the whole range, is not separated in the mesh."
+ },
+ "adductor_longus": {
+  "origin": "Body of the pubis, below the pubic crest",
+  "insertion": "Middle third of the linea aspera"
+ },
+ "biceps_femoris": {
+  "name": "Biceps femoris",
+  "origin": "Ischial tuberosity (long head) and linea aspera (short head)",
+  "insertion": "Head of the fibula",
+  "actions.1.evidence.note": "Only the long head crosses the hip; the model draws only that one."
+ },
+ "semimembranosus": {
+  "insertion": "Posterior surface of the medial condyle of the tibia"
+ },
+ "gastrocnemius": {
+  "name": "Gastrocnemius",
+  "origin": "Medial and lateral condyles of the femur"
+ },
+ "soleus": {
+  "origin": "Head and posterior surface of the fibula and soleal line of the tibia"
+ },
+ "tibialis_anterior": {
+  "origin": "Lateral condyle and proximal half of the lateral surface of the tibia",
+  "insertion": "Medial cuneiform and base of the first metatarsal"
+ },
+ "rectus_abdominis": {
+  "origin": "Pubic crest and symphysis",
+  "insertion": "Costal cartilages of ribs 5 to 7 and xiphoid process"
+ },
+ "external_oblique": {
+  "origin": "External surfaces of ribs 5 to 12",
+  "insertion": "Iliac crest, linea alba and pubis, via the aponeurosis",
+  "actions.0.evidence.note": "Rotates the trunk to the opposite side. Model: with the trunk already rotated more than 10° to the opposite side, the centerline loses its arm."
+ },
+ "erector_spinae": {
+  "name": "Erector spinae",
+  "origin": "Sacrum, iliac crest and lumbar spinous processes",
+  "insertion": "Ribs, transverse processes and thoracic and cervical spinous processes",
+  "actions.1.evidence.note": "Model: with the trunk tilted to the other side beyond 15°, the longissimus line passes over the axis.",
+  "actions.2.unmodeled": "The model's path follows only the lumbar and thoracic portion (the first mesh of the part); the cervical portion is not included.",
+  "parts.0.name": "Iliocostalis",
+  "parts.1.name": "Longissimus",
+  "parts.2.name": "Spinalis"
+ },
+ "latissimus_dorsi": {
+  "origin": "Spinous processes of T7 to L5, thoracolumbar fascia, iliac crest and lower ribs",
+  "insertion": "Floor of the intertubercular groove of the humerus",
+  "actions.1.evidence.note": "Model: with the arm crossed in front of the body the line passes over the axis.",
+  "actions.2.unmodeled": "The model's centerline passes almost over the long axis of the humerus and gives a small external rotation arm."
+ },
+ "trapezius": {
+  "name": "Trapezius",
+  "origin": "Occipital bone, nuchal ligament and spinous processes of C7 to T12",
+  "actions.3.unmodeled": "The upper fibers rotate the scapula by elevating the clavicle, and the lower fibers pull the root of the spine: in the model upward rotation happens only at the acromioclavicular joint, which the two lines barely cross.",
+  "actions.6.evidence.note": "Model: with the head already rotated more than 30° to the opposite side the line loses its arm.",
+  "parts.0.name": "Descending part (upper)",
+  "parts.1.name": "Transverse part (middle)",
+  "parts.2.name": "Ascending part (lower)"
+ },
+ "pectoralis_major": {
+  "name": "Pectoralis major",
+  "origin": "Medial half of the clavicle (clavicular part), sternum and costal cartilages (sternocostal part)",
+  "insertion": "Lateral lip of the intertubercular groove of the humerus",
+  "actions.0.evidence.note": "Model: with the arm already crossed in front the line loses its arm.",
+  "actions.1.evidence.note": "Model: with the arm crossed in front of the body the line passes over the axis; above 90° the clavicular part becomes an abductor (an inversion of the known action).",
+  "actions.2.evidence.note": "Model: beyond 30° of internal rotation the line passes over the axis.",
+  "actions.4.evidence.note": "Sternocostal part, starting from the arm already raised in front.",
+  "parts.0.name": "Clavicular part",
+  "parts.1.name": "Sternocostal part",
+  "parts.2.name": "Abdominal part"
+ },
+ "deltoid": {
+  "name": "Deltoid",
+  "insertion": "Deltoid tuberosity of the humerus",
+  "actions.0.evidence.note": "Acromial part. Model: above 90° the centerline passes over the center of the humeral head.",
+  "actions.2.evidence.note": "Spinal part. Beyond it, the mesh centerline passes over the axis and the model stops representing the muscle; the chart stops here.",
+  "actions.3.evidence.note": "Model: with the arm forward or crossed the line passes over the axis.",
+  "parts.0.name": "Clavicular part (anterior)",
+  "parts.1.name": "Acromial part (lateral)",
+  "parts.2.name": "Spinal part (posterior)"
+ },
+ "biceps_brachii": {
+  "name": "Biceps brachii",
+  "origin": "Supraglenoid tubercle (long head) and coracoid process (short head)",
+  "insertion": "Radial tuberosity and bicipital aponeurosis",
+  "parts.0.path.0.note": "Supraglenoid tubercle, above the glenoid (the long head tendon is not in the mesh).",
+  "parts.1.path.0.note": "Coracoid process: proximal end of the coracobrachialis centerline.",
+  "parts.1.path.2.note": "Radial tuberosity: distal end of the long head."
+ },
+ "brachialis": {
+  "origin": "Distal half of the anterior surface of the humerus",
+  "insertion": "Coronoid process and tuberosity of the ulna"
+ },
+ "triceps_brachii": {
+  "name": "Triceps brachii",
+  "origin": "Infraglenoid tubercle of the scapula (long head) and posterior surface of the humerus (lateral and medial heads)",
+  "insertion": "Olecranon of the ulna",
+  "actions.1.evidence.note": "Only the long head crosses the shoulder. Beyond it, the mesh centerline passes over the axis and the model stops representing the muscle; the chart stops here."
+ },
+ "forearm_flexors": {
+  "name": "Forearm flexors",
+  "origin": "Medial epicondyle of the humerus, via the common flexor tendon",
+  "insertion": "Carpal bones, metacarpals and phalanges, palmar surface",
+  "actions.0.evidence.note": "With the wrist extended the line passes over the axis; the chart stops here.",
+  "actions.1.evidence.note": "Model: with the wrist in ulnar deviation beyond 5° the line passes over the axis.",
+  "parts.0.name": "Flexor carpi radialis",
+  "parts.1.name": "Palmaris longus",
+  "parts.2.name": "Flexor carpi ulnaris",
+  "parts.3.name": "Flexor digitorum superficialis"
+ },
+ "forearm_extensors": {
+  "name": "Forearm extensors",
+  "origin": "Lateral epicondyle of the humerus, via the common extensor tendon",
+  "insertion": "Metacarpals and phalanges, dorsal surface",
+  "actions.0.evidence.note": "With the wrist flexed the line passes over the axis; the chart stops here.",
+  "parts.0.name": "Extensor carpi radialis (longus and brevis)",
+  "parts.1.name": "Extensor digitorum",
+  "parts.2.name": "Extensor carpi ulnaris"
+ },
+ "sternocleidomastoid": {
+  "origin": "Manubrium of the sternum and medial third of the clavicle",
+  "insertion": "Mastoid process of the temporal bone",
+  "actions.1.evidence.note": "Rotates the head to the opposite side. Model: with the head already rotated more than 30° to the opposite side the line loses its arm."
+ },
+ "gluteus_minimus": {
+  "origin": "Gluteal surface of the ilium, between the anterior and inferior gluteal lines",
+  "insertion": "Greater trochanter of the femur, anterior surface",
+  "actions.1.evidence.note": "Anterior fibers. Model: only with the hip in external rotation; from 0° onward the centerline of the whole muscle lies behind the axis."
+ },
+ "tensor_fasciae_latae": {
+  "origin": "Anterior superior iliac spine and adjacent iliac crest",
+  "insertion": "Iliotibial tract, which continues to the lateral condyle of the tibia",
+  "actions.2.evidence.note": "Model: from 10° of internal rotation the line passes over the axis."
+ },
+ "deep_external_rotators": {
+  "name": "Deep external rotators",
+  "origin": "Anterior surface of the sacrum, ischium and margin of the obturator foramen",
+  "insertion": "Greater trochanter and intertrochanteric crest of the femur",
+  "actions.1.evidence.note": "Piriformis, with the hip flexed. Model: the gemelli abduct only with the hip already abducted; the obturator internus abducts with the hip flexed, outside the test pose.",
+  "actions.3.evidence.note": "Model: after 10° of external rotation the line passes over the axis.",
+  "parts.0.name": "Piriformis",
+  "parts.1.name": "Superior and inferior gemelli",
+  "parts.2.name": "Obturator internus",
+  "parts.2.path.0.note": "Origin on the inner surface of the obturator membrane (anterior end of the mesh centerline).",
+  "parts.2.path.1.note": "Pulley at the lesser sciatic notch (posterior end of the centerline).",
+  "parts.2.path.2.note": "Tendon to the medial surface of the greater trochanter, next to the gemelli insertion (the mesh has no tendon).",
+  "parts.3.name": "Quadratus femoris",
+  "parts.4.name": "Obturator externus"
+ },
+ "sartorius": {
+  "origin": "Anterior superior iliac spine",
+  "actions.1.evidence.note": "On the mesh centerline the sartorius passes behind the knee axis only with the knee already flexed.",
+  "actions.3.evidence.note": "Model: with the hip already in internal rotation beyond 20° the line passes over the axis."
+ },
+ "gracilis": {
+  "actions.1.evidence.note": "Near full extension the gracilis line passes almost over the knee axis; the model gives it a flexor arm only from 20°."
+ },
+ "pectineus": {
+  "origin": "Pectineal line of the pubis",
+  "insertion": "Pectineal line of the femur, below the lesser trochanter"
+ },
+ "adductor_brevis": {
+  "insertion": "Pectineal line and proximal part of the linea aspera of the femur"
+ },
+ "tibialis_posterior": {
+  "origin": "Interosseous membrane and posterior surfaces of the tibia and fibula",
+  "insertion": "Tuberosity of the navicular, cuneiforms and bases of metatarsals II to IV",
+  "actions.0.evidence.note": "Range checked: with the foot already inverted beyond 10°, the tendon behind the medial malleolus touches the model's simplified inversion axis (anteroposterior, through the ankle center) and the moment arm falls below 2 mm.",
+  "parts.0.path.1.note": "Groove behind the medial malleolus, which descends below the ankle axis: the tendon wraps around this pulley before reaching the foot."
+ },
+ "fibulares": {
+  "name": "Fibular (peroneal) muscles",
+  "origin": "Lateral surface of the fibula (longus: proximal two thirds; brevis: distal two thirds)",
+  "insertion": "Longus: medial cuneiform and base of the 1st metatarsal; brevis: base of the 5th metatarsal",
+  "actions.1.evidence.note": "Range checked: the fibularis brevis centerline wraps the lateral malleolus right at the model's simplified inversion axis (anteroposterior, through the ankle center); only with the foot inverted does the moment arm exceed 2 mm.",
+  "parts.0.name": "Fibularis longus",
+  "parts.1.name": "Fibularis brevis",
+  "parts.2.name": "Fibularis tertius"
+ },
+ "internal_oblique": {
+  "origin": "Thoracolumbar fascia, iliac crest and inguinal ligament",
+  "insertion": "Ribs X to XII, linea alba and pubis",
+  "actions.1.unmodeled": "Broad sheet: a single centerline does not represent the fibers that perform this action."
+ },
+ "quadratus_lumborum": {
+  "origin": "Posterior iliac crest and iliolumbar ligament",
+  "insertion": "Rib XII and transverse processes of L1 to L4",
+  "actions.1.evidence.note": "Bilateral."
+ },
+ "multifidus": {
+  "origin": "Sacrum, ilium and transverse and mammillary processes from L5 to C4",
+  "insertion": "Spinous processes of two to four vertebrae above",
+  "actions.1.unmodeled": "The model gives an almost null arm and on the wrong side; rotation by the multifidus is small and debated.",
+  "actions.1.evidence.note": "To the opposite side.",
+  "parts.0.path.0.note": "Dorsal surface of the sacrum: proximal end of the longissimus thoracis."
+ },
+ "teres_major": {
+  "origin": "Inferior angle of the scapula, posterior surface",
+  "insertion": "Crest of the lesser tubercle of the humerus",
+  "actions.2.unmodeled": "The model's centerline passes almost over the long axis of the humerus and gives an external rotation arm."
+ },
+ "rhomboids": {
+  "name": "Rhomboids",
+  "origin": "Spinous processes of C7 to T5 (minor: C7–T1; major: T2–T5)",
+  "insertion": "Medial border of the scapula, from the root of the spine to the inferior angle",
+  "actions.0.evidence.note": "Model: only from the neutral position to protraction; once retracted, the line passes over the axis.",
+  "actions.2.evidence.note": "Model: only with the clavicle already elevated; near neutral the rhomboid major line passes over the axis.",
+  "parts.0.name": "Rhomboid major",
+  "parts.1.name": "Rhomboid minor"
+ },
+ "levator_scapulae": {
+  "origin": "Transverse processes of C1 to C4",
+  "insertion": "Superior angle and medial border of the scapula, above the spine",
+  "actions.0.evidence.note": "Model: only near neutral; with the clavicle elevated the insertion at the superior angle rises with it and the path crosses the axis.",
+  "actions.2.evidence.note": "Model: the path crosses the axis near neutral; only from the neck tilted to the other side.",
+  "actions.3.evidence.note": "Model: only with the head rotated to the opposite side; rotated to the same side the line crosses the axis."
+ },
+ "serratus_anterior": {
+  "origin": "External surfaces of ribs I to VIII or IX",
+  "insertion": "Costal surface of the medial border of the scapula",
+  "actions.1.evidence.note": "Lower fibers. Model: near neutral; beyond 10° the two-point path crosses the acromioclavicular axis.",
+  "parts.0.path.0.note": "Origin on the digitations of the middle ribs, at the axillary line (point on the mesh centerline).",
+  "parts.0.path.1.note": "Insertion on the costal surface of the medial border, near the inferior angle (origin of the teres major in the mesh)."
+ },
+ "pectoralis_minor": {
+  "origin": "Ribs III to V, near the cartilages",
+  "actions.2.evidence.note": "Model: only with the scapula already rotated upward; near neutral the line passes over the axis."
+ },
+ "supraspinatus": {
+  "origin": "Supraspinous fossa of the scapula",
+  "insertion": "Superior facet of the greater tubercle of the humerus",
+  "actions.0.evidence.note": "Mainly at the start of the movement. Model: above 110° the line passes over the center of the humeral head.",
+  "actions.1.evidence.note": "Model: only with the arm in internal rotation."
+ },
+ "infraspinatus": {
+  "origin": "Infraspinous fossa of the scapula",
+  "insertion": "Middle facet of the greater tubercle of the humerus"
+ },
+ "teres_minor": {
+  "origin": "Lateral border of the scapula, upper two thirds",
+  "insertion": "Inferior facet of the greater tubercle of the humerus",
+  "actions.1.evidence.note": "Model: above 50° of abduction the line passes over the axis."
+ },
+ "subscapularis": {
+  "origin": "Subscapular fossa of the scapula",
+  "insertion": "Lesser tubercle of the humerus",
+  "actions.1.evidence.note": "Model: with the arm at the side the line passes over the center of the humeral head."
+ },
+ "brachioradialis": {
+  "origin": "Lateral supracondylar ridge of the humerus",
+  "insertion": "Styloid process of the radius",
+  "actions.0.evidence.note": "Strongest with the forearm in neutral position.",
+  "actions.1.evidence.note": "Brings the forearm to the neutral position, from supinated or pronated."
+ },
+ "anconeus": {
+  "origin": "Lateral epicondyle of the humerus",
+  "insertion": "Olecranon and proximal posterior surface of the ulna"
+ },
+ "pronator_teres": {
+  "origin": "Medial epicondyle of the humerus and coronoid process of the ulna",
+  "insertion": "Lateral surface of the radius, mid-shaft"
+ },
+ "splenius": {
+  "name": "Splenius",
+  "origin": "Nuchal ligament and spinous processes of C7 to T6",
+  "insertion": "Head: mastoid process and superior nuchal line; neck: transverse processes of C1 to C3",
+  "actions.1.evidence.note": "To the same side. Model: with the head already rotated more than 30° to the same side the line loses its arm.",
+  "actions.2.evidence.note": "Model: with the neck tilted to the other side beyond 25° the splenius capitis line passes over the axis.",
+  "parts.0.name": "Splenius capitis",
+  "parts.1.name": "Splenius cervicis"
+ },
+ "plantaris": {
+  "origin": "Lateral supracondylar line of the femur",
+  "insertion": "Calcaneal tuberosity, via the calcaneal tendon"
+ },
+ "popliteus": {
+  "origin": "Lateral condyle of the femur and lateral meniscus",
+  "insertion": "Posterior surface of the tibia, above the soleal line",
+  "actions.0.evidence.note": "Unlocks the extended knee.",
+  "actions.1.evidence.note": "Model: beyond 40° of flexion the centerline passes in front of the axis."
+ },
+ "extensor_digitorum_longus": {
+  "origin": "Lateral condyle of the tibia, fibula and interosseous membrane",
+  "insertion": "Middle and distal phalanges of toes 2 to 5"
+ },
+ "extensor_hallucis_longus": {
+  "origin": "Medial surface of the fibula and interosseous membrane",
+  "actions.2.evidence.note": "Range checked: with the foot everted the tendon passes over the model's simplified inversion axis (anteroposterior, through the ankle center); the moment arm falls below 2 mm."
+ },
+ "flexor_digitorum_longus": {
+  "origin": "Posterior surface of the tibia",
+  "insertion": "Distal phalanges of toes 2 to 5"
+ },
+ "flexor_hallucis_longus": {
+  "origin": "Lower two thirds of the posterior surface of the fibula",
+  "actions.2.unmodeled": "The tendon passes behind the medial malleolus almost over the model's simplified inversion axis (anteroposterior, through the ankle center): the moment arm is below 2 mm and changes sign with the foot inverted."
+ },
+ "abductor_hallucis": {
+  "insertion": "Base of the proximal phalanx of the big toe, medial side"
+ },
+ "flexor_hallucis_brevis": {
+  "name": "Flexor hallucis brevis",
+  "origin": "Cuboid and lateral cuneiform",
+  "insertion": "Base of the proximal phalanx of the big toe, via the two sesamoids"
+ },
+ "adductor_hallucis": {
+  "name": "Adductor hallucis",
+  "origin": "Oblique head: bases of metatarsals 2 to 4; transverse head: ligaments of the metatarsophalangeal joints of toes 3 to 5",
+  "insertion": "Base of the proximal phalanx of the big toe, lateral side"
+ },
+ "flexor_digiti_minimi_foot": {
+  "name": "Flexor digiti minimi brevis (foot)",
+  "origin": "Base of the 5th metatarsal",
+  "parts.1.name": "Opponens digiti minimi (inconstant)"
+ },
+ "flexor_digitorum_brevis": {
+  "insertion": "Middle phalanges of toes 2 to 5"
+ },
+ "quadratus_plantae": {
+  "origin": "Medial and lateral surfaces of the calcaneus",
+  "insertion": "Tendon of the flexor digitorum longus",
+  "actions.0.evidence.note": "Aligns the pull of the flexor digitorum longus."
+ },
+ "lumbricals_foot": {
+  "origin": "Tendons of the flexor digitorum longus"
+ },
+ "interossei_foot": {
+  "name": "Interossei of the foot",
+  "origin": "Surfaces of the metatarsals",
+  "actions.0.evidence.note": "Spread the toes away from the 2nd toe.",
+  "actions.1.evidence.note": "Draw the toes toward the 2nd toe.",
+  "parts.1.name": "Plantar interossei"
+ },
+ "extensor_digitorum_brevis": {
+  "origin": "Dorsolateral surface of the calcaneus",
+  "insertion": "Tendons of the extensor digitorum longus to toes 2 to 4 and proximal phalanx of the big toe",
+  "parts.1.name": "Extensor hallucis brevis"
+ },
+ "pyramidalis": {
+  "origin": "Pubis, in front of the rectus abdominis",
+  "insertion": "Linea alba",
+  "actions.0.evidence.note": "Tenses the linea alba."
+ },
+ "transversus_abdominis": {
+  "origin": "Cartilages of the six lower ribs, thoracolumbar fascia, iliac crest and inguinal ligament",
+  "insertion": "Linea alba, via the rectus sheath, and pubis"
+ },
+ "semispinalis": {
+  "name": "Semispinalis",
+  "origin": "Transverse processes of the thoracic vertebrae",
+  "insertion": "Spinous processes of the upper thoracic and cervical vertebrae",
+  "actions.1.unmodeled": "The thoracic part lies entirely above T12, and the model's thorax is rigid.",
+  "actions.2.evidence.note": "Model: only with the head rotated to the same side; near neutral the line passes over the rotation axis.",
+  "parts.0.name": "Semispinalis thoracis and cervicis"
+ },
+ "rotatores": {
+  "origin": "Transverse process of each vertebra",
+  "insertion": "Lamina and spinous process of one or two vertebrae above",
+  "actions.0.unmodeled": "Short bundles between neighboring vertebrae: the single centerline crosses the axis and the model's arm changes sign."
+ },
+ "interspinales": {
+  "name": "Interspinales",
+  "origin": "Spinous process of each vertebra",
+  "insertion": "Spinous process of the vertebra above",
+  "parts.0.name": "Cervical interspinales",
+  "parts.1.name": "Thoracic interspinales",
+  "parts.2.name": "Lumbar interspinales"
+ },
+ "intertransversarii": {
+  "name": "Lumbar intertransversarii",
+  "origin": "Transverse process of each lumbar vertebra",
+  "insertion": "Transverse process of the vertebra above",
+  "parts.0.name": "Dorsal parts",
+  "parts.1.name": "Ventral parts"
+ },
+ "serratus_posterior": {
+  "name": "Serratus posterior",
+  "origin": "Superior: spinous processes of C7 to T3; inferior: spinous processes of T11 to L2",
+  "insertion": "Superior: ribs 2 to 5; inferior: ribs 9 to 12",
+  "parts.0.name": "Serratus posterior superior",
+  "parts.1.name": "Serratus posterior inferior"
+ },
+ "levatores_costarum": {
+  "name": "Levatores costarum",
+  "origin": "Transverse processes of C7 to T11",
+  "insertion": "Rib below (brevis) or two below (longus)",
+  "parts.0.name": "Levatores breves",
+  "parts.1.name": "Levatores longi"
+ },
+ "external_intercostals": {
+  "origin": "Inferior border of each rib",
+  "insertion": "Superior border of the rib below"
+ },
+ "internal_intercostals": {
+  "origin": "Superior border of each rib and costal cartilage",
+  "insertion": "Inferior border of the rib above"
+ },
+ "subclavius": {
+  "origin": "First rib and its cartilage",
+  "insertion": "Inferior surface of the clavicle",
+  "actions.0.evidence.note": "Depresses and stabilizes the clavicle."
+ },
+ "scalenes": {
+  "name": "Scalenes",
+  "origin": "Transverse processes of the cervical vertebrae",
+  "insertion": "Anterior and middle: 1st rib; posterior: 2nd rib",
+  "actions.1.evidence.note": "Elevate the first two ribs.",
+  "parts.0.name": "Anterior scalene",
+  "parts.1.name": "Middle scalene",
+  "parts.2.name": "Posterior scalene"
+ },
+ "longus_colli": {
+  "origin": "Bodies and transverse processes of C3 to T3",
+  "insertion": "Atlas and bodies and transverse processes of the upper cervical vertebrae",
+  "actions.0.evidence.note": "Model: with the neck extended beyond 10° the line passes over the axis.",
+  "actions.1.evidence.note": "Model: with the neck tilted to the other side beyond 15° the line passes over the axis."
+ },
+ "longus_capitis": {
+  "origin": "Transverse processes of C3 to C6",
+  "actions.1.unmodeled": "The model's neck is rigid from C7 to C1 and bends only at C7-T1: the path does not cross that joint."
+ },
+ "rectus_capitis_anterior": {
+  "origin": "Lateral mass of the atlas"
+ },
+ "rectus_capitis_lateralis": {
+  "origin": "Transverse process of the atlas",
+  "insertion": "Jugular process of the occipital bone"
+ },
+ "suboccipitals": {
+  "name": "Suboccipitals",
+  "origin": "Spinous process of the axis (rectus capitis posterior major, obliquus inferior), posterior tubercle of the atlas (rectus capitis posterior minor) and transverse process of the atlas (obliquus superior)",
+  "insertion": "Inferior nuchal line of the occipital bone; the obliquus inferior goes to the transverse process of the atlas",
+  "actions.3.unmodeled": "A 2 cm muscle close to the axis: in the model the moment arm is below 2 mm.",
+  "parts.0.name": "Rectus capitis posterior major",
+  "parts.1.name": "Rectus capitis posterior minor",
+  "parts.2.name": "Obliquus capitis superior",
+  "parts.3.name": "Obliquus capitis inferior"
+ },
+ "digastric": {
+  "name": "Digastric",
+  "origin": "Posterior belly: mastoid notch of the temporal bone; anterior belly: digastric fossa of the mandible",
+  "insertion": "Intermediate tendon attached to the hyoid",
+  "parts.0.name": "Anterior belly",
+  "parts.1.name": "Posterior belly"
+ },
+ "mylohyoid": {
+  "origin": "Mylohyoid line of the mandible",
+  "insertion": "Median raphe and body of the hyoid"
+ },
+ "stylohyoid": {
+  "origin": "Styloid process of the temporal bone",
+  "actions.0.evidence.note": "Elevates and pulls the hyoid back."
+ },
+ "geniohyoid": {
+  "origin": "Inferior mental spine of the mandible"
+ },
+ "omohyoid": {
+  "origin": "Superior border of the scapula"
+ },
+ "sternohyoid": {
+  "origin": "Manubrium of the sternum and medial end of the clavicle"
+ },
+ "sternothyroid": {
+  "origin": "Posterior surface of the manubrium of the sternum",
+  "actions.0.evidence.note": "Depresses the larynx."
+ },
+ "thyrohyoid": {
+  "insertion": "Greater horn and body of the hyoid",
+  "actions.0.evidence.note": "Depresses the hyoid or elevates the larynx."
+ },
+ "masseter": {
+  "name": "Masseter",
+  "origin": "Zygomatic arch",
+  "insertion": "Ramus and angle of the mandible",
+  "parts.0.name": "Superficial part",
+  "parts.1.name": "Deep part"
+ },
+ "temporalis": {
+  "origin": "Temporal fossa and temporal fascia",
+  "insertion": "Coronoid process and ramus of the mandible",
+  "actions.1.evidence.note": "Posterior fibers."
+ },
+ "medial_pterygoid": {
+  "origin": "Medial surface of the lateral plate of the pterygoid process",
+  "insertion": "Medial surface of the ramus and angle of the mandible"
+ },
+ "lateral_pterygoid": {
+  "name": "Lateral pterygoid",
+  "origin": "Superior head: greater wing of the sphenoid; inferior head: lateral plate of the pterygoid process",
+  "insertion": "Neck of the mandible, capsule and disc of the temporomandibular joint",
+  "parts.0.name": "Superior head",
+  "parts.1.name": "Inferior head"
+ },
+ "occipitofrontalis": {
+  "name": "Occipitofrontalis",
+  "origin": "Frontal belly: epicranial aponeurosis; occipital belly: superior nuchal line of the occipital bone",
+  "insertion": "Frontal belly: skin of the eyebrow; occipital belly: epicranial aponeurosis",
+  "parts.0.name": "Frontal belly",
+  "parts.1.name": "Occipital belly"
+ },
+ "temporoparietalis": {
+  "origin": "Temporal fascia, above the ear",
+  "insertion": "Epicranial aponeurosis",
+  "actions.0.evidence.note": "Tenses the scalp."
+ },
+ "orbicularis_oculi": {
+  "name": "Orbicularis oculi",
+  "origin": "Nasal part of the frontal bone, frontal process of the maxilla and medial palpebral ligament",
+  "insertion": "Skin around the orbit and eyelids",
+  "parts.0.name": "Orbital part",
+  "parts.1.name": "Palpebral part"
+ },
+ "corrugator_supercilii": {
+  "origin": "Superciliary arch of the frontal bone",
+  "insertion": "Skin of the eyebrow"
+ },
+ "procerus": {
+  "origin": "Nasal bone and lateral nasal cartilage",
+  "insertion": "Skin between the eyebrows"
+ },
+ "nasalis": {
+  "origin": "Maxilla, above the incisors and canine",
+  "insertion": "Cartilages of the nose"
+ },
+ "depressor_septi_nasi": {
+  "origin": "Maxilla, above the central incisor",
+  "insertion": "Septum and ala of the nose"
+ },
+ "levator_labii_superioris_alaeque_nasi": {
+  "origin": "Frontal process of the maxilla",
+  "insertion": "Ala of the nose and upper lip"
+ },
+ "levator_labii_superioris": {
+  "origin": "Infraorbital margin of the maxilla",
+  "insertion": "Skin of the upper lip"
+ },
+ "zygomaticus_major": {
+  "origin": "Lateral surface of the zygomatic bone"
+ },
+ "zygomaticus_minor": {
+  "origin": "Zygomatic bone",
+  "insertion": "Upper lip, lateral to the levator"
+ },
+ "levator_anguli_oris": {
+  "origin": "Canine fossa of the maxilla"
+ },
+ "risorius": {
+  "origin": "Fascia over the masseter and parotid"
+ },
+ "buccinator": {
+  "origin": "Alveolar processes of the maxilla and mandible and pterygomandibular raphe",
+  "insertion": "Corner of the mouth and orbicularis oris"
+ },
+ "orbicularis_oris": {
+  "origin": "Neighboring muscles of the mouth and maxilla and mandible near the midline",
+  "insertion": "Skin and mucosa of the lips"
+ },
+ "depressor_labii_inferioris": {
+  "insertion": "Skin of the lower lip"
+ },
+ "mentalis": {
+  "origin": "Incisive fossa of the mandible",
+  "insertion": "Skin of the chin"
+ },
+ "platysma": {
+  "origin": "Fascia over the pectoralis major and deltoid",
+  "insertion": "Base of the mandible and skin of the lower face"
+ },
+ "coracobrachialis": {
+  "insertion": "Medial surface of the humerus, at the middle third",
+  "actions.0.evidence.note": "Model: above 90° the line passes over the center of the humeral head.",
+  "actions.1.evidence.note": "Model: above 70° of abduction the line passes over the axis."
+ },
+ "flexor_digitorum_profundus": {
+  "origin": "Anterior and medial surfaces of the ulna and interosseous membrane",
+  "insertion": "Distal phalanges of digits 2 to 5",
+  "actions.1.evidence.note": "Model: with the wrist extended beyond 10° the line passes over the axis."
+ },
+ "flexor_pollicis_longus": {
+  "origin": "Anterior surface of the radius and interosseous membrane",
+  "insertion": "Distal phalanx of the thumb",
+  "actions.1.evidence.note": "Model: with the wrist extended beyond 20° the line passes over the axis."
+ },
+ "pronator_quadratus": {
+  "origin": "Distal quarter of the anterior surface of the ulna",
+  "insertion": "Distal quarter of the anterior surface of the radius"
+ },
+ "supinator": {
+  "origin": "Lateral epicondyle of the humerus, elbow ligaments and supinator crest of the ulna",
+  "insertion": "Lateral surface of the proximal third of the radius"
+ },
+ "abductor_pollicis_longus": {
+  "origin": "Posterior surfaces of the ulna and radius and interosseous membrane",
+  "insertion": "Base of the 1st metacarpal"
+ },
+ "extensor_pollicis_brevis": {
+  "origin": "Posterior surface of the radius and interosseous membrane"
+ },
+ "extensor_pollicis_longus": {
+  "origin": "Middle third of the posterior surface of the ulna and interosseous membrane",
+  "insertion": "Base of the distal phalanx of the thumb"
+ },
+ "extensor_indicis": {
+  "origin": "Posterior surface of the ulna, at the distal third",
+  "insertion": "Extensor expansion of the index finger",
+  "actions.0.evidence.note": "Index finger."
+ },
+ "thenar": {
+  "name": "Thenar muscles",
+  "origin": "Flexor retinaculum, scaphoid and trapezium",
+  "insertion": "Proximal phalanx and 1st metacarpal of the thumb",
+  "parts.0.name": "Abductor pollicis brevis",
+  "parts.1.name": "Flexor pollicis brevis",
+  "parts.2.name": "Opponens pollicis"
+ },
+ "adductor_pollicis": {
+  "name": "Adductor pollicis",
+  "origin": "Oblique head: capitate and bases of the 2nd and 3rd metacarpals; transverse head: 3rd metacarpal"
+ },
+ "hypothenar": {
+  "name": "Hypothenar muscles",
+  "origin": "Pisiform, hook of the hamate and flexor retinaculum",
+  "insertion": "Proximal phalanx and 5th metacarpal of the little finger",
+  "parts.0.name": "Abductor digiti minimi",
+  "parts.2.name": "Opponens digiti minimi"
+ },
+ "lumbricals_hand": {
+  "origin": "Tendons of the flexor digitorum profundus"
+ },
+ "interossei_hand": {
+  "name": "Interossei of the hand",
+  "origin": "Surfaces of the metacarpals",
+  "actions.0.evidence.note": "Spread the fingers away from the middle finger.",
+  "actions.1.evidence.note": "Draw the fingers toward the middle finger.",
+  "parts.1.name": "Palmar interossei"
+ }
+}

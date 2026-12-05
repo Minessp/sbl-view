@@ -1,0 +1,139 @@
+{
+ "sbl_authored": {
+  "note": "Use only for illustrative shape and position. Never for numbers that enter a force calculation.",
+  "citation": "SBL View. Authored geometry, adjusted visually from anatomical plates. Not a measurement."
+ },
+ "deleva1996": {
+  "note": "Checked in Table 4 (p. 1228) and Fig. 1 (p. 1227): mass and longitudinal center of mass per segment, male columns (M = 73.0 kg; 1.741 m). Center of mass referenced to joint centers."
+ },
+ "neumann2010": {
+  "note": "Ranges of the shoulder girdle (sternoclavicular and acromioclavicular). Book without open access; values not checked against the source."
+ },
+ "ludewig2009": {
+  "note": "Abstract checked: 12 subjects with transcortical pins; during arm elevation the clavicle elevates, retracts and rotates backward (mean 31° at the sternoclavicular joint) and the scapula rotates upward and tilts backward (19° of tilt at the acromioclavicular joint). The split of upward rotation between the joints is in the full text, not in the abstract."
+ },
+ "greene1994": {
+  "note": "Active joint ranges, unloaded. Manual without open access; reference values not checked against the source."
+ },
+ "hemmerich2006": {
+  "note": "Abstract: ~157° of knee flexion in the heel-raised squat; ~95° of hip flexion with the heel on the floor. Sample of 30 Indian adults."
+ },
+ "openstax_ap2e": {
+  "note": "Checked against the chapter 11 tables (sections 11.3 to 11.6). They confirm the origin and main action of many limb and trunk muscles, but the figures for hip, thigh, leg, foot, arm and forearm give no insertions, and deep muscles (suboccipitals, scalenes, multifidus, rotatores, interspinales) do not appear. The source has evident errors that the data here do not follow: gluteus minimus \"adducts\" and pectineus \"abducts\" (it is the opposite), supinator \"palm down\", quadratus lumborum with origin on ribs 5 to 10. So it is not enough on its own for any number or text: it stays as support, without a checked seal."
+ },
+ "sbl_reasoning": {
+  "note": "Use only with \"speculative\" confidence. It serves to say where the load catches the lengthened muscle when there is no hypertrophy study on the exercise.",
+  "citation": "SBL View. Biomechanical reasoning from functional anatomy and the site's own geometric model. Not directly tested."
+ },
+ "rajagopal2016": {
+  "note": "License of the model files not checked: do not redistribute files, only cite published numbers."
+ },
+ "zanatomy": {
+  "note": "Some components of the .blend have their own license (e.g. inner ear CC BY-NC-SA). Filter by part."
+ },
+ "bodyparts3d": {
+  "note": "Release 4.0 used (obj_99 files, downloaded on 2026-11-12). Current license page: CC BY 4.0; header of the 2011 .obj files: CC BY-SA 2.1 JP. The SBL View derivative is released under CC BY-SA 4.0."
+ },
+ "hip_torque_angle_2019": {
+  "note": "Abstract checked: 17 elderly women, isometric torque at 15°, 60°, 90° and 100° of hip flexion; extensors peak at 100°, flexors at 15°."
+ },
+ "hip_torque_hhd_2017": {
+  "note": "Abstract checked: 29 active women, handheld dynamometer fixed by a strap; extensor torque greater at 90° of flexion (1.43 ± 0.50 N·m/kg·m) and lower at 0° (0.83 ± 0.30), difference among the three positions."
+ },
+ "knee_torque_angle_lit": {
+  "note": "Specific source not yet chosen. The shape of the knee capacity curve in the Lab is illustrative."
+ },
+ "statics_textbook": {
+  "note": "A physical principle, not a number. See Winter (2009), the kinetics chapter, for the full treatment."
+ },
+ "maeo2021_hamstrings": {
+  "note": "Abstract checked: seated leg curl > lying in hamstring volume (+14% vs +9%), 12 weeks, 20 untrained adults, within-subject design."
+ },
+ "maeo2023_triceps": {
+  "note": "Abstract checked: arm overhead > neutral; whole triceps +19.9% vs +13.9%; long head +28.5% vs +19.6%. 21 adults."
+ },
+ "pedrosa2022": {
+  "note": "Bibliography checked; design details only through secondary sources (untrained women, leg extension)."
+ },
+ "kassiano2023": {
+  "note": "Abstract checked: initial partial (lengthened) > full > final partial in the medial gastrocnemius (+15.2% vs +6.7% vs +3.4%). 42 young women, 8 weeks."
+ },
+ "thelen2003": {
+  "note": "Bibliography checked. Gaussian active form (γ = 0.45) and exponential passive form seen only in secondary sources (OpenSim documentation)."
+ },
+ "epley1985": {
+  "note": "Origin of the formula load × (1 + reps/30). Coach material with no traceable edition; cited only second-hand. It cannot be checked against the original."
+ },
+ "lesuer1997": {
+  "note": "Record checked on Crossref (authors, journal, volume and pages). The abstract is not open in any database (PubMed does not index it, Crossref and Semantic Scholar have no abstract): the content remains unchecked."
+ },
+ "schoenfeld2017volume": {
+  "note": "Bibliography and abstract checked (PubMed 27433992). 15 studies: each extra weekly set was associated with greater gain; across the <5, 5-9 and 10+ sets per muscle bands there was only a trend (P = 0.074)."
+ },
+ "schoenfeld2016frequency": {
+  "note": "Bibliography and abstract checked (PubMed 27102172). With volume equated, training the muscle group twice a week gave more hypertrophy than once; insufficient data for three times."
+ },
+ "schoenfeld2016rest": {
+  "note": "Abstract checked: 21 trained men, 8 weeks, 3 sets of 8–12 RM in 7 exercises, 3 times a week; 3 min between sets gave more strength (bench press and squat 1RM) and more quadriceps thickness than 1 min (triceps: trend, p = 0.06; elbow flexors: no difference)."
+ },
+ "bickel2011": {
+  "note": "Bibliography and abstract checked (PubMed 21131862). After 16 weeks at 3 times a week, 1/3 and 1/9 of the dose maintained hypertrophy for 32 weeks in the young (20-35 years), not in the elderly (60-75)."
+ },
+ "schoenfeld2017load": {
+  "note": "Bibliography and abstract checked (PubMed 28834797). Sets to failure: low loads (≤60% 1RM) and high loads gave similar hypertrophy; maximal strength favored high load."
+ },
+ "kubo2019_squat_depth": {
+  "note": "Abstract checked: 17 men, 10 weeks, MRI. Full squat > half squat in adductors (+6.2% vs +2.7%) and gluteus maximus (+6.7% vs +2.2%); knee extensors equal (+4.9% vs +4.6%); rectus femoris and hamstrings unchanged."
+ },
+ "bloomquist2013": {
+  "note": "Abstract checked: 17 men, 12 weeks. Deep squat (0-120° of knee) > shallow (0-60°) in front-thigh area (4-7%)."
+ },
+ "plotkin2023_hip_thrust": {
+  "note": "Abstract checked: 34 untrained participants, 9 weeks, equated sets, MRI. Glutes similar in both; quadriceps and adductors grew more with the squat."
+ },
+ "barbalho2020": {
+  "note": "Abstract checked: 22 trained women, 12 weeks, ultrasound. Squat > hip thrust in thickness of the quadriceps (12.2% vs 2%) and gluteus maximus (9.4% vs 3.7%)."
+ },
+ "kinoshita2023_calf": {
+  "note": "Abstract checked: 14 untrained participants, one leg standing and the other seated, 12 weeks, MRI. Lateral gastrocnemius +12.4% vs +1.7%, medial +9.2% vs +0.6%; soleus similar (+2.1% vs +2.9%)."
+ },
+ "bourne2017": {
+  "note": "Abstract checked: 30 recreational athletes, 10 weeks, MRI. Hip extension > Nordic curl in volume of the long head of the biceps femoris; semitendinosus grew in both, with no difference. The abstract does not describe the bench for the hip extension exercise."
+ },
+ "morin2025_hamstrings": {
+  "note": "Abstract checked: 36 untrained participants, 9 weeks, 3D ultrasound. Hamstrings grew in both (Nordic 11.4%, stiff-leg 7.0%); the Nordic grew the semitendinosus more (24.3%) and the stiff-leg the semimembranosus (11.2%)."
+ },
+ "larsen2025_leg_extension": {
+  "note": "Abstract checked (published version of the SportRxiv preprint 10.51224/SRXIV.407): 22 untrained men, 10 weeks, one leg in each condition, ultrasound. Hip at 40° > 90° in the rectus femoris; vastus lateralis equal."
+ },
+ "ema2013": {
+  "note": "Abstract checked: 11 men, 12 weeks of knee extension. Relative area increase of the rectus femoris greater than that of the vasti."
+ },
+ "sato2021_elbow": {
+  "note": "Abstract checked: 32 untrained participants, 5 weeks. Curl only in the extended range (0-50°) > flexed range (80-130°) in biceps and brachialis thickness (8.9% vs 3.4%)."
+ },
+ "pedrosa2023_curl": {
+  "note": "Abstract checked: 19 young women, dumbbell preacher curl, one arm in each range, 8 weeks. Range 0-68° > 68-135° in biceps area at 70% of the humerus (distal); at 50% and in the sum, no difference."
+ },
+ "zabaleta2023_curl": {
+  "note": "Abstract checked: 38 recreationally trained women, 9 weeks, ultrasound. Incline curl: no region grew; preacher curl: the distal region (70%) grew."
+ },
+ "chaves2020_incline": {
+  "note": "Abstract checked: 47 untrained men, 8 weeks, one session a week. Pectoralis thickness at the 2nd intercostal space grew more with the incline bench press; in the other two regions, no difference."
+ },
+ "kikuchi2017_pushup": {
+  "note": "Abstract checked: 18 men, 8 weeks. Push-up adjusted to 40% of bench press 1RM load and bench press at 40% gave similar gains in pectoralis and triceps thickness."
+ },
+ "larsen2025_calf_pastfailure": {
+  "note": "Abstract checked: 23 untrained men, 10 weeks, standing calf raise on the Smith machine, one leg in each condition. Lengthened partials past failure: medial gastrocnemius +9.6% vs +6.7% for sets to failure only (strong evidence, BF 13.3)."
+ },
+ "larsen2025_calf_initial": {
+  "note": "Abstract checked: 23 trained participants, 8 weeks, unilateral calf raise on the Smith machine. Lengthened partial (to maximal dorsiflexion) vs full + partials past failure: difference in favor of the partial (+0.40 mm), uncertain (BF 1.2); both grew from medium to large."
+ },
+ "goli2026_calf": {
+  "note": "Abstract checked: 16 untrained men, 10 weeks, unilateral standing calf raise. With volume-load equated, full range to failure and half the sets + lengthened partials gave the same (+8% each); per set, the partials gave double."
+ },
+ "kassiano2023_rom_review": {
+  "note": "Abstract checked: systematic review, 11 studies. Full range and partials at the start of the range (lengthened muscle) grew more than partials at the end in several muscles; recommends combining lengthened partials and full range."
+ }
+}
