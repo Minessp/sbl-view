@@ -1,5 +1,5 @@
 import { must } from '../math/arr';
-import { rotate, type Transform, type Vec3 } from '../math/vec';
+import { quatSlerp, rotate, type Transform, type Vec3 } from '../math/vec';
 import type { EngineSkeleton, Pose } from './types';
 
 /**
@@ -16,6 +16,25 @@ export interface SkinMatrixOptions {
   readonly scale?: (id: string) => Vec3 | undefined;
 }
 
+/** Fração da flexão do joelho que a patela acompanha (a patela flete ~70% do ângulo do joelho). */
+export const PATELLA_FOLLOW = 0.7;
+
+/**
+ * Juntas que só existem no skinning: giram entre `from` e `to` em volta da origem de `to`. A patela desliza pela
+ * tróclea: mesma distância ao centro do joelho, orientação entre a coxa e a canela.
+ */
+const VIRTUAL: Readonly<Record<string, { from: string; to: string; f: number }>> = {
+  patella_r: { from: 'thigh_r', to: 'shank_r', f: PATELLA_FOLLOW },
+  patella_l: { from: 'thigh_l', to: 'shank_l', f: PATELLA_FOLLOW },
+};
+
+function worldOf(sk: EngineSkeleton, pose: Pose, id: string): { t: Transform; o: Vec3; scaleId: string } {
+  const v = VIRTUAL[id];
+  if (!v) return { t: must(pose.world, id, 'segmento'), o: must(sk.neutralOrigin, id, 'segmento'), scaleId: id };
+  const a = must(pose.world, v.from, 'segmento'), b = must(pose.world, v.to, 'segmento');
+  return { t: { position: b.position, rotation: quatSlerp(a.rotation, b.rotation, v.f) }, o: must(sk.neutralOrigin, v.to, 'segmento'), scaleId: v.from };
+}
+
 /**
  * 12 números por junta: matriz 3×3 linha a linha e a translação final (t − R·S·o).
  * Com `scale`, M = R·S·(p − o) + t: a malha da estatura de referência acompanha um esqueleto escalado.
@@ -23,9 +42,10 @@ export interface SkinMatrixOptions {
 export function skinMatrices(sk: EngineSkeleton, pose: Pose, jointIds: readonly string[], opts: SkinMatrixOptions = {}): Float64Array {
   const out = new Float64Array(jointIds.length * 12);
   jointIds.forEach((id, j) => {
-    const t: Transform = must(pose.world, id, 'segmento');
-    const o = opts.bind?.get(id) ?? must(sk.neutralOrigin, id, 'segmento');
-    const [sx, sy, sz] = opts.scale?.(id) ?? [1, 1, 1];
+    const w = worldOf(sk, pose, id);
+    const t = w.t;
+    const o = opts.bind?.get(id) ?? w.o;
+    const [sx, sy, sz] = opts.scale?.(w.scaleId) ?? [1, 1, 1];
     const ex = rotate(t.rotation, [sx, 0, 0]);
     const ey = rotate(t.rotation, [0, sy, 0]);
     const ez = rotate(t.rotation, [0, 0, sz]);

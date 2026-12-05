@@ -109,10 +109,11 @@ describe.each(LODS)('pacote anatômico SBL5 (%s)', (lod) => {
     expect(tip && heel && tip[2] > heel[2]).toBe(true);
   });
 
-  it('juntas = segmentos do motor, na pose de ligação do skeleton.json; marcos = centros articulares', () => {
-    expect(pack.joints.map((j) => j.id)).toEqual(sk.segments.map((s) => s.id));
+  it('juntas = segmentos do motor + patelas, na pose de ligação do skeleton.json; marcos = centros articulares', () => {
+    expect(pack.joints.map((j) => j.id)).toEqual([...sk.segments.map((s) => s.id), 'patella_r', 'patella_l']);
     for (const j of pack.joints) {
-      const o = sk.neutralOrigin.get(j.id);
+      // A patela gira em volta do centro do joelho (origem da canela).
+      const o = sk.neutralOrigin.get(j.id.replace('patella', 'shank'));
       for (let k = 0; k < 3; k++) expect(j.origin[k]).toBeCloseTo(o?.[k] ?? NaN, 4);
     }
     const L = pack.landmarks;
@@ -138,7 +139,14 @@ describe.each(LODS)('pacote anatômico SBL5 (%s)', (lod) => {
       }
       if (p.kind === 'bone') {
         const j = pack.joints.findIndex((q) => q.id === p.segment);
-        for (let v = 0; v < n; v++) if (p.joints[v * 4] !== j || p.weights[v * 4] !== 1) throw new Error(`${p.id} não é rígido`);
+        const pat = p.segment === 'thigh_r' ? pack.joints.findIndex((q) => q.id === 'patella_r') : -1;
+        let onPatella = 0;
+        for (let v = 0; v < n; v++) {
+          if (p.joints[v * 4] === pat) onPatella++;
+          if ((p.joints[v * 4] !== j && p.joints[v * 4] !== pat) || p.weights[v * 4] !== 1) throw new Error(`${p.id} não é rígido`);
+        }
+        // Patela inteira na própria junta (ilha de 21 vértices no lo, 111 no hi, dentro do osso fundido da coxa).
+        if (pat >= 0) expect(onPatella, 'patela').toBeGreaterThan(10);
       }
     }
   });

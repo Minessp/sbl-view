@@ -50,6 +50,20 @@ export function quatMul(a: Quat, b: Quat): Quat {
 
 export const quatConj = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
 
+/** Interpolação esférica de a (t = 0) a b (t = 1), pelo caminho curto. */
+export function quatSlerp(a: Quat, b: Quat, t: number): Quat {
+  let c = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  const s = c < 0 ? -1 : 1;
+  c *= s;
+  if (c > 0.9995) {
+    const q: Quat = [a[0] + t * (s * b[0] - a[0]), a[1] + t * (s * b[1] - a[1]), a[2] + t * (s * b[2] - a[2]), a[3] + t * (s * b[3] - a[3])];
+    const l = Math.hypot(...q);
+    return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
+  }
+  const th = Math.acos(c), k0 = Math.sin((1 - t) * th) / Math.sin(th), k1 = (s * Math.sin(t * th)) / Math.sin(th);
+  return [k0 * a[0] + k1 * b[0], k0 * a[1] + k1 * b[1], k0 * a[2] + k1 * b[2], k0 * a[3] + k1 * b[3]];
+}
+
 export function rotate(q: Quat, v: Vec3): Vec3 {
   // v' = v + 2w(u×v) + 2u×(u×v), u = parte vetorial
   const u: Vec3 = [q[0], q[1], q[2]];

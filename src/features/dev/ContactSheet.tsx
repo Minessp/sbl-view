@@ -36,6 +36,7 @@ const arm = q.get('foco') === 'braco';
 const shoulder = q.get('foco') === 'ombro';
 const foot = q.get('foco') === 'pe';
 const hip = q.get('foco') === 'quadril';
+const knee = q.get('foco') === 'joelho';
 // `&dedos=0..1`: força quanto as mãos fecham (comparar aberta e fechada).
 const fingers = q.has('dedos') ? Number(q.get('dedos')) : null;
 // `&estacao=power_rack,flat_bench`: põe estações no clipe só aqui (prévia antes de ir para clips.json).
@@ -57,6 +58,11 @@ const VIEWS = hand
   ? [
       { name: 'mão, por fora', yaw: -0.75, pitch: 0.45 },
       { name: 'mão, por dentro', yaw: 0.8, pitch: -0.25 },
+    ]
+  : q.get('vista') === 'costas'
+  ? [
+      { name: 'costas', yaw: Math.PI, pitch: 0.12 },
+      { name: 'costas 3/4', yaw: Math.PI * 0.75, pitch: 0.2 },
     ]
   : q.get('vista') === 'frente'
   ? [
@@ -145,8 +151,8 @@ export default function ContactSheet() {
             const hits = [...penetrations(f, c), ...gearHits(gear, c, f, 0.01)].sort((a, b) => b.depthM - a.depthM);
             const worst = hits[0];
             VIEWS.forEach((v, vi) => {
-              const target: Vec3 = hand ? f.grips[handL ? 'l' : 'r'] : arm ? jointPosition(f.pose, 'forearm_r') : shoulder ? jointPosition(f.pose, 'neck') : foot ? jointPosition(f.pose, 'foot_r') : hip ? jointPosition(f.pose, 'pelvis') : box.center;
-              const dist = hand ? 0.42 : arm ? 0.95 : shoulder ? 1.1 : foot ? 0.9 : hip ? 1.2 : fitDistance(box.size, v.yaw, CELL.w / CELL.h, 1.08);
+              const target: Vec3 = hand ? f.grips[handL ? 'l' : 'r'] : arm ? jointPosition(f.pose, 'forearm_r') : shoulder ? jointPosition(f.pose, 'neck') : foot ? jointPosition(f.pose, 'foot_r') : hip ? jointPosition(f.pose, 'pelvis') : knee ? jointPosition(f.pose, 'shank_r') : box.center;
+              const dist = hand ? 0.42 : arm ? 0.95 : shoulder ? 1.1 : foot ? 0.9 : hip ? 1.2 : knee ? 0.7 : fitDistance(box.size, v.yaw, CELL.w / CELL.h, 1.08);
               const p = orbitPosition({ yaw: v.yaw, pitch: v.pitch, dist, target });
               cam.position.set(p[0], p[1], p[2]);
               cam.lookAt(target[0], target[1], target[2]);

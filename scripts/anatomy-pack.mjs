@@ -203,6 +203,11 @@ for (const s of skeleton.segments) {
     joints.push({ id: mirrorId(s.id), parent: s.parent === null ? null : mirrorId(s.parent), origin: [-s.origin[0], s.origin[1], s.origin[2]] });
   }
 }
+// Patela: junta só do skinning (o motor gira entre coxa e canela em volta do joelho, engine/kinematics/skinning.ts).
+for (const side of ['r', 'l']) {
+  const knee = joints.find((j) => j.id === `shank_${side}`);
+  joints.push({ id: `patella_${side}`, parent: `thigh_${side}`, origin: knee.origin });
+}
 const J = joints.length;
 const jIndex = new Map(joints.map((j, i) => [j.id, i]));
 const jMirror = joints.map((j) => jIndex.get(j.id.endsWith('_r') ? mirrorId(j.id) : j.id.replace(/_l$/, '_r')) ?? jIndex.get(j.id));
@@ -230,6 +235,12 @@ const candidates = joints.map((j, i) => {
   });
   return [...set];
 });
+// Ligamento patelar: patela e canela se misturam (pelo parentesco seriam irmãs).
+for (const side of ['r', 'l']) {
+  const pat = jIndex.get(`patella_${side}`), sh = jIndex.get(`shank_${side}`);
+  candidates[pat].push(sh);
+  candidates[sh].push(pat);
+}
 
 // --- Malhas ----------------------------------------------------------------------------------------
 function merge(names) {
@@ -484,13 +495,25 @@ function kdNearestIndex(tree, qx, qy, qz, maxD) {
   return bi < 0 ? -1 : tree.ord[bi];
 }
 
+/** Vértices da patela dentro do osso fundido da coxa (ela segue a junta própria). */
+const patellaTree = kdBuild(objects.get('Patella.r').pos);
+function patellaMask(p) {
+  const P = p.mesh.pos;
+  const n = P.length / 3;
+  const m = new Uint8Array(n);
+  if (p.segment === 'thigh_r') for (let v = 0; v < n; v++) m[v] = kdNearest(patellaTree, P[v * 3], P[v * 3 + 1], P[v * 3 + 2], 1e-3) < 1e-4 ? 1 : 0;
+  return m;
+}
 // Superfície óssea por segmento, com os dois lados.
 const bonePts = joints.map(() => []);
 for (const p of parts.filter((q) => q.kind === 'bone')) {
-  const j = jIndex.get(p.segment);
+  const pat = patellaMask(p);
   const P = p.mesh.pos;
-  for (let i = 0; i < P.length; i += 3) bonePts[j].push(P[i], P[i + 1], P[i + 2]);
-  if (p.mirror) for (let i = 0; i < P.length; i += 3) bonePts[jMirror[j]].push(-P[i], P[i + 1], P[i + 2]);
+  for (let i = 0; i < P.length; i += 3) {
+    const j = jIndex.get(pat[i / 3] ? 'patella_r' : p.segment);
+    bonePts[j].push(P[i], P[i + 1], P[i + 2]);
+    if (p.mirror) bonePts[jMirror[j]].push(-P[i], P[i + 1], P[i + 2]);
+  }
 }
 const trees = bonePts.map((a) => kdBuild(new Float32Array(a)));
 const boxes = bonePts.map((a) => {
@@ -601,7 +624,8 @@ function rigidWeights(p) {
   const n = p.mesh.pos.length / 3;
   const W = new Float32Array(n * J);
   const j = jIndex.get(p.segment);
-  for (let v = 0; v < n; v++) W[v * J + j] = 1;
+  const pat = patellaMask(p);
+  for (let v = 0; v < n; v++) W[v * J + (pat[v] ? jIndex.get('patella_r') : j)] = 1;
   return W;
 }
 /**
@@ -875,6 +899,9 @@ function muscleAxis(p, W) {
   const endJoint = (lo, hi) => {
     const acc2 = new Float64Array(J);
     for (let v = 0; v < n; v++) if (t[v] >= lo && t[v] <= hi) for (let j = 0; j < J; j++) acc2[j] += W[v * J + j];
+    // A patela não é segmento do motor: conta como coxa (pontas e caminhos como antes).
+    for (const side of ['r', 'l']) acc2[jIndex.get(`thigh_${side}`)] += acc2[jIndex.get(`patella_${side}`)];
+    for (const side of ['r', 'l']) acc2[jIndex.get(`patella_${side}`)] = 0;
     let b = 0;
     for (let j = 1; j < J; j++) if (acc2[j] > acc2[b]) b = j;
     return b;
@@ -914,6 +941,90 @@ function muscleAxis(p, W) {
   };
 }
 
+// --- Quadríceps na patela ------------------------------------------------------------------------------
+// O perfil ao longo do músculo mistura, na mesma fatia, a face sobre a patela com a face sobre o fêmur e dilui a patela
+// (vasto lateral ficava com 6%). O tendão do quadríceps prende na patela: perto dela o peso da coxa passa para a patela.
+const PATELLA_R = 0.07;
+const QUADRICEPS = ['rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'vastus_intermedius'];
+function followPatella(p) {
+  const P = p.mesh.pos;
+  const th = jIndex.get('thigh_r'), pat = jIndex.get('patella_r');
+  for (let v = 0; v < P.length / 3; v++) {
+    const s = smoothstep(PATELLA_R, 0.005, kdNearest(patellaTree, P[v * 3], P[v * 3 + 1], P[v * 3 + 2], PATELLA_R));
+    p.W[v * J + pat] += s * p.W[v * J + th];
+    p.W[v * J + th] *= 1 - s;
+  }
+}
+
+// --- Costura entre partes vizinhas ---------------------------------------------------------------------
+// Cada músculo segue o esqueleto pelo próprio perfil; dois vizinhos presos a segmentos diferentes (parte clavicular do
+// peitoral na clavícula, esternocostal no tórax) abrem um vão entre si. Perto da costura o vértice leva parte dos pesos
+// do vizinho (o do ponto mais próximo, pesos de antes desta etapa): `k` 0,5 nos dois sentidos encontra a média na
+// costura; `k` 1 num sentido só faz a parte de cima (trapézio, dorsal) seguir a de baixo, que segue a escápula.
+const SEAM_R = 0.015;
+const COVER_R = 0.025;
+const pair = (a, b) => [[a, b, 0.5, SEAM_R], [b, a, 0.5, SEAM_R]];
+const cover = (a, bs) => bs.map((b) => [a, b, 1, COVER_R]);
+const SEAMS = [
+  ...pair('pectoralis_major_clavicular', 'pectoralis_major_sternocostal'),
+  ...pair('pectoralis_major_sternocostal', 'pectoralis_major_abdominal'),
+  ...pair('pectoralis_major_clavicular', 'deltoid_anterior'),
+  ...pair('deltoid_anterior', 'deltoid_lateral'),
+  ...pair('deltoid_lateral', 'deltoid_posterior'),
+  ...pair('trapezius_descending', 'trapezius_transverse'),
+  ...pair('trapezius_transverse', 'trapezius_ascending'),
+  ...pair('trapezius_descending', 'deltoid_anterior'),
+  ...pair('trapezius_transverse', 'deltoid_lateral'),
+  ...pair('trapezius_transverse', 'deltoid_posterior'),
+  ...pair('latissimus_dorsi', 'teres_major'),
+  ...pair('infraspinatus', 'deltoid_posterior'),
+  ...pair('infraspinatus', 'teres_minor'),
+  ...cover('trapezius_transverse', ['bones_scapula_r', 'supraspinatus', 'infraspinatus', 'rhomboid_major', 'rhomboid_minor']),
+  ...cover('trapezius_ascending', ['bones_scapula_r', 'infraspinatus', 'rhomboid_major']),
+  ...cover('latissimus_dorsi', ['bones_scapula_r', 'infraspinatus']),
+];
+function applySeams() {
+  const byId = new Map(parts.map((p) => [p.id, p]));
+  const trees = new Map();
+  const tree = (p) => trees.get(p) ?? trees.set(p, kdBuild(p.mesh.pos)).get(p);
+  const orig = new Map();
+  for (const [a, b] of SEAMS) for (const id of [a, b]) if (!byId.has(id)) throw new Error(`costura: parte ${id} ausente`);
+  for (const [a, b] of SEAMS) for (const id of [a, b]) if (!orig.has(id)) orig.set(id, Float32Array.from(byId.get(id).W));
+  const rules = new Map();
+  for (const r of SEAMS) (rules.get(r[0]) ?? rules.set(r[0], []).get(r[0])).push(r);
+  for (const [a, list] of rules) {
+    const A = byId.get(a);
+    const P = A.mesh.pos;
+    const n = P.length / 3;
+    const WA = orig.get(a);
+    const mix = new Float32Array(J);
+    let touched = 0;
+    for (let v = 0; v < n; v++) {
+      const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2];
+      mix.fill(0);
+      let total = 0;
+      for (const [, b, k, R] of list) {
+        const B = byId.get(b);
+        const i = kdNearestIndex(tree(B), x, y, z, R);
+        if (i < 0) continue;
+        const Q = B.mesh.pos;
+        const d = Math.hypot(Q[i * 3] - x, Q[i * 3 + 1] - y, Q[i * 3 + 2] - z);
+        const s = k * smoothstep(R, 0, d);
+        if (s <= 0) continue;
+        const WB = orig.get(b);
+        for (let j = 0; j < J; j++) mix[j] += s * WB[i * J + j];
+        total += s;
+      }
+      if (total <= 0) continue;
+      touched++;
+      // Mais de um vizinho perto: a soma das influências não passa de 1.
+      const f = total > 1 ? 1 / total : 1;
+      for (let j = 0; j < J; j++) A.W[v * J + j] = (1 - total * f) * WA[v * J + j] + f * mix[j];
+    }
+    console.log(`costura ${a}: ${touched} de ${n} vértices`);
+  }
+}
+
 // --- Profundidade sob a pele (mediana, mm). A classificação em camadas fica para o runtime. ----------
 const skinPart = parts.find((p) => p.id === 'skin');
 const skinTree = (() => {
@@ -943,13 +1054,16 @@ for (const p of parts) {
     const W0 = nearestWeights(p);
     Object.assign(p, muscleAxis(p, W0));
     p.W = profileWeights(p, W0, p.t, p.length);
-    if (p.mirror) symmetrize(p, p.W, 0.01);
+    if (QUADRICEPS.includes(p.id)) followPatella(p);
     p.skinDepth = skinDepth(p);
   } else {
     p.W = nearestWeights(p, { islands: p.kind === 'skin' });
     smoothWeights(p, p.W, SMOOTH[p.kind]);
-    if (p.mirror) symmetrize(p, p.W, MIDBAND);
   }
+}
+applySeams();
+for (const p of parts) {
+  if (p.mirror && p.kind !== 'bone') symmetrize(p, p.W, p.kind === 'muscle' || p.kind === 'tendon' ? 0.01 : MIDBAND);
   p.skin = quantize(p.W, p.mesh.pos.length / 3, p.mesh.pos, p.mirror);
 }
 console.log(`pesos e linhas centrais: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
