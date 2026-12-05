@@ -533,15 +533,19 @@ export const pecDeck: StationBuilder = ({ frames, kit }) => {
   const post = toWorld(back, [0, 0, -back.size[2] / 2 - 0.12]);
   const away = Math.sign(post[2] - seat.center[2]) || -1;
   const zC = post[2];
-  for (const s of [-1, 1]) {
-    kit.beam(g, [s * 0.12, F, zC], [s * 0.12, TOP + 0.08, zC], 0.08);
+  // No inverso os joelhos ficam dos lados da coluna: poste central único e pé da base à frente das pontas dos pés.
+  const reverse = away > 0;
+  const postX = reverse ? 0 : 0.12;
+  for (const s of reverse ? [0] : [-1, 1]) {
+    kit.beam(g, [s * postX, F, zC], [s * postX, TOP + 0.08, zC], reverse ? 0.1 : 0.08);
   }
   kit.beam(g, [-0.16, TOP + 0.08, zC], [0.16, TOP + 0.08, zC], 0.08);
-  kit.beam(g, [ch.x, F, ch.rear], [ch.x, F, zC], 0.08);
-  cross_(kit, g, 0, zC, 0.3);
+  const zFoot = zC + (reverse ? 0.24 : 0);
+  kit.beam(g, [ch.x, F, ch.rear], [ch.x, F, zFoot], 0.08);
+  cross_(kit, g, 0, zFoot, 0.3);
   for (const [i, p] of pivots.entries()) {
     const s = SIDES[i] ?? 'r';
-    kit.beam(g, [sx(s) * 0.12, TOP + 0.08, zC], [p[0], TOP + 0.08, p[2]], 0.07);
+    kit.beam(g, [sx(s) * postX, TOP + 0.08, zC], [p[0], TOP + 0.08, p[2]], 0.07);
     orient(kit.mesh(kit.geo(rod(0.045, 0.1, 24)), kit.mat('chrome'), g), p, [0, 1, 0]);
   }
   const pR = pivots[0] ?? [0, TOP, 0];

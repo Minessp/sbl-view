@@ -281,7 +281,6 @@ describe('clipes de movimento', () => {
     incline_y_raise: 'deltoide acima de 80° de elevação',
     incline_bench_press: 'peitoral clavicular acima de 50° de flexão',
     incline_dumbbell_press: 'peitoral clavicular acima de 50° de flexão',
-    chest_supported_row: 'romboides: caminho frágil na escápula retraída',
     shrug: 'levantador da escápula: caminho frágil na escápula elevada',
     reverse_nordic: 'reto femoral e vasto medial com o joelho além de 120°',
   };

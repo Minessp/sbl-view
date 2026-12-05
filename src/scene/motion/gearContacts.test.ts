@@ -15,7 +15,8 @@ const GEAR_ENFORCED = new Set<string>([
   'leg_extension', 'reclined_leg_extension', 'standing_calf_raise', 'seated_calf_raise', 'leg_press_calf_raise', 'tibialis_raise',
   'seated_leg_curl', 'lying_leg_curl', 'seated_hip_abduction', 'leaned_hip_abduction', 'seated_hip_adduction', 'hip_thrust', 'back_extension',
   'nordic_curl', 'stiff_leg_deadlift', 'incline_bench_press', 'dumbbell_bench_press', 'incline_dumbbell_press', 'close_grip_bench_press',
-  'machine_chest_press', 'cable_fly', 'low_to_high_cable_fly', 'pec_deck', 'chest_dip', 'push_up',
+  'machine_chest_press', 'cable_fly', 'low_to_high_cable_fly', 'pec_deck', 'chest_dip', 'push_up', 'pull_up', 'chin_up', 'single_arm_pulldown',
+  'chest_supported_row', 'one_arm_dumbbell_row', 'cable_pullover', 'dumbbell_pullover', 'shrug', 'face_pull', 'reverse_pec_deck',
 ]);
 const GEAR_EXCEPTIONS: Record<string, string> = {};
 // Pares em que a cápsula exagera a pele (conferidos de perto na folha): só esse par sai da conta, com o motivo.

@@ -292,6 +292,8 @@ export type ResolvedEquipment =
       readonly pulley: Vec3;
       readonly handle: 'bar' | 'rope' | 'v' | 'single';
       readonly axis: Vec3;
+      /** Eixo da pegada de cada mão (atravessa o punho fechado), na ordem de `grips`. */
+      readonly through: readonly Vec3[];
       /** Um de um par espelhado (cada mão na sua roldana). */
       readonly mirror: boolean;
     }
@@ -704,6 +706,7 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
           pulley: s === 'l' ? mirrorX(eq.pulley) : eq.pulley,
           handle: 'single',
           axis,
+          through: [handAxis(s)],
           mirror: true,
         }));
       return [
@@ -714,6 +717,7 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
           pulley: eq.pulley,
           handle: eq.handle,
           axis,
+          through: eq.handle === 'single' ? [handAxis('r')] : [handAxis('r'), handAxis('l')],
           mirror: false,
         },
       ];

@@ -70,9 +70,10 @@ export const adjustableBench: StationBuilder = ({ frames, kit }) => {
   const upper = toWorld(back, [0, bh * 0.05, -bd / 2 - 0.02]);
   const tip = toWorld(back, [0, bh / 2, -bd / 2]);
   const yS = 0.1;
-  // Pé da frente sob a borda do assento: os pés do usuário ficam à frente dele.
-  const front = seat.center[2] + sd / 2 + 0.04;
-  const rear = Math.min(tip[2], hinge[2]) - 0.12;
+  // Pé da frente sob a borda do assento, do lado oposto ao encosto (supino: encosto atrás; remada apoiada: à frente).
+  const away = Math.sign(tip[2] - seat.center[2]) || -1;
+  const front = seat.center[2] - away * (sd / 2 + 0.04);
+  const rear = (away < 0 ? Math.min(tip[2], hinge[2]) : Math.max(tip[2], hinge[2])) + away * 0.12;
   const dir = Math.sign(front - rear) || 1;
   kit.beam(g, [x, yS, front], [x, yS, rear], 0.07);
   // Frente: travessa com rodízios; trás: travessa com borracha e alça.

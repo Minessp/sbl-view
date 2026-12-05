@@ -340,6 +340,8 @@ export interface RowParams {
     readonly u: number;
     readonly y: number;
     readonly z: number;
+    /** Meia largura da pegada nesta chave (sobrescreve `halfWidth`). */
+    readonly x?: number;
   }[];
   readonly pole: Vec3;
   readonly pulley: Vec3;
@@ -380,7 +382,7 @@ export function rowClip(p: RowParams): Base {
         side,
         target: {
           kind: 'path',
-          keys: p.path.map((k) => ({ u: k.u, p: [-p.halfWidth, k.y, k.z] })),
+          keys: p.path.map((k) => ({ u: k.u, p: [-(k.x ?? p.halfWidth), k.y, k.z] })),
         },
         pole: p.pole,
       },

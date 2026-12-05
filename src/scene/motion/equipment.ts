@@ -444,8 +444,11 @@ export class EquipmentView {
           tA.set(r.pulley[0] - mid[0], r.pulley[1] - mid[1], r.pulley[2] - mid[2]).normalize();
           const knot: Vec3 = [mid[0] + tA.x * 0.16, mid[1] + tA.y * 0.16, mid[2] + tA.z * 0.16];
           [g0, g1].forEach((g, i) => {
-            // A corda passa pela mão e termina na bola, um pouco além.
-            tB.set(g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]).normalize();
+            // A corda atravessa o punho fechado (eixo da pegada) e termina na bola do outro lado.
+            tB.set(g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]);
+            const t = r.through[i] ?? [tB.x, tB.y, tB.z];
+            const s = Math.sign(t[0] * tB.x + t[1] * tB.y + t[2] * tB.z) || 1;
+            tB.set(t[0] * s, t[1] * s, t[2] * s).normalize();
             const end: Vec3 = [g[0] + tB.x * 0.04, g[1] + tB.y * 0.04, g[2] + tB.z * 0.04];
             stretch(ropes[i] as Mesh, knot, end, 0.011);
             orient(tips[i] as Mesh, [end[0] + tB.x * 0.015, end[1] + tB.y * 0.015, end[2] + tB.z * 0.015], [tB.x, tB.y, tB.z]);

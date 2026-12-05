@@ -498,13 +498,33 @@
     position: absolute;
   }
 
-  /* Título e réguas numa coluna: as réguas nunca sobem sobre o título; encolhem com a altura da tela. */
+  /* Título e réguas numa coluna que termina acima do trilho (64 px): as réguas ocupam só a sobra e somem se não cabem. */
   .player__side {
-    --rule-h: clamp(72px, calc(100svh - 620px), 200px);
     top: calc(var(--header-h) + var(--s-5));
+    bottom: calc(var(--s-5) + 64px + var(--s-4));
     left: var(--pad);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--s-6);
+  }
+
+  .player__side .player__bars {
+    flex: 1;
+    align-content: flex-end;
+    width: 280px;
+    min-height: 0;
+    container-type: size;
+  }
+
+  .player__bar {
+    --rule-h: clamp(48px, calc(100cqh - 72px), 200px);
+  }
+
+  @container (max-height: 120px) {
+    .player__bar,
+    .player__bars .length-legend {
+      display: none;
+    }
   }
 
   .player__top {

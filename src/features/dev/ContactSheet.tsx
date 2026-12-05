@@ -3,7 +3,7 @@
  * 1 × vista lateral e 3/4) com o corpo e o equipamento de verdade (mesmos materiais do palco), o id, os graus
  * principais, o erro das restrições e o atravessamento medido (`engine/motion/collide.ts` e, contra a malha desenhada,
  * `scene/motion/gearContacts.ts`). `&ids=a,b,c` empilha várias.
- * `&estacao=power_rack,...` e `&halter=hex` (prévias sem mexer no clipe), `&tema=claro`, `&foco=mao` (perto da mão direita), `&foco=braco` (cotovelo direito), `&foco=ombro` (base do pescoço), `&foco=pe` (tornozelo direito), `&foco=quadril` (pelve), `&vista=frente` (frente e cima), `&dedos=0..1` (força o fechamento das mãos), `&pele=vidro|nao`, `&lod=lo|mid|hi|ultra` (padrão mid).
+ * `&estacao=power_rack,...` e `&halter=hex` (prévias sem mexer no clipe), `&tema=claro`, `&foco=mao` (perto da mão direita; `mao_e` a esquerda), `&foco=braco` (cotovelo direito), `&foco=ombro` (base do pescoço), `&foco=pe` (tornozelo direito), `&foco=quadril` (pelve), `&vista=frente` (frente e cima), `&dedos=0..1` (força o fechamento das mãos), `&pele=vidro|nao`, `&lod=lo|mid|hi|ultra` (padrão mid).
  * Quando termina de desenhar, `<html data-sheet="ready">` (para o script de captura, que fica fora do repositório).
  * Texto fora do i18n: é ferramenta.
  */
@@ -30,7 +30,8 @@ import { gearHits } from '@/scene/motion/gearContacts';
 const US = [0, 0.2, 0.4, 0.6, 0.8, 1] as const;
 const q = new URLSearchParams(location.search);
 const ids = (q.get('ids') ?? q.get('id') ?? '').split(',').filter(Boolean);
-const hand = q.get('foco') === 'mao';
+const handL = q.get('foco') === 'mao_e';
+const hand = q.get('foco') === 'mao' || handL;
 const arm = q.get('foco') === 'braco';
 const shoulder = q.get('foco') === 'ombro';
 const foot = q.get('foco') === 'pe';
@@ -144,7 +145,7 @@ export default function ContactSheet() {
             const hits = [...penetrations(f, c), ...gearHits(gear, c, f, 0.01)].sort((a, b) => b.depthM - a.depthM);
             const worst = hits[0];
             VIEWS.forEach((v, vi) => {
-              const target: Vec3 = hand ? f.grips.r : arm ? jointPosition(f.pose, 'forearm_r') : shoulder ? jointPosition(f.pose, 'neck') : foot ? jointPosition(f.pose, 'foot_r') : hip ? jointPosition(f.pose, 'pelvis') : box.center;
+              const target: Vec3 = hand ? f.grips[handL ? 'l' : 'r'] : arm ? jointPosition(f.pose, 'forearm_r') : shoulder ? jointPosition(f.pose, 'neck') : foot ? jointPosition(f.pose, 'foot_r') : hip ? jointPosition(f.pose, 'pelvis') : box.center;
               const dist = hand ? 0.42 : arm ? 0.95 : shoulder ? 1.1 : foot ? 0.9 : hip ? 1.2 : fitDistance(box.size, v.yaw, CELL.w / CELL.h, 1.08);
               const p = orbitPosition({ yaw: v.yaw, pitch: v.pitch, dist, target });
               cam.position.set(p[0], p[1], p[2]);
