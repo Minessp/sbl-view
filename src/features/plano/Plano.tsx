@@ -1,104 +1,71 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { getReference } from '@/data';
-import type { Confidence, Evidence } from '@/data/schema/evidence';
 import type { MuscleGroup } from '@/data/schema/muscle';
-import { daysAllowed, fitDays, SPLIT_IDS, type SplitId } from '@/engine/planning/splits';
-import { TECHNIQUES, type Priority, type Technique } from '@/engine/planning/types';
+import { sessionsPerWeek, spreadRhythm, type Rhythm } from '@/engine/planning/rhythm';
+import { CUSTOM_SPLIT } from '@/engine/planning/splits';
+import { TECHNIQUES, type DayFocus, type Technique } from '@/engine/planning/types';
 import { classify, currentWeek, scaleSets } from '@/engine/planning/volume';
 import { BodyHeatmap } from '@/features/heat/BodyHeatmap';
 import { exerciseById, library } from '@/features/library/catalog';
 import { fmt, t } from '@/i18n/app';
 import { newId, repository } from '@/storage/db';
 import type { Plan, PlanDayEntry, PlanItemEntry } from '@/storage/types';
-import { EvidenceSeal } from '@/ui/EvidenceSeal';
-import { Sources } from '@/ui/Sources';
 import { exerciseName, StoreLoading, TreinoHeader } from '@/features/treino/shared';
 import { setProfiles, usePrefs } from '@/features/treino/units';
+import { EvidenceNote } from './EvidenceNote';
 import {
   BUILTIN_PROFILES,
-  buildPlanDays,
+  emptyDays,
   defaultItem,
-  defaultTarget,
   EQUIPMENT_ALL,
   exercisesWith,
-  initialPriorities,
+  goalsFromDays,
   plannableGroups,
   planning,
   rangeFor,
   restOf,
-  splitOf,
+  splitById,
+  splits,
   substitutesFor,
-  unplaced,
+  templateDays,
   volumeOf,
   weeksOf,
   weekStart,
 } from './model';
+import { SplitPicker } from './SplitPicker';
+import { WeekStrip } from './WeekStrip';
 import './plano.css';
 import './plan-status.css';
 import '@/ui/segmented.css';
 import { TableWrap } from '@/ui/TableWrap';
 import { exerciseHref, R } from '@/app/routes';
 
-const DAY_LABELS = 'ABCDEF';
 const WEEK_OPTIONS = [3, 4, 5, 6, 7, 8];
-const MAX_TARGET = 30;
-const PRIORITY_ORDER: Priority[] = ['priorizar', 'manter', 'fora'];
 const REST_OPTIONS = [45, 60, 90, 120, 150, 180, 240, 300];
 const REPS_OPTIONS = Array.from({ length: 30 }, (_, i) => i + 1);
 
 const groupName = (g: string) => t.groups[g as MuscleGroup] ?? g;
-const unverified = (ev: Evidence) => !ev.source.some((s) => getReference(s.refId)?.verified === true);
-const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
-
-function EvidenceNote({ ev, children }: { ev: Evidence; children: string }) {
-  return (
-    <div className="plan-evidence">
-      <EvidenceSeal confidence={ev.confidence as Confidence} unverified={unverified(ev)} />
-      <p className="prose">
-        {children}
-        {ev.note && <> {ev.note}</>}
-      </p>
-      <Sources ids={ev.source.map((s) => s.refId)} />
-    </div>
-  );
-}
-
 interface Draft {
-  split: SplitId;
-  days: number;
-  customDays: string[][];
+  split: string;
+  rhythm: Rhythm;
+  /** Só na divisão personalizada: quantos treinos a sequência tem. */
+  count: number;
   weeks: number;
   deload: boolean;
   equipment: string[];
-  priorities: Record<string, Priority>;
-  targets: Record<string, number>;
+  mode: 'template' | 'scratch';
 }
 
 function draftFrom(p: Plan | null): Draft {
-  if (p)
-    return {
-      split: p.split,
-      days: p.days.length,
-      customDays: p.days.map((d) => [...(d.groups ?? [])]),
-      weeks: p.weeks,
-      deload: p.deload,
-      equipment: [...p.equipment],
-      priorities: { ...p.priorities },
-      targets: { ...p.targets },
-    };
-  const priorities = initialPriorities();
-  return {
-    split: 'full_body',
-    days: 3,
-    customDays: [],
-    weeks: 5,
-    deload: true,
-    equipment: [...EQUIPMENT_ALL],
-    priorities,
-    targets: Object.fromEntries(Object.entries(priorities).map(([g, pr]) => [g, defaultTarget(pr)])),
-  };
+  if (p) return { split: p.split, rhythm: p.rhythm, count: p.days.length, weeks: p.weeks, deload: p.deload, equipment: [...p.equipment], mode: 'template' };
+  const first = splits.find((x) => x.id === 'full_body_3') ?? splits[0];
+  return { split: first?.id ?? CUSTOM_SPLIT, rhythm: first?.rhythm ?? spreadRhythm(3), count: 3, weeks: 5, deload: true, equipment: [...EQUIPMENT_ALL], mode: 'template' };
 }
+
+/** Sequência de focos do rascunho: a da divisão ou N dias personalizados. */
+const sequenceOf = (d: Pick<Draft, 'split' | 'count'>): readonly DayFocus[] => splitById(d.split)?.sequence ?? Array.from({ length: d.count }, () => 'custom' as const);
+
+const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
 
 function Profiles({ equipment, onPick }: { equipment: string[]; onPick: (eq: string[]) => void }) {
   const P = t.plan.profiles;
@@ -146,84 +113,68 @@ function Profiles({ equipment, onPick }: { equipment: string[]; onPick: (eq: str
   );
 }
 
+function WeekdayPicker({ days, onChange }: { days: readonly number[]; onChange: (days: number[]) => void }) {
+  const P = t.plan;
+  const toggle = (i: number) => {
+    const next = days.includes(i) ? days.filter((x) => x !== i) : [...days, i].sort((a, b) => a - b);
+    if (next.length > 0) onChange(next);
+  };
+  return (
+    <fieldset className="plan-builder__row">
+      <legend>{P.weekdaysPick}</legend>
+      <p className="section__note">{P.weekdaysPickNote}</p>
+      <div className="chip-row">
+        {P.weekdaysShort.map((name, i) => (
+          <button key={name} type="button" className="chip chip--small" aria-pressed={days.includes(i)} onClick={() => toggle(i)}>
+            {name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function Builder({ initial, onDone, onCancel }: { initial: Plan | null; onDone: (d: Draft) => void; onCancel?: () => void }) {
   const P = t.plan;
-  const uid = useId();
   const [d, setD] = useState<Draft>(() => draftFrom(initial));
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
-  const setPriority = (g: string, p: Priority) => setD((x) => ({ ...x, priorities: { ...x.priorities, [g]: p }, targets: { ...x.targets, [g]: defaultTarget(p) } }));
-  const step = (g: string, by: number) => setD((x) => ({ ...x, targets: { ...x.targets, [g]: Math.min(MAX_TARGET, Math.max(0, (x.targets[g] ?? 0) + by)) } }));
   const toggleEq = (q: string) => set('equipment', d.equipment.includes(q) ? d.equipment.filter((x) => x !== q) : [...d.equipment, q]);
-  const toggleCustom = (i: number, g: string) =>
+  const pickSplit = (id: string) =>
     setD((x) => {
-      const days = Array.from({ length: x.days }, (_, j) => [...(x.customDays[j] ?? [])]);
-      const day = days[i] ?? [];
-      days[i] = day.includes(g) ? day.filter((y) => y !== g) : [...day, g];
-      return { ...x, customDays: days };
+      const def = splitById(id);
+      return { ...x, split: id, rhythm: def?.rhythm ?? (x.rhythm.kind === 'weekdays' ? x.rhythm : spreadRhythm(x.count)) };
     });
-  const pickSplit = (split: SplitId) => setD((x) => ({ ...x, split, days: fitDays(split, x.days) }));
-  const anyTarget = plannableGroups.some((g) => d.priorities[g] !== 'fora' && (d.targets[g] ?? 0) > 0);
-  const missing = unplaced(d);
+  const setCount = (n: number) => setD((x) => ({ ...x, count: n, rhythm: spreadRhythm(n) }));
+  const isCustom = d.split === CUSTOM_SPLIT;
+  const go = (mode: Draft['mode']) => onDone({ ...d, mode });
 
   return (
-    <form
-      className="plan-builder"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (anyTarget) onDone(d);
-      }}
-    >
+    <form className="plan-builder" onSubmit={(e) => e.preventDefault()}>
       <fieldset className="plan-builder__row">
         <legend>{P.split}</legend>
-        <div className="plan-splits">
-          {SPLIT_IDS.map((s) => (
-            <button key={s} type="button" className="plan-split" aria-pressed={d.split === s} onClick={() => pickSplit(s)}>
-              <span className="plan-split__name">{P.splits[s]}</span>
-              <span className="plan-split__days">{daysAllowed(s).join(' · ')}</span>
-            </button>
-          ))}
-        </div>
-        <p className="section__note">{P.splitNotes[d.split]}</p>
+        <SplitPicker value={d.split} onPick={pickSplit} />
       </fieldset>
-      <fieldset className="plan-builder__row">
-        <legend>{P.days}</legend>
-        <div className="chip-row">
-          {daysAllowed(d.split).map((n) => (
-            <button key={n} type="button" className="chip" aria-pressed={d.days === n} onClick={() => set('days', n)}>
-              {n}
-            </button>
-          ))}
-        </div>
-        {d.split !== 'custom' && (
-          <ol className="plan-split-preview" aria-label={P.split}>
-            {splitOf(d.split, d.days).map((day, i) => (
-              <li key={i}>
-                <span className="plan-split-preview__id">{DAY_LABELS[i]}</span>
-                {P.focus[day.focus]}
-              </li>
-            ))}
-          </ol>
-        )}
-      </fieldset>
-      {d.split === 'custom' && (
+      {isCustom && (
         <fieldset className="plan-builder__row">
-          <legend>{P.splits.custom}</legend>
-          <p className="section__note">{P.customLead}</p>
-          {Array.from({ length: d.days }, (_, i) => (
-            <div key={i} className="plan-custom-day" role="group" aria-label={P.customDay(DAY_LABELS[i] ?? String(i + 1))}>
-              <span className="plan-custom-day__id" aria-hidden="true">
-                {DAY_LABELS[i]}
-              </span>
-              <div className="chip-row">
-                {plannableGroups.map((g) => (
-                  <button key={g} type="button" className="chip chip--small" aria-pressed={(d.customDays[i] ?? []).includes(g)} onClick={() => toggleCustom(i, g)}>
-                    {groupName(g)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
+          <legend>{P.customCount}</legend>
+          <div className="chip-row">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <button key={n} type="button" className="chip" aria-pressed={d.count === n} onClick={() => setCount(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
         </fieldset>
+      )}
+      {d.rhythm.kind === 'weekdays' ? (
+        <WeekdayPicker days={d.rhythm.days} onChange={(days) => set('rhythm', { kind: 'weekdays', days })} />
+      ) : (
+        <p className="section__note">{P.cycle(d.rhythm.pattern.filter(Boolean).length, d.rhythm.pattern.filter((x) => !x).length)}</p>
+      )}
+      {isCustom && (
+        <div className="plan-builder__row">
+          <WeekStrip rhythm={d.rhythm} sequence={sequenceOf(d)} />
+        </div>
       )}
       <div className="plan-builder__row plan-builder__row--inline">
         <label className="field">
@@ -253,65 +204,14 @@ function Builder({ initial, onDone, onCancel }: { initial: Plan | null; onDone: 
           ))}
         </div>
       </fieldset>
-
-      <fieldset className="plan-builder__row">
-        <legend>{P.priorities}</legend>
-        <p className="section__note">{P.prioritiesLead}</p>
-        <TableWrap label={P.priorities}>
-          <table className="data-table plan-priorities">
-            <thead>
-              <tr>
-                <th scope="col">{P.group}</th>
-                <th scope="col">{P.priority.label}</th>
-                <th scope="col">{P.target}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {plannableGroups.map((g) => {
-                const pr = d.priorities[g] ?? 'fora';
-                const range = rangeFor(pr);
-                const n = d.targets[g] ?? 0;
-                return (
-                  <tr key={g}>
-                    <th scope="row">{groupName(g)}</th>
-                    <td>
-                      <span className="segmented" role="group" aria-label={`${P.priority.label}: ${groupName(g)}`}>
-                        {PRIORITY_ORDER.map((p) => (
-                          <button key={p} type="button" className="chip chip--small" aria-pressed={pr === p} onClick={() => setPriority(g, p)}>
-                            {P.priority[p]}
-                          </button>
-                        ))}
-                      </span>
-                    </td>
-                    <td>
-                      {pr === 'fora' ? (
-                        <span className="data-table__muted">{P.noRange}</span>
-                      ) : (
-                        <span className="stepper">
-                          <button type="button" className="stepper__btn" aria-label={P.less(groupName(g))} onClick={() => step(g, -1)} disabled={n <= 0}>
-                            −
-                          </button>
-                          <output className="stepper__value" aria-live="polite" id={`${uid}-${g}`}>
-                            {n}
-                          </output>
-                          <button type="button" className="stepper__btn" aria-label={P.more(groupName(g))} onClick={() => step(g, 1)} disabled={n >= MAX_TARGET}>
-                            +
-                          </button>
-                          {range && <span className="stepper__range">{P.range(range[0], range[1])}</span>}
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </TableWrap>
-      </fieldset>
-      {missing.length > 0 && <p className="plan-warn">{P.unplaced(missing.map(groupName).join(', '))}</p>}
       <div className="sheet__actions">
-        <button type="submit" className="btn-primary" disabled={!anyTarget}>
-          {P.generate}
+        {!isCustom && (
+          <button type="button" className="btn-primary" onClick={() => go('template')}>
+            {P.fromTemplate}
+          </button>
+        )}
+        <button type="button" className={isCustom ? 'btn-primary' : 'btn-secondary'} onClick={() => go('scratch')}>
+          {P.fromScratch}
         </button>
         {onCancel && (
           <button type="button" className="btn-secondary" onClick={onCancel}>
@@ -319,7 +219,7 @@ function Builder({ initial, onDone, onCancel }: { initial: Plan | null; onDone: 
           </button>
         )}
       </div>
-      {!anyTarget && <p className="section__note">{P.needTarget}</p>}
+      {!isCustom && <p className="section__note">{P.templateNote}</p>}
     </form>
   );
 }
@@ -642,13 +542,15 @@ export default function Plano() {
 
   const generate = (d: Draft) => {
     const now = Date.now();
-    const days = buildPlanDays(d);
+    const days = d.mode === 'template' && d.split !== CUSTOM_SPLIT ? templateDays(d.split, d.equipment) : emptyDays(sequenceOf(d));
+    const goals = goalsFromDays(days);
     const base: Plan = plan ?? {
       id: newId(now),
       createdAt: now,
       updatedAt: now,
       name: P.defaultName,
       split: d.split,
+      rhythm: d.rhythm,
       weeks: d.weeks,
       deload: d.deload,
       equipment: [],
@@ -656,7 +558,7 @@ export default function Plano() {
       targets: {},
       days,
     };
-    void save({ ...base, split: d.split, weeks: d.weeks, deload: d.deload, equipment: d.equipment, priorities: d.priorities, targets: d.targets, days });
+    void save({ ...base, split: d.split, rhythm: d.rhythm, weeks: d.weeks, deload: d.deload, equipment: d.equipment, ...goals, days });
     setEditing(false);
     setStatus(P.saved);
     window.scrollTo(0, 0);
@@ -699,9 +601,6 @@ export default function Plano() {
             <summary>{P.evidence}</summary>
             <EvidenceNote ev={planning.volume.priorizar}>{P.ev.priorizar(...planning.volume.priorizar.value)}</EvidenceNote>
             <EvidenceNote ev={planning.volume.manter}>{P.ev.manter(...planning.volume.manter.value)}</EvidenceNote>
-            <EvidenceNote ev={planning.frequency}>{P.ev.frequency(planning.frequency.value)}</EvidenceNote>
-            <EvidenceNote ev={planning.maxSetsPerSession}>{P.ev.perSession(planning.maxSetsPerSession.value)}</EvidenceNote>
-            <EvidenceNote ev={planning.preferLong}>{P.ev.preferLong}</EvidenceNote>
           </details>
         </section>
       ) : (
@@ -710,7 +609,7 @@ export default function Plano() {
             <section className="section" aria-labelledby={`${uid}-days`}>
               <header className="section__head">
                 <h2 id={`${uid}-days`}>
-                  {P.splits[plan.split]}: {P.week1(plan.days.length)}
+                  {splitById(plan.split)?.text.name ?? P.customName}: {P.weekLine(fmt.n1(sessionsPerWeek(plan.rhythm)), plan.days.length)}
                 </h2>
                 <p>
                   {plan.startedAt === undefined
@@ -724,6 +623,7 @@ export default function Plano() {
                           : ''}
                 </p>
               </header>
+              <WeekStrip rhythm={plan.rhythm} sequence={plan.days.map((d) => d.focus)} />
               <div className="plan-days">
                 {plan.days.map((d) => (
                   <DayCard

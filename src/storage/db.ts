@@ -44,6 +44,19 @@ export class SblDb extends Dexie {
             p.split = migratePlan(p).split;
           }),
       );
+    // Ritmo: planos antigos treinam em dias da semana espalhados pelo número de treinos.
+    this.version(4)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table<Plan>('plans')
+          .toCollection()
+          .modify((p) => {
+            const m = migratePlan(p);
+            p.split = m.split;
+            p.rhythm = m.rhythm;
+          }),
+      );
   }
 }
 

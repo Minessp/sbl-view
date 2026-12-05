@@ -33,11 +33,6 @@
   gap: var(--s-1);
 }
 
-.plan-priorities td,
-.plan-priorities th {
-  vertical-align: middle;
-}
-
 .stepper {
   display: inline-flex;
   flex-wrap: wrap;
@@ -85,11 +80,6 @@
   min-inline-size: 2.5ch;
   text-align: center;
   font-weight: 600;
-}
-
-.stepper__range {
-  font-size: var(--fs-1);
-  color: var(--c-ink-2);
 }
 
 .plan-days {
@@ -262,35 +252,6 @@
   color: var(--c-ink-2);
 }
 
-.plan-split-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin: var(--s-2) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-1);
-  color: var(--c-ink-2);
-}
-
-.plan-split-preview li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px 4px 4px;
-  border-radius: var(--r-pill);
-  background: var(--c-bg-3);
-  animation: plan-pop var(--t-mid) var(--ease) backwards;
-}
-
-.plan-split-preview li:nth-child(2) { animation-delay: 40ms; }
-.plan-split-preview li:nth-child(3) { animation-delay: 80ms; }
-.plan-split-preview li:nth-child(4) { animation-delay: 120ms; }
-.plan-split-preview li:nth-child(5) { animation-delay: 160ms; }
-.plan-split-preview li:nth-child(6) { animation-delay: 200ms; }
-
-.plan-split-preview__id,
-.plan-custom-day__id,
 .plan-item__n {
   display: inline-grid;
   place-items: center;
@@ -309,15 +270,6 @@
     opacity: 0;
     transform: translateY(4px) scale(0.96);
   }
-}
-
-.plan-custom-day {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--s-3);
-  align-items: start;
-  padding: var(--s-3) 0;
-  border-top: var(--lw-hair) solid var(--c-edge);
 }
 
 .plan-profiles {
@@ -348,15 +300,6 @@
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-3);
   align-items: end;
-}
-
-.plan-warn {
-  padding: var(--s-3) var(--s-4);
-  border-left: 2px solid var(--c-accent);
-  border-radius: 0 var(--r-1) var(--r-1) 0;
-  background: var(--c-accent-soft);
-  font-size: var(--fs-2);
-  color: var(--c-ink);
 }
 
 .plan-item__n {
@@ -416,8 +359,91 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .plan-split-preview li,
   .plan-item__grid {
     animation: none;
   }
+}
+
+/* ---------- Escolha da divisão e tira de dias ---------- */
+.plan-picker {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.plan-detail {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-4);
+  border: var(--lw-hair) solid var(--c-rule);
+  border-radius: var(--r-1);
+}
+
+.plan-detail__title,
+.plan-detail__strip h4 {
+  margin: 0;
+  font-size: var(--fs-2);
+  font-weight: 600;
+}
+
+.plan-detail__strip {
+  min-width: 0;
+}
+
+.plan-detail__text {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.plan-detail__text dt {
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--c-ink-2);
+}
+
+.plan-detail__text dd {
+  margin: 0;
+}
+
+.week-strip {
+  display: flex;
+  gap: var(--s-1);
+  margin: var(--s-2) 0 0;
+  padding: 0 0 var(--s-1);
+  list-style: none;
+  overflow-x: auto;
+}
+
+.week-strip__day {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-inline-size: 52px;
+  font-size: var(--fs-1);
+  color: var(--c-ink-2);
+}
+
+.week-strip__dot {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  border: var(--lw-hair) solid var(--c-rule);
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+.week-strip__day[data-on='true'] .week-strip__dot {
+  background: var(--c-accent-soft);
+  border-color: color-mix(in oklch, var(--c-accent) 70%, transparent);
+}
+
+.week-strip__label {
+  max-inline-size: 52px;
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }

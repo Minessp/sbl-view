@@ -5,6 +5,9 @@
  */
 import type { CatalogEntry, PlanDay } from './types';
 
+/** Grupos-alvo do exercício, sem repetição. */
+export const targetGroups = (e: CatalogEntry): string[] => [...new Set(e.targets.filter((t) => t.role === 'alvo').map((t) => t.group))];
+
 export interface Volume {
   direct: number;
   indirect: number;

@@ -3,7 +3,7 @@
  * A mescla está em `merge.ts`.
  */
 import { z } from 'zod';
-import { SPLIT_IDS } from '@/engine/planning/splits';
+import { RhythmSchema } from '@/data/schema/planning';
 import { DAY_FOCI, TECHNIQUES } from '@/engine/planning/types';
 import { migratePlan } from './migrate';
 import { BACKUP_APP, BACKUP_VERSION, MEASURE_KINDS, SET_KINDS, type Backup } from './types';
@@ -54,7 +54,8 @@ const PlanItemSchema = z.strictObject({
 const PlanSchema = z.strictObject({
   ...entity,
   name: z.string().max(200),
-  split: z.enum(SPLIT_IDS as [string, ...string[]]).optional(),
+  split: z.string().max(64).optional(),
+  rhythm: RhythmSchema.optional(),
   weeks: z.number().int().min(1).max(16),
   deload: z.boolean(),
   equipment: z.array(z.string().max(64)).max(32),
@@ -117,7 +118,7 @@ export function parseBackup(text: string): ParseResult {
   }
   const sessionIds = new Set(r.data.sessions.map((s) => s.id));
   if (r.data.sets.some((s) => !sessionIds.has(s.sessionId))) return { ok: false, error: 'orphan-sets' };
-  // v1 não tinha divisão no plano: mesma dedução da atualização do banco.
+  // v1 e v2 não tinham ritmo (v1, nem divisão): mesma dedução da atualização do banco.
   const backup = r.data as Backup;
   return { ok: true, backup: { ...backup, ...(backup.plans && { plans: backup.plans.map(migratePlan) }) } };
 }

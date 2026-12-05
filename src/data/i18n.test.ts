@@ -6,7 +6,7 @@ import { applyOverlay, textFields, translation, type Overlay } from './locale/ov
 const FILES: Record<string, string> = {
   library: 'exercises/library', muscles: 'muscles', movements: 'movements', references: 'references', planning: 'planning',
   training: 'training', variations: 'exercises/variations', squat: 'exercises/squat', capacity: 'capacity', anatomy: 'anatomy',
-  clips: 'exercises/clips', skeleton: 'skeleton', anthropometry: 'anthropometry',
+  clips: 'exercises/clips', skeleton: 'skeleton', anthropometry: 'anthropometry', splits: 'splits',
 };
 // Verdadeiro: todo arquivo do banco precisa de sobreposição em inglês completa.
 const EXPECT_COMPLETE = true;

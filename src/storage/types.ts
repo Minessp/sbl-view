@@ -1,5 +1,5 @@
 import type { DayFocus, Technique } from '@/engine/planning/types';
-import type { SplitId } from '@/engine/planning/splits';
+import type { Rhythm } from '@/engine/planning/rhythm';
 
 /**
  * Entidades do tracker. `updatedAt` e `deletedAt` (lápide) existem desde já para que um
@@ -69,8 +69,10 @@ export type PlanPriority = 'priorizar' | 'manter' | 'fora';
  */
 export interface Plan extends Entity {
   name: string;
-  /** Divisão. Planos antigos não tinham: `migratePlan` deduz pelo número de dias. */
-  split: SplitId;
+  /** Id de `splits.json` ou `custom`. Planos antigos: `migratePlan` deduz pelo id e pelo número de dias. */
+  split: string;
+  /** Quando treinar. `days` é a sequência de treinos; o próximo é o seguinte ao último concluído. */
+  rhythm: Rhythm;
   weeks: number;
   deload: boolean;
   equipment: string[];
@@ -141,10 +143,10 @@ export interface Measure extends Entity {
 
 /**
  * Arquivo de backup. Versão sobe quando o formato muda; a leitura aceita as anteriores.
- * v1: sessões, séries, planos. v2: + preferências e medidas; plano com divisão.
+ * v1: sessões, séries, planos. v2: + preferências e medidas; plano com divisão. v3: plano com ritmo.
  */
 export const BACKUP_APP = 'sbl-view';
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 export interface Backup {
   app: typeof BACKUP_APP;
   version: number;

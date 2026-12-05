@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { DAY_FOCI } from '@/engine/planning/types';
+import { LEVELS } from '@/engine/planning/splits';
 import { Evidence, sourced } from './evidence';
 
 const Range = z.tuple([z.number().int().nonnegative(), z.number().int().positive()]).refine(([a, b]) => a < b, 'faixa invertida');
@@ -40,3 +42,41 @@ export const TrainingFile = z.object({
   ),
 });
 export type TrainingFile = z.infer<typeof TrainingFile>;
+
+/** Ritmo do plano: dias fixos da semana (0 = segunda) ou ciclo que repete. Usado também pelo plano por IA. */
+export const RhythmSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('weekdays'), days: z.array(z.number().int().min(0).max(6)).min(1).max(7) }),
+  z.object({ kind: z.literal('cycle'), pattern: z.array(z.boolean()).min(2).max(14) }),
+]);
+export type RhythmSchema = z.infer<typeof RhythmSchema>;
+
+const FocusEnum = z.enum(DAY_FOCI as [string, ...string[]]);
+
+/** Divisões de treino: sequência de focos, ritmo, texto bilíngue e evidência. */
+export const SplitsFile = z
+  .array(
+    z.object({
+      id: z.string().regex(/^[a-z0-9_]+$/),
+      family: z.string(),
+      sequence: z.array(FocusEnum).min(1).max(7),
+      rhythm: RhythmSchema,
+      level: z.array(z.enum(LEVELS as unknown as [string, ...string[]])).min(1),
+      frequency: z.object({ min: z.number().positive(), max: z.number().positive() }),
+      text: z.object({ name: z.string(), what: z.string(), who: z.string(), why: z.string(), pros: z.string(), limits: z.string() }),
+      evidence: Evidence,
+    }),
+  )
+  .min(1);
+export type SplitsFile = z.infer<typeof SplitsFile>;
+
+/** Um modelo por divisão: dias da sequência com exercício, séries, faixa de repetições e descanso. */
+export const TemplatesFile = z.record(
+  z.string(),
+  z.array(
+    z.object({
+      focus: FocusEnum,
+      items: z.array(z.object({ exerciseId: z.string(), sets: z.number().int().min(1).max(8), reps: Range, restSec: z.number().int().min(30).max(600) })).min(1),
+    }),
+  ),
+);
+export type TemplatesFile = z.infer<typeof TemplatesFile>;

@@ -34,6 +34,8 @@ export interface AdherencePlan {
   days: readonly { id: string; items: readonly { exerciseId: string; sets: number }[] }[];
   /** Séries planejadas do item naquela semana (descarga corta). */
   setsIn: (sets: number, week: number) => number;
+  /** Sessões por semana do ritmo. Ausente = uma por dia da divisão (plano de semana fixa antigo). */
+  perWeek?: number;
 }
 
 export interface AdherenceSession {
@@ -52,21 +54,24 @@ export interface AdherenceWeek {
 }
 
 /**
- * Aderência semana a semana até `upTo`. Semana planeja todos os dias da divisão; sessão conta se
- * tiver ao menos uma série. Série a mais num exercício não compensa a que faltou noutro.
+ * Aderência semana a semana até `upTo`. Sem `perWeek`, a semana planeja todos os dias da divisão e cada dia conta uma vez;
+ * com ele, planeja `perWeek` sessões (a sequência gira) e toda sessão com série conta. Série a mais num exercício não
+ * compensa a que faltou noutro.
  */
 export function adherence(plan: AdherencePlan, sessions: readonly AdherenceSession[], upTo: number): AdherenceWeek[] {
   const out: AdherenceWeek[] = [];
   const last = Math.min(upTo, plan.weeks);
   for (let w = 1; w <= last; w++) {
-    const row: AdherenceWeek = { week: w, sessionsPlanned: plan.days.length, sessionsDone: 0, setsPlanned: 0, setsDone: 0 };
+    const share = plan.perWeek === undefined ? 1 : plan.perWeek / Math.max(1, plan.days.length);
+    const row: AdherenceWeek = { week: w, sessionsPlanned: plan.perWeek === undefined ? plan.days.length : Math.round(plan.perWeek), sessionsDone: 0, setsPlanned: 0, setsDone: 0 };
     for (const d of plan.days) for (const it of d.items) row.setsPlanned += plan.setsIn(it.sets, w);
+    row.setsPlanned = Math.round(row.setsPlanned * share);
     const seenDays = new Set<string>();
     for (const s of sessions) {
       if (s.week !== w) continue;
       const day = plan.days.find((d) => d.id === s.dayId);
       if (!day) continue;
-      if (!seenDays.has(s.dayId) && s.sets.some((x) => !x.deletedAt)) {
+      if ((plan.perWeek !== undefined || !seenDays.has(s.dayId)) && s.sets.some((x) => !x.deletedAt)) {
         seenDays.add(s.dayId);
         row.sessionsDone++;
       }

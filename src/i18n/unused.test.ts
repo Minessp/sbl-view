@@ -15,7 +15,7 @@ const DYNAMIC = [
   'home.lens', 'home.layers', 'groups', 'regions', 'patterns', 'equipment', 'emphasis', 'roles', 'status', 'evidence.describe',
   'atlas.view', 'atlas.structures', 'atlas.dive.levels', 'atlas.ex.layerName', 'atlas.ex.layerMode', 'atlas.ex.cutAxis',
   'atlas.ex.kind', 'atlas.ex.peelStop', 'library.regions', 'exercise.player.views', 'exercise.player.phase',
-  'plan.focus', 'plan.splitNotes', 'plan.splits', 'plan.techniques', 'plan.techniqueHow', 'plan.profiles',
+  'plan.focus', 'plan.levels', 'plan.sections', 'plan.techniques', 'plan.techniqueHow', 'plan.profiles',
   'plan.statusLabel', 'plan.priority', 'heat.view', 'training.kinds', 'training.live.reason', 'training.live.techniqueSet',
   'training.measures.kinds', 'training.data.importErrors', 'labCompare.views', 'homeMore.live.joints',
   'settings.sizes', 'settings.levels', 'settings.themeNow', 'search.groups', 'pages',

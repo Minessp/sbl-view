@@ -1,0 +1,173 @@
+{
+ "full_body_2": {
+  "text.name": "Full body, 2 days",
+  "text.what": "Two full-body workouts a week, A and B, with different exercises in each.",
+  "text.who": "People who train 2 days, are short on time or are starting out. Sessions of 45 to 60 minutes.",
+  "text.why": "Monday and Thursday leave 3 days after the first session and 4 after the second: each muscle rests more than enough before it is trained again.",
+  "text.pros": "Every muscle is trained twice a week at a low time cost. Missing a day costs little.",
+  "text.limits": "Each session carries a lot of volume for what fits in 2 days: anyone who wants more sets per muscle soon needs more days.",
+  "evidence.note": "Splitting or training the whole body yields the same with volume equated (14 studies, 392 people). Where the rest falls between sessions is SBL View reasoning."
+ },
+ "full_body_3": {
+  "text.name": "Full body, 3 days",
+  "text.what": "Three full-body workouts a week, A, B and C, rotating the exercises.",
+  "text.who": "Beginners and intermediates with 3 free days. Sessions of 60 to 75 minutes.",
+  "text.why": "Monday, Wednesday and Friday leave 1 day between sessions and the weekend after the last one: each muscle gets 48 hours or more to recover.",
+  "text.pros": "A frequency of 3 times a week and frequent practice of the lifts. Fits the routine of anyone who works Monday to Friday.",
+  "text.limits": "Sessions get long when volume rises. General fatigue builds up when every workout asks for heavy legs and back.",
+  "evidence.note": "Splitting or training the whole body yields the same with volume equated (14 studies, 392 people). Where the rest falls between sessions is SBL View reasoning."
+ },
+ "fbeod": {
+  "text.name": "Full body, every other day",
+  "text.what": "Full body A and B on alternating days, regardless of the weekday: train, rest, train, rest.",
+  "text.who": "People who can train 3 to 4 times a week and want every muscle worked often. Sessions of 60 minutes.",
+  "text.why": "One rest day between sessions gives each muscle about 48 hours. The cycle runs across the week: the next week starts on the day the previous one stopped.",
+  "text.pros": "3.5 times a week per muscle, with fixed rest between sessions of the same muscle.",
+  "text.limits": "Training days change from week to week, which clashes with a fixed schedule. It needs care with accumulated fatigue.",
+  "evidence.note": "Splitting or training the whole body yields the same with volume equated (14 studies, 392 people). Where the rest falls between sessions is SBL View reasoning."
+ },
+ "full_body_5": {
+  "text.name": "Full body, 5 days",
+  "text.what": "Five full-body workouts a week, A to E, each with little volume per muscle.",
+  "text.who": "Advanced lifters with time every weekday and good recovery. Short sessions of 40 to 50 minutes.",
+  "text.why": "Training on consecutive days only works because each session is light for any one muscle; Saturday and Sunday close the week with 2 rest days.",
+  "text.pros": "Short sessions and daily practice of the lifts. Weekly volume spread in small doses.",
+  "text.limits": "Five trips to the gym. Without low volume per session, rest between consecutive days is not enough for the same muscle.",
+  "evidence.note": "Splitting or training the whole body yields the same with volume equated (14 studies, 392 people). Where the rest falls between sessions is SBL View reasoning."
+ },
+ "upper_lower_3": {
+  "text.name": "Upper and lower, 3 days",
+  "text.what": "Upper and lower alternating over 3 days a week: the order continues where it stopped, so the next week starts on the other workout.",
+  "text.who": "People with 3 days who want to split the body in two blocks. Sessions of 60 minutes.",
+  "text.why": "Workouts on alternate days, with the other block in between: each block rests at least 48 hours before coming back.",
+  "text.pros": "Leaner sessions than full body. Each block gets its own attention.",
+  "text.limits": "Each muscle is trained 1.5 times a week, under 2. If frequency matters, prefer full body on 3 days.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "upper_lower_4": {
+  "text.name": "Upper and lower, 4 days",
+  "text.what": "Upper A, lower A, upper B, lower B, in two pairs of consecutive days.",
+  "text.who": "Intermediates with 4 days. Sessions of 60 to 75 minutes.",
+  "text.why": "Upper and lower on consecutive days do not compete for muscles; each block returns 3 days later (Monday and Thursday, Tuesday and Friday), and Wednesday, Saturday and Sunday stay free.",
+  "text.pros": "Each muscle twice a week, the frequency with the most support in studies. Volume can be dosed without endless sessions.",
+  "text.limits": "A lone Wednesday and a Saturday plus Sunday make the week uneven.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "upper_lower_rest": {
+  "text.name": "Upper and lower, two on one off",
+  "text.what": "Upper A, lower A, rest, upper B, lower B, rest: the 3-day cycle runs across the week.",
+  "text.who": "People who recover well and want more than 4 sessions a week. Sessions of 60 minutes.",
+  "text.why": "Each pair of workouts is followed by 1 rest day, and the same block comes back 3 days later.",
+  "text.pros": "About 2.3 times a week per muscle, with rest built into the rhythm.",
+  "text.limits": "Weekdays change from cycle to cycle. It needs a flexible schedule.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "upper_lower_6": {
+  "text.name": "Upper and lower, 6 days",
+  "text.what": "Upper and lower alternating six times a week, three of each.",
+  "text.who": "Advanced lifters with six free days. Sessions of 45 to 60 minutes.",
+  "text.why": "Alternating the blocks gives each 48 hours; only Sunday is free.",
+  "text.pros": "Each muscle three times a week, in short sessions.",
+  "text.limits": "Six training days and one rest day: little margin. A frequency of 3 has no more support in studies than 2.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "ppl_3": {
+  "text.name": "Push, pull, legs, 3 days",
+  "text.what": "Push (chest, shoulders, triceps), pull (back, biceps) and legs, once each a week.",
+  "text.who": "People with 3 days who like focused workouts. Sessions of 60 to 75 minutes.",
+  "text.why": "Each group rests almost a week between one session and the next: recovery is plentiful.",
+  "text.pros": "Coherent workouts: no muscle competition between days. A lot of volume per group in each session.",
+  "text.limits": "Each muscle is trained once a week, a frequency that lost to twice a week when volume was equal.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "ppl_rest": {
+  "text.name": "Push, pull, legs, three on one off",
+  "text.what": "Push, pull and legs on three consecutive days and one rest day; the 4-day cycle runs across the week.",
+  "text.who": "People who recover well and train 5 times a week. Sessions of 60 minutes.",
+  "text.why": "The three blocks use different muscles, so consecutive days do not interfere; the rest day closes the cycle before push comes back.",
+  "text.pros": "About 1.75 times a week per muscle and a guaranteed rest every 4 days.",
+  "text.limits": "Weekdays change from cycle to cycle. It needs a flexible schedule.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "ppl_6": {
+  "text.name": "Push, pull, legs, 6 days",
+  "text.what": "Push, pull and legs twice a week, Monday to Saturday.",
+  "text.who": "Advanced lifters with six free days. Sessions of 60 to 75 minutes.",
+  "text.why": "Each block returns 3 days later, with the other two in between; Sunday is the only rest.",
+  "text.pros": "Each muscle twice a week, with plenty of volume per block.",
+  "text.limits": "Six training days in a row. General fatigue builds up, and a week with a missed day is hard to make up.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "ppl_ul": {
+  "text.name": "PPL + upper and lower",
+  "text.what": "Push, pull and legs, then a full upper and a full lower, over 5 days.",
+  "text.who": "People who train 5 days and want a frequency near 2 without six days. Sessions of 60 minutes.",
+  "text.why": "Thursday is rest between the blocks and Sunday closes the week. The Friday upper hits muscles that rested 3 to 4 days.",
+  "text.pros": "About twice a week per muscle in 5 days.",
+  "text.limits": "Chest and back appear in two kinds of day; volume must be dosed so the same exercises are not repeated.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "arnold_6": {
+  "text.name": "Arnold split",
+  "text.what": "Chest and back, shoulders and arms, legs, twice a week.",
+  "text.who": "Advanced lifters with six free days. Sessions of 60 to 75 minutes.",
+  "text.why": "Antagonists together (chest and back) and arms in a separate day afterwards; Sunday is the rest.",
+  "text.pros": "Each muscle twice a week. Chest and back on the same day allow supersets.",
+  "text.limits": "Six training days. Chest and back and shoulders and arms days are long.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "ppl_arnold": {
+  "text.name": "PPL + Arnold",
+  "text.what": "Push, pull, legs and, in the second half of the week, chest and back, shoulders and arms, legs.",
+  "text.who": "Advanced lifters who want a different grouping in each half of the week. Sessions of 60 minutes.",
+  "text.why": "Legs return 3 days later and, in the two halves, different groups alternate; Sunday is rest.",
+  "text.pros": "Each muscle twice a week with different group combinations.",
+  "text.limits": "Six training days. Harder to follow than plain PPL.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "torso_limbs_4": {
+  "text.name": "Torso and limbs",
+  "text.what": "Torso (chest, back, shoulders, abdomen) and limbs (arms and legs), twice each.",
+  "text.who": "Intermediates with 4 days. Sessions of 60 to 75 minutes.",
+  "text.why": "Torso and limbs on consecutive days do not compete for large muscles; Wednesday and the weekend are free.",
+  "text.pros": "Each muscle twice a week. Arms and legs together spare the torso.",
+  "text.limits": "The limbs day brings arms and legs together and runs long.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "anterior_posterior_4": {
+  "text.name": "Anterior and posterior",
+  "text.what": "Muscles on the front of the body (chest, shoulders, quads, biceps) and the back (back, glutes, hamstrings, triceps), twice each.",
+  "text.who": "Intermediates with 4 days. Sessions of 60 minutes.",
+  "text.why": "Front and back split the body without overlap: one side's rest is the other's training.",
+  "text.pros": "Each muscle twice a week; front and back alternate without repeating a muscle.",
+  "text.limits": "A less common grouping, and the front/back split is approximate: some muscles work on both sides.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "push_pull_4": {
+  "text.name": "Push with quads, pull with hamstrings",
+  "text.what": "Push plus quadriceps, and pull plus hamstrings, twice each.",
+  "text.who": "Intermediates with 4 days. Sessions of 60 to 75 minutes.",
+  "text.why": "Two consecutive days with different muscles; Wednesday and the weekend are free.",
+  "text.pros": "Each muscle twice a week. Pushing and pulling movements pair with the mechanics of the leg.",
+  "text.limits": "Glutes and lower back enter the pull day: the pull day volume runs high.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "lower_priority_5": {
+  "text.name": "Lower-body priority",
+  "text.what": "Lower, upper, lower, upper, lower: 3 leg workouts and 2 upper workouts a week.",
+  "text.who": "People who want to prioritize legs and glutes. Sessions of 60 minutes.",
+  "text.why": "Alternating lower and upper gives 48 hours to the block that does not train; Wednesday is the long rest.",
+  "text.pros": "Lower body 3 times a week and upper 2.",
+  "text.limits": "It prioritizes legs at the cost of the upper body: anyone who wants the opposite should swap the split.",
+  "evidence.note": "Twice a week beat once a week with volume equated; splitting or not yields the same. The rest days are SBL View reasoning."
+ },
+ "body_part_5": {
+  "text.name": "One muscle group per day",
+  "text.what": "Chest, back, legs, shoulders and arms, one per day, Monday to Friday.",
+  "text.who": "People who like long sessions focused on one group and train every weekday. Sessions of 60 to 75 minutes.",
+  "text.why": "Each group rests almost a week between sessions; the weekend is free.",
+  "text.pros": "A lot of volume and attention per group. Easy to follow.",
+  "text.limits": "Each muscle is trained once a week. With equal volume, twice a week gave more hypertrophy in a study; in one study of trained men, though, the split gave more vastus lateralis thickness than full body.",
+  "evidence.note": "Once a week fell behind twice a week with volume equated; in a trial of 21 trained men the split gave more vastus lateralis thickness than full body. The rest days are SBL View reasoning."
+ }
+}

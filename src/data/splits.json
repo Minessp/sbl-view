@@ -1,0 +1,937 @@
+[
+  {
+    "id": "full_body_2",
+    "family": "full_body",
+    "sequence": [
+      "full",
+      "full"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        3
+      ]
+    },
+    "level": [
+      "iniciante"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Corpo inteiro, 2 dias",
+      "what": "Dois treinos de corpo inteiro por semana, A e B, com exercícios diferentes em cada um.",
+      "who": "Quem treina 2 dias, tem pouco tempo ou está começando. Sessões de 45 a 60 minutos.",
+      "why": "Segunda e quinta deixam 3 dias entre as sessões e 4 de volta: cada músculo descansa de sobra antes de ser treinado de novo.",
+      "pros": "Cada músculo vai 2 vezes por semana com pouco tempo gasto. Perder um dia pesa pouco.",
+      "limits": "Volume por sessão alto para o que cabe em 2 dias: quem quer mais séries por músculo logo precisa de mais dias."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "Dividir ou treinar o corpo inteiro rende o mesmo com volume igualado (14 estudos, 392 pessoas). Onde o descanso cai entre as sessões é raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "full_body_3",
+    "family": "full_body",
+    "sequence": [
+      "full",
+      "full",
+      "full"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        2,
+        4
+      ]
+    },
+    "level": [
+      "iniciante",
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 3.0,
+      "max": 3.0
+    },
+    "text": {
+      "name": "Corpo inteiro, 3 dias",
+      "what": "Três treinos de corpo inteiro por semana, A, B e C, que giram os exercícios.",
+      "who": "Iniciantes e intermediários com 3 dias livres. Sessões de 60 a 75 minutos.",
+      "why": "Segunda, quarta e sexta deixam 1 dia entre sessões e o fim de semana depois da última: cada músculo tem 48 horas ou mais de recuperação.",
+      "pros": "Frequência de 3 vezes por semana e prática frequente dos movimentos. Combina com a rotina de quem trabalha de segunda a sexta.",
+      "limits": "Sessões longas se o volume sobe. Fadiga geral se acumula quando todo treino pede pernas e costas pesadas."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "Dividir ou treinar o corpo inteiro rende o mesmo com volume igualado (14 estudos, 392 pessoas). Onde o descanso cai entre as sessões é raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "fbeod",
+    "family": "full_body",
+    "sequence": [
+      "full",
+      "full"
+    ],
+    "rhythm": {
+      "kind": "cycle",
+      "pattern": [
+        true,
+        false
+      ]
+    },
+    "level": [
+      "intermediario",
+      "avancado"
+    ],
+    "frequency": {
+      "min": 3.5,
+      "max": 3.5
+    },
+    "text": {
+      "name": "Corpo inteiro, dia sim, dia não",
+      "what": "Corpo inteiro A e B em dias alternados, sem relação com o dia da semana: treino, descanso, treino, descanso.",
+      "who": "Quem aguenta treinar 3 a 4 vezes por semana e quer cada músculo trabalhado com frequência. Sessões de 60 minutos.",
+      "why": "Um dia de descanso entre sessões dá cerca de 48 horas a cada músculo. O ciclo anda pela semana: a semana seguinte começa no dia em que a anterior parou.",
+      "pros": "3,5 vezes por semana por músculo, com descanso fixo entre sessões do mesmo músculo.",
+      "limits": "Os dias mudam de semana para semana, o que atrapalha agenda fixa. Pede cuidado com a fadiga acumulada."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "Dividir ou treinar o corpo inteiro rende o mesmo com volume igualado (14 estudos, 392 pessoas). Onde o descanso cai entre as sessões é raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "full_body_5",
+    "family": "full_body",
+    "sequence": [
+      "full",
+      "full",
+      "full",
+      "full",
+      "full"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "level": [
+      "avancado"
+    ],
+    "frequency": {
+      "min": 5.0,
+      "max": 5.0
+    },
+    "text": {
+      "name": "Corpo inteiro, 5 dias",
+      "what": "Cinco treinos de corpo inteiro por semana, A a E, cada um com pouco volume por músculo.",
+      "who": "Avançados com tempo todo dia útil e boa recuperação. Sessões curtas, de 40 a 50 minutos.",
+      "why": "Treinar em dias seguidos só funciona porque cada sessão é leve para cada músculo; sábado e domingo fecham a semana com 2 dias de descanso.",
+      "pros": "Sessões curtas e prática diária dos movimentos. Volume semanal distribuído em pequenas doses.",
+      "limits": "Cinco idas à academia. Sem volume baixo por sessão, o descanso entre dias seguidos não basta para o mesmo músculo."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "Dividir ou treinar o corpo inteiro rende o mesmo com volume igualado (14 estudos, 392 pessoas). Onde o descanso cai entre as sessões é raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "upper_lower_3",
+    "family": "upper_lower",
+    "sequence": [
+      "upper",
+      "lower"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        2,
+        4
+      ]
+    },
+    "level": [
+      "iniciante",
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 1.5,
+      "max": 1.5
+    },
+    "text": {
+      "name": "Superior e inferior, 3 dias",
+      "what": "Superior e inferior alternados em 3 dias por semana: a ordem continua de onde parou, então a semana seguinte começa no outro treino.",
+      "who": "Quem tem 3 dias e quer separar o corpo em dois blocos. Sessões de 60 minutos.",
+      "why": "Treinos em dias alternados, com o outro bloco no meio: cada bloco descansa pelo menos 48 horas antes de voltar.",
+      "pros": "Sessões mais enxutas que o corpo inteiro. Cada bloco recebe atenção própria.",
+      "limits": "Cada músculo vai 1,5 vez por semana, abaixo de 2. Se a frequência importa, prefira corpo inteiro em 3 dias."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "upper_lower_4",
+    "family": "upper_lower",
+    "sequence": [
+      "upper",
+      "lower",
+      "upper",
+      "lower"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "level": [
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Superior e inferior, 4 dias",
+      "what": "Superior A, inferior A, superior B, inferior B, em duas duplas de dias seguidos.",
+      "who": "Intermediários com 4 dias. Sessões de 60 a 75 minutos.",
+      "why": "Superior e inferior em dias seguidos não disputam músculos; cada bloco volta 3 dias depois (segunda e quinta, terça e sexta), e quarta, sábado e domingo ficam livres.",
+      "pros": "Cada músculo 2 vezes por semana, a frequência com mais apoio em estudo. Dá para dosar volume sem sessão interminável.",
+      "limits": "Quarta isolada e sábado com domingo juntos deixam a semana desigual."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "upper_lower_rest",
+    "family": "upper_lower",
+    "sequence": [
+      "upper",
+      "lower",
+      "upper",
+      "lower"
+    ],
+    "rhythm": {
+      "kind": "cycle",
+      "pattern": [
+        true,
+        true,
+        false
+      ]
+    },
+    "level": [
+      "intermediario",
+      "avancado"
+    ],
+    "frequency": {
+      "min": 2.33,
+      "max": 2.33
+    },
+    "text": {
+      "name": "Superior e inferior, dois dias e um de descanso",
+      "what": "Superior A, inferior A, descanso, superior B, inferior B, descanso: o ciclo de 3 dias anda pela semana.",
+      "who": "Quem recupera bem e quer mais de 4 sessões por semana. Sessões de 60 minutos.",
+      "why": "Cada dupla de treino é seguida de 1 dia de descanso, e o mesmo bloco só volta 3 dias depois.",
+      "pros": "Cerca de 2,3 vezes por semana por músculo, com descanso embutido no ritmo.",
+      "limits": "Os dias da semana mudam de ciclo para ciclo. Exige agenda flexível."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "upper_lower_6",
+    "family": "upper_lower",
+    "sequence": [
+      "upper",
+      "lower",
+      "upper",
+      "lower",
+      "upper",
+      "lower"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "level": [
+      "avancado"
+    ],
+    "frequency": {
+      "min": 3.0,
+      "max": 3.0
+    },
+    "text": {
+      "name": "Superior e inferior, 6 dias",
+      "what": "Superior e inferior alternados seis vezes por semana, três de cada.",
+      "who": "Avançados com seis dias livres. Sessões de 45 a 60 minutos.",
+      "why": "Alternar os blocos dá 48 horas a cada um; só o domingo é livre.",
+      "pros": "Cada músculo 3 vezes por semana, em sessões curtas.",
+      "limits": "Seis dias de treino e um de descanso: pouca margem. Frequência de 3 vezes não tem mais apoio em estudo que a de 2."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "ppl_3",
+    "family": "ppl",
+    "sequence": [
+      "push",
+      "pull",
+      "legs"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        2,
+        4
+      ]
+    },
+    "level": [
+      "iniciante",
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 1.0,
+      "max": 1.0
+    },
+    "text": {
+      "name": "Empurrar, puxar, pernas, 3 dias",
+      "what": "Empurrar (peito, ombros, tríceps), puxar (costas, bíceps) e pernas, uma vez cada por semana.",
+      "who": "Quem tem 3 dias e gosta de treinos focados. Sessões de 60 a 75 minutos.",
+      "why": "Cada grupo descansa quase uma semana entre uma sessão e a próxima: recuperação sobra.",
+      "pros": "Treinos coerentes: sem disputa por músculo entre dias. Muito volume por grupo em cada sessão.",
+      "limits": "Cada músculo vai 1 vez por semana, frequência que perdeu para 2 vezes quando o volume era igual."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "ppl_rest",
+    "family": "ppl",
+    "sequence": [
+      "push",
+      "pull",
+      "legs"
+    ],
+    "rhythm": {
+      "kind": "cycle",
+      "pattern": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    "level": [
+      "intermediario",
+      "avancado"
+    ],
+    "frequency": {
+      "min": 1.75,
+      "max": 1.75
+    },
+    "text": {
+      "name": "Empurrar, puxar, pernas, 3 dias e 1 de descanso",
+      "what": "Empurrar, puxar e pernas em três dias seguidos e um de descanso; o ciclo de 4 dias anda pela semana.",
+      "who": "Quem recupera bem e treina 5 vezes por semana. Sessões de 60 minutos.",
+      "why": "Os três blocos usam músculos diferentes, então dias seguidos não se atrapalham; o dia de descanso fecha o ciclo antes de o empurrar voltar.",
+      "pros": "Cerca de 1,75 vez por semana por músculo e um descanso garantido a cada 4 dias.",
+      "limits": "Os dias da semana mudam de ciclo para ciclo. Exige agenda flexível."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "ppl_6",
+    "family": "ppl",
+    "sequence": [
+      "push",
+      "pull",
+      "legs",
+      "push",
+      "pull",
+      "legs"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "level": [
+      "avancado"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Empurrar, puxar, pernas, 6 dias",
+      "what": "Empurrar, puxar e pernas duas vezes por semana, de segunda a sábado.",
+      "who": "Avançados com seis dias livres. Sessões de 60 a 75 minutos.",
+      "why": "Cada bloco volta 3 dias depois, com os outros dois no meio; o domingo é o único descanso.",
+      "pros": "Cada músculo 2 vezes por semana, com bastante volume por bloco.",
+      "limits": "Seis dias seguidos de treino. A fadiga geral se acumula, e semana com falta é difícil de compensar."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "ppl_ul",
+    "family": "ppl",
+    "sequence": [
+      "push",
+      "pull",
+      "legs",
+      "upper",
+      "lower"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "level": [
+      "intermediario",
+      "avancado"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "PPL + superior e inferior",
+      "what": "Empurrar, puxar e pernas, depois um superior e um inferior completos, em 5 dias.",
+      "who": "Quem treina 5 dias e quer frequência perto de 2 sem seis dias. Sessões de 60 minutos.",
+      "why": "A quinta de descanso separa os dois blocos e o domingo fecha a semana. O superior da sexta pega músculos que descansaram 3 a 4 dias.",
+      "pros": "Cerca de 2 vezes por semana por músculo em 5 dias.",
+      "limits": "Peito e costas aparecem em dois tipos de dia; é preciso dosar o volume para não repetir os mesmos exercícios."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "arnold_6",
+    "family": "ppl",
+    "sequence": [
+      "chest_back",
+      "shoulders_arms",
+      "legs",
+      "chest_back",
+      "shoulders_arms",
+      "legs"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "level": [
+      "avancado"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Arnold",
+      "what": "Peito e costas, ombros e braços, pernas, duas vezes por semana.",
+      "who": "Avançados com seis dias livres. Sessões de 60 a 75 minutos.",
+      "why": "Antagonistas juntos (peito e costas) e braços num dia só depois; o domingo é o descanso.",
+      "pros": "Cada músculo 2 vezes por semana. Peito e costas no mesmo dia permitem supersérie.",
+      "limits": "Seis dias de treino. Dias de peito e costas e de ombros e braços são longos."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "ppl_arnold",
+    "family": "ppl",
+    "sequence": [
+      "push",
+      "pull",
+      "legs",
+      "chest_back",
+      "shoulders_arms",
+      "legs"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "level": [
+      "avancado"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "PPL + Arnold",
+      "what": "Empurrar, puxar, pernas e, na segunda metade da semana, peito e costas, ombros e braços, pernas.",
+      "who": "Avançados que querem variar o agrupamento entre as duas metades da semana. Sessões de 60 minutos.",
+      "why": "Pernas voltam 3 dias depois e, nas duas metades, grupos diferentes se alternam; domingo é descanso.",
+      "pros": "Cada músculo 2 vezes por semana com combinações diferentes de grupos.",
+      "limits": "Seis dias de treino. Mais difícil de seguir que PPL puro."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "torso_limbs_4",
+    "family": "upper_lower",
+    "sequence": [
+      "torso",
+      "limbs",
+      "torso",
+      "limbs"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "level": [
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Tronco e membros",
+      "what": "Tronco (peito, costas, ombros, abdome) e membros (braços e pernas), duas vezes cada.",
+      "who": "Intermediários com 4 dias. Sessões de 60 a 75 minutos.",
+      "why": "Tronco e membros em dias seguidos não disputam músculos grandes; quarta e o fim de semana são livres.",
+      "pros": "Cada músculo 2 vezes por semana. Braços e pernas juntos poupam o tronco.",
+      "limits": "O dia de membros reúne braços e pernas e fica longo."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "anterior_posterior_4",
+    "family": "upper_lower",
+    "sequence": [
+      "anterior",
+      "posterior",
+      "anterior",
+      "posterior"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "level": [
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Anterior e posterior",
+      "what": "Músculos da frente do corpo (peito, ombros, quadríceps, bíceps) e de trás (costas, glúteos, posteriores, tríceps), duas vezes cada.",
+      "who": "Intermediários com 4 dias. Sessões de 60 minutos.",
+      "why": "Frente e trás dividem o corpo sem sobreposição: o descanso de um é o treino do outro.",
+      "pros": "Cada músculo 2 vezes por semana; frente e trás se alternam sem repetir músculo.",
+      "limits": "O agrupamento é de uso menos comum e a divisão entre frente e trás é aproximada: alguns músculos trabalham nos dois lados."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "push_pull_4",
+    "family": "upper_lower",
+    "sequence": [
+      "push_quads",
+      "pull_hams",
+      "push_quads",
+      "pull_hams"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "level": [
+      "intermediario"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 2.0
+    },
+    "text": {
+      "name": "Empurrar com quadríceps, puxar com posteriores",
+      "what": "Empurrar mais quadríceps, e puxar mais posteriores de coxa, duas vezes cada.",
+      "who": "Intermediários com 4 dias. Sessões de 60 a 75 minutos.",
+      "why": "Dois dias seguidos com músculos diferentes; quarta e o fim de semana são livres.",
+      "pros": "Cada músculo 2 vezes por semana. Os movimentos de empurrar e puxar combinam com a mecânica da perna.",
+      "limits": "Glúteos e lombar entram no dia de puxar: o volume do dia de puxar fica alto."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "lower_priority_5",
+    "family": "upper_lower",
+    "sequence": [
+      "lower",
+      "upper",
+      "lower",
+      "upper",
+      "lower"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "level": [
+      "intermediario",
+      "avancado"
+    ],
+    "frequency": {
+      "min": 2.0,
+      "max": 3.0
+    },
+    "text": {
+      "name": "Prioridade nas pernas",
+      "what": "Inferior, superior, inferior, superior, inferior: 3 treinos de pernas e 2 de superior por semana.",
+      "who": "Quem quer dar prioridade às pernas e aos glúteos. Sessões de 60 minutos.",
+      "why": "Alternar inferior e superior dá 48 horas ao bloco que não treina; quarta é o descanso longo.",
+      "pros": "Inferiores 3 vezes por semana e superiores 2.",
+      "limits": "Prioriza as pernas à custa do superior: quem quer o contrário deve inverter a divisão."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "ramoscampo2024split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "2 vezes por semana superou 1 com volume igualado; dividir ou não rende o mesmo. Os dias de descanso são raciocínio do SBL View."
+    }
+  },
+  {
+    "id": "body_part_5",
+    "family": "upper_lower",
+    "sequence": [
+      "chest",
+      "back",
+      "legs",
+      "shoulders",
+      "arms"
+    ],
+    "rhythm": {
+      "kind": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "level": [
+      "intermediario",
+      "avancado"
+    ],
+    "frequency": {
+      "min": 1.0,
+      "max": 1.0
+    },
+    "text": {
+      "name": "Um grupo por dia",
+      "what": "Peito, costas, pernas, ombros e braços, um por dia, de segunda a sexta.",
+      "who": "Quem gosta de sessões longas e focadas num grupo e treina todos os dias úteis. Sessões de 60 a 75 minutos.",
+      "why": "Cada grupo descansa quase uma semana entre sessões; o fim de semana é livre.",
+      "pros": "Muito volume e atenção por grupo. Fácil de seguir.",
+      "limits": "Cada músculo vai 1 vez por semana. Com volume igual, 2 vezes por semana deu mais hipertrofia em estudo; num estudo com treinados, porém, a divisão deu mais espessura do vasto lateral que o corpo inteiro."
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "schoenfeld2016frequency"
+        },
+        {
+          "refId": "bartolomei2021split"
+        },
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "1 vez por semana ficou atrás de 2 com volume igualado; num ensaio com 21 treinados a divisão deu mais espessura do vasto lateral que o corpo inteiro. Os dias de descanso são raciocínio do SBL View."
+    }
+  }
+]

@@ -3,7 +3,7 @@
  * 2 × Jaccard dos grupos-alvo + Jaccard dos músculos-alvo + 0,3 se o tipo (composto/isolado) bate
  * + 0,2 se os dois carregam o alvo alongado. Precisa dividir ao menos um grupo-alvo.
  */
-import { targetGroups } from './generate';
+import { targetGroups } from './volume';
 import type { CatalogEntry } from './types';
 
 const jaccard = (a: ReadonlySet<string>, b: ReadonlySet<string>) => {

@@ -118,7 +118,7 @@ async function seed(page) {
   await page.getByRole('button', { name: 'Anotar medida' }).click();
   await page.getByRole('status').filter({ hasText: 'Medida anotada.' }).waitFor();
   await page.goto(`${base}/treino/plano`, { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Gerar plano' }).click();
+  await page.getByRole('button', { name: 'Começar do modelo' }).click();
   await page.getByRole('button', { name: 'Começar mesociclo' }).click();
 }
 

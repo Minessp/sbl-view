@@ -393,8 +393,10 @@ await step('plano: gerar, ver o mapa de calor, começar e ver o dia no registro'
   await page.goto(`${base}/treino/plano`, { waitUntil: 'networkidle' });
   const rebuild = page.getByRole('button', { name: 'Refazer o plano' });
   if (await rebuild.count()) await rebuild.first().click();
-  await page.getByRole('group', { name: 'Prioridade: Quadríceps' }).getByRole('button', { name: 'Priorizar' }).click();
-  await page.getByRole('button', { name: 'Gerar plano' }).click();
+  await page.getByRole('button', { name: /Superior e inferior, 4 dias/ }).click();
+  await page.getByRole('heading', { level: 3, name: 'Superior e inferior, 4 dias' }).waitFor();
+  await page.getByRole('list', { name: 'Tira de 14 dias: treino e descanso' }).first().waitFor();
+  await page.getByRole('button', { name: 'Começar do modelo' }).click();
   await page.getByRole('heading', { level: 3, name: /Dia A/ }).waitFor();
   await page.waitForSelector('.stage[data-ready="true"]', { timeout: 20000 });
   const start = page.getByRole('button', { name: 'Começar mesociclo' });

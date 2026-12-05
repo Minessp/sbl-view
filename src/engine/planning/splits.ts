@@ -1,65 +1,50 @@
 /**
- * Divisões de treino: quais focos cada dia da semana recebe. Puro: os grupos de cada foco chegam
- * por parâmetro (vêm do Atlas, na camada de feature).
+ * Divisões de treino: uma sequência de focos mais um ritmo. Puro: os grupos de cada foco chegam por parâmetro
+ * (vêm do Atlas, na camada de feature) e a lista de divisões vem de `splits.json`.
  */
-import type { DayFocus, SplitDay } from './types';
+import { weeklyFrequency, type Rhythm } from './rhythm';
+import type { DayFocus } from './types';
 
-export type SplitId = 'full_body' | 'upper_lower' | 'ppl' | 'ppl_ul' | 'arnold' | 'torso_limbs' | 'body_part' | 'custom';
-export const SPLIT_IDS: readonly SplitId[] = ['full_body', 'upper_lower', 'ppl', 'ppl_ul', 'arnold', 'torso_limbs', 'body_part', 'custom'];
+export const CUSTOM_SPLIT = 'custom';
+export type Level = 'iniciante' | 'intermediario' | 'avancado';
+export const LEVELS: readonly Level[] = ['iniciante', 'intermediario', 'avancado'];
 
-const cycle = (pattern: readonly DayFocus[], n: number): DayFocus[] => Array.from({ length: n }, (_, i) => pattern[i % pattern.length] ?? 'full');
-
-interface SplitTemplate {
-  /** Dias por semana que a divisão aceita. */
-  days: readonly number[];
-  focus: (n: number) => DayFocus[];
+export interface SplitDef {
+  /** `custom` é reservado: a pessoa monta. */
+  id: string;
+  family: string;
+  sequence: readonly DayFocus[];
+  rhythm: Rhythm;
+  level: readonly Level[];
 }
 
-export const SPLITS: Readonly<Record<Exclude<SplitId, 'custom'>, SplitTemplate>> = {
-  full_body: { days: [1, 2, 3, 4, 5, 6], focus: (n) => cycle(['full'], n) },
-  // 3 e 5 dias: o dia que sobra é de corpo inteiro (S/I/C e S/I/C/S/I), para a semana fechar igual.
-  upper_lower: {
-    days: [2, 3, 4, 5, 6],
-    focus: (n) => (n === 3 ? ['upper', 'lower', 'full'] : n === 5 ? ['upper', 'lower', 'full', 'upper', 'lower'] : cycle(['upper', 'lower'], n)),
-  },
-  ppl: { days: [3, 6], focus: (n) => cycle(['push', 'pull', 'legs'], n) },
-  ppl_ul: { days: [5], focus: () => ['push', 'pull', 'legs', 'upper', 'lower'] },
-  arnold: { days: [3, 6], focus: (n) => cycle(['chest_back', 'shoulders_arms', 'legs'], n) },
-  torso_limbs: { days: [2, 3, 4, 5, 6], focus: (n) => cycle(['torso', 'limbs'], n) },
-  body_part: {
-    days: [4, 5, 6],
-    focus: (n) => (n === 4 ? ['chest', 'back', 'legs', 'shoulders_arms'] : cycle(['chest', 'back', 'legs', 'shoulders', 'arms'], n)),
-  },
-};
+/** Grupos que mais pesam na frequência exibida: o resto (pescoço, antebraço, abdome) varia de foco para foco. */
+export const MAIN_GROUPS: readonly string[] = ['chest', 'lats', 'delts', 'quadriceps', 'hamstrings'];
 
-export const CUSTOM_DAYS: readonly number[] = [1, 2, 3, 4, 5, 6];
-
-export const daysAllowed = (id: SplitId): readonly number[] => (id === 'custom' ? CUSTOM_DAYS : SPLITS[id].days);
-
-/** Número de dias mais perto do pedido que a divisão aceita (empate: o menor). */
-export function fitDays(id: SplitId, wanted: number): number {
-  const ok = daysAllowed(id);
-  let best = ok[0] ?? wanted;
-  for (const n of ok) if (Math.abs(n - wanted) < Math.abs(best - wanted)) best = n;
-  return best;
+/** Vezes por semana que o grupo é treinado na divisão (`groupsOf(foco) === null` aceita qualquer grupo). */
+export function groupFrequency(s: Pick<SplitDef, 'sequence' | 'rhythm'>, group: string, groupsOf: (f: DayFocus) => readonly string[] | null): number {
+  return weeklyFrequency(
+    s.rhythm,
+    s.sequence.map((f) => groupsOf(f)?.includes(group) ?? true),
+  );
 }
 
-/**
- * Dias da divisão. `groupsOf` diz os grupos de cada foco (`null` = qualquer); no personalizado,
- * `custom[i]` são os grupos do dia i escolhidos pela pessoa.
- */
-export function splitDays(id: SplitId, n: number, groupsOf: (f: DayFocus) => readonly string[] | null, custom: readonly (readonly string[])[] = []): SplitDay[] {
-  if (id === 'custom') return Array.from({ length: n }, (_, i) => ({ focus: 'custom' as const, groups: [...(custom[i] ?? [])] }));
-  return SPLITS[id].focus(fitDays(id, n)).map((focus) => ({ focus, groups: groupsOf(focus) }));
+/** Menor e maior frequência semanal entre os grupos principais que a divisão treina. */
+export function frequencyRange(s: Pick<SplitDef, 'sequence' | 'rhythm'>, groupsOf: (f: DayFocus) => readonly string[] | null): [number, number] {
+  const f = MAIN_GROUPS.map((g) => groupFrequency(s, g, groupsOf)).filter((n) => n > 0);
+  return [Math.min(...f), Math.max(...f)];
 }
 
-/** Divisão que um plano antigo (sem `split`) usava: até 3 dias corpo inteiro, senão superior/inferior. */
-export const legacySplit = (days: number): SplitId => (days <= 3 ? 'full_body' : 'upper_lower');
-
-/** Grupos com meta que nenhum dia da divisão aceita: ficam sem séries. */
-export function unplacedGroups(split: readonly SplitDay[], targets: Readonly<Record<string, number>>): string[] {
-  return Object.entries(targets)
-    .filter(([g, n]) => n > 0 && !split.some((d) => d.groups === null || d.groups.includes(g)))
-    .map(([g]) => g)
-    .sort();
+/** Divisão que um plano antigo (sem ritmo) usava, pelo id antigo e pelo número de dias. */
+export function legacySplitId(split: string | undefined, days: number): string {
+  if (split === CUSTOM_SPLIT) return CUSTOM_SPLIT;
+  if (split === 'full_body') return days <= 2 ? 'full_body_2' : days === 3 ? 'full_body_3' : 'full_body_5';
+  if (split === 'upper_lower') return days <= 3 ? 'upper_lower_3' : days === 4 ? 'upper_lower_4' : 'upper_lower_6';
+  if (split === 'ppl') return days <= 3 ? 'ppl_3' : 'ppl_6';
+  if (split === 'ppl_ul') return 'ppl_ul';
+  if (split === 'arnold') return 'arnold_6';
+  if (split === 'torso_limbs') return 'torso_limbs_4';
+  if (split === 'body_part') return 'body_part_5';
+  if (split) return split;
+  return days <= 2 ? 'full_body_2' : days === 3 ? 'full_body_3' : days === 4 ? 'upper_lower_4' : days === 6 ? 'upper_lower_6' : CUSTOM_SPLIT;
 }

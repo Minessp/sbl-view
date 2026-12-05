@@ -7,6 +7,7 @@ import trainingJson from '@/data/training.json';
 import { getReference } from '@/data';
 import type { Confidence } from '@/data/schema/evidence';
 import type { TrainingFile } from '@/data/schema/planning';
+import { sessionsPerWeek } from '@/engine/planning/rhythm';
 import { classify, currentWeek, scaleSets } from '@/engine/planning/volume';
 import { adherence, groupFrequency, isStalled, suggestDeload, type AdherenceWeek } from '@/engine/training/analysis';
 import { exerciseProgress, lastWeeks, weeklySetsByGroup, type SessionPoint } from '@/engine/training/progress';
@@ -289,7 +290,7 @@ export default function Analise() {
     const presc = weeksOf(plan);
     const upTo = currentWeek(plan.startedAt ?? now, plan.endedAt ?? now, weekStart);
     return adherence(
-      { weeks: plan.weeks, days: plan.days, setsIn: (n, w) => scaleSets(n, presc[w - 1]?.setsFactor ?? 1) },
+      { weeks: plan.weeks, days: plan.days, perWeek: sessionsPerWeek(plan.rhythm), setsIn: (n, w) => scaleSets(n, presc[w - 1]?.setsFactor ?? 1) },
       sessions.flatMap((s) => (s.session.week !== undefined && s.session.dayId ? [{ week: s.session.week, dayId: s.session.dayId, sets: s.sets }] : [])),
       upTo,
     );

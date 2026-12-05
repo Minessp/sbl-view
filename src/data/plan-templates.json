@@ -1,0 +1,4314 @@
+{
+ "full_body_2": [
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "full_body_3": [
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "hack_squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "machine_chest_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "fbeod": [
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "full_body_5": [
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "hack_squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "machine_chest_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "goblet_squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "dumbbell_bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "one_arm_dumbbell_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "full",
+   "items": [
+    {
+     "exerciseId": "bulgarian_split_squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "incline_dumbbell_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "upper_lower_3": [
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  }
+ ],
+ "upper_lower_4": [
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  }
+ ],
+ "upper_lower_rest": [
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  }
+ ],
+ "upper_lower_6": [
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  }
+ ],
+ "ppl_3": [
+  {
+   "focus": "push",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "ppl_rest": [
+  {
+   "focus": "push",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "ppl_6": [
+  {
+   "focus": "push",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "push",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "machine_shoulder_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pec_deck",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "behind_back_cable_lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull",
+   "items": [
+    {
+     "exerciseId": "pull_up",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "shrug",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "incline_dumbbell_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "barbell_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "ppl_ul": [
+  {
+   "focus": "push",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  }
+ ],
+ "arnold_6": [
+  {
+   "focus": "chest_back",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "shoulders_arms",
+   "items": [
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reverse_pec_deck",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "barbell_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "skull_crusher",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "chest_back",
+   "items": [
+    {
+     "exerciseId": "machine_chest_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pec_deck",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_pullover",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "shoulders_arms",
+   "items": [
+    {
+     "exerciseId": "machine_shoulder_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "behind_back_cable_lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "face_pull",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "ppl_arnold": [
+  {
+   "focus": "push",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "chest_back",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "shoulders_arms",
+   "items": [
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reverse_pec_deck",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "barbell_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "skull_crusher",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "torso_limbs_4": [
+  {
+   "focus": "torso",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "limbs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "torso",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "machine_shoulder_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "reverse_pec_deck",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "limbs",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "incline_dumbbell_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "anterior_posterior_4": [
+  {
+   "focus": "anterior",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bench_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "posterior",
+   "items": [
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "anterior",
+   "items": [
+    {
+     "exerciseId": "hack_squat",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "incline_dumbbell_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "crunch",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "posterior",
+   "items": [
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 4,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 4,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "push_pull_4": [
+  {
+   "focus": "push_quads",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull_hams",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "push_quads",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "machine_shoulder_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "behind_back_cable_lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "pull_hams",
+   "items": [
+    {
+     "exerciseId": "pull_up",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "shrug",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ],
+ "lower_priority_5": [
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "chest_supported_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "bayesian_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "leg_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hip_thrust",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lying_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reclined_leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  },
+  {
+   "focus": "upper",
+   "items": [
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pull_up",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_triceps_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "lower",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_crunch",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    }
+   ]
+  }
+ ],
+ "body_part_5": [
+  {
+   "focus": "chest",
+   "items": [
+    {
+     "exerciseId": "bench_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "incline_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "pec_deck",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "cable_fly",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "back",
+   "items": [
+    {
+     "exerciseId": "lat_pulldown",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "barbell_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "seated_cable_row",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "single_arm_pulldown",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "cable_external_rotation",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "legs",
+   "items": [
+    {
+     "exerciseId": "squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "romanian_deadlift",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "leg_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "seated_leg_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "standing_calf_raise",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "shoulders",
+   "items": [
+    {
+     "exerciseId": "seated_dumbbell_press",
+     "sets": 2,
+     "reps": [
+      6,
+      10
+     ],
+     "restSec": 150
+    },
+    {
+     "exerciseId": "lateral_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "behind_back_cable_lateral_raise",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "reverse_pec_deck",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "shrug",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  },
+  {
+   "focus": "arms",
+   "items": [
+    {
+     "exerciseId": "barbell_curl",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "incline_dumbbell_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "hammer_curl",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "skull_crusher",
+     "sets": 2,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "triceps_pushdown",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    },
+    {
+     "exerciseId": "overhead_dumbbell_extension",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "restSec": 90
+    }
+   ]
+  }
+ ]
+}

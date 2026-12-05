@@ -5,14 +5,17 @@
 import planningJson from '@/data/planning.json';
 import type { MuscleGroup } from '@/data/schema/muscle';
 import type { PlanningFile } from '@/data/schema/planning';
-import { generatePlan, targetGroups } from '@/engine/planning/generate';
-import { splitDays, unplacedGroups, type SplitId } from '@/engine/planning/splits';
+import { frequencyRange, groupFrequency, type SplitDef } from '@/engine/planning/splits';
 import { hasEquipment, substitutes } from '@/engine/planning/substitute';
-import type { CatalogEntry, DayFocus, Priority, Region, SplitDay } from '@/engine/planning/types';
-import { mesocycle, planVolume, type PlanVolume } from '@/engine/planning/volume';
+import type { CatalogEntry, DayFocus, Priority } from '@/engine/planning/types';
+import { mesocycle, planVolume, targetGroups, type PlanVolume } from '@/engine/planning/volume';
+import splitsJson from '@/data/splits.json';
+import templatesJson from '@/data/plan-templates.json';
+import type { TemplatesFile } from '@/data/schema/planning';
+import type { Evidence } from '@/data/schema/evidence';
 import { weekStart } from '@/engine/training/progress';
 import { library, muscleById, REGIONS } from '@/features/library/catalog';
-import type { Plan, PlanDayEntry, PlanItemEntry, Unit } from '@/storage/types';
+import type { Plan, PlanDayEntry, PlanItemEntry, PlanPriority, Unit } from '@/storage/types';
 
 export const planning = planningJson as unknown as PlanningFile;
 
@@ -35,32 +38,17 @@ export const groupsOfExercise = (id: string): string[] => {
 
 const LOWER: ReadonlySet<string> = new Set(REGIONS.filter((r) => r.id === 'hip' || r.id === 'leg').flatMap((r) => r.groups));
 const UPPER: ReadonlySet<string> = new Set(REGIONS.find((r) => r.id === 'upper')?.groups ?? []);
-const regionOf = (g: string): Region => (LOWER.has(g) ? 'lower' : UPPER.has(g) ? 'upper' : 'trunk');
 
 /** Grupos que algum exercício da biblioteca tem como alvo, na ordem do Atlas. */
 export const plannableGroups: MuscleGroup[] = REGIONS.flatMap((r) => r.groups).filter((g) => catalogList.some((e) => targetGroups(e).includes(g)));
 
 export const rangeFor = (p: Priority): readonly [number, number] | null => (p === 'fora' ? null : planning.volume[p].value);
-export const defaultTarget = (p: Priority): number => (p === 'fora' ? 0 : planning.defaultSets.value[p]);
-
-export const config = {
-  maxSetsPerSession: planning.maxSetsPerSession.value,
-  maxSetsPerSlot: planning.maxSetsPerSlot.value,
-  frequency: planning.frequency.value,
-  reps: planning.reps.value,
-  preferLong: planning.preferLong.value,
-};
 
 export const volumeOf = (days: readonly PlanDayEntry[], setsFactor = 1): PlanVolume => planVolume(days, catalogEntry, setsFactor);
 
 export const weeksOf = (p: Pick<Plan, 'weeks' | 'deload'>) => mesocycle(planning.mesocycle.value, p.weeks, p.deload);
 
 export { weekStart };
-
-/** Prioridade inicial sugerida: nada priorizado, tudo mantido. A pessoa escolhe. */
-export function initialPriorities(): Record<string, Priority> {
-  return Object.fromEntries(plannableGroups.map((g) => [g, 'manter' as Priority]));
-}
 
 // ---- Divisões, prescrição, substituição ----
 
@@ -82,41 +70,72 @@ export const FOCUS_GROUPS: Readonly<Record<DayFocus, readonly string[] | null>> 
   limbs: ['elbow_flexors', 'elbow_extensors', 'forearm', ...LOWER_G],
   chest: ['chest', 'abdominals'],
   back: ['lats', 'traps', 'scapular', 'spinal_erectors', 'rotator_cuff'],
-  shoulders: ['delts', 'rotator_cuff', 'neck', 'abdominals'],
+  shoulders: ['delts', 'traps', 'rotator_cuff', 'neck', 'abdominals'],
   arms: ['elbow_flexors', 'elbow_extensors', 'forearm'],
+  anterior: ['chest', 'delts', 'quadriceps', 'hip_flexors', 'elbow_flexors', 'abdominals'],
+  posterior: ['lats', 'traps', 'scapular', 'rotator_cuff', 'spinal_erectors', 'gluteals', 'hamstrings', 'adductors', 'elbow_extensors', 'triceps_surae', 'shin', 'forearm'],
+  push_quads: ['chest', 'delts', 'elbow_extensors', 'abdominals', 'quadriceps', 'hip_flexors', 'adductors'],
+  pull_hams: ['lats', 'traps', 'scapular', 'rotator_cuff', 'elbow_flexors', 'forearm', 'spinal_erectors', 'neck', 'hamstrings', 'gluteals', 'adductors', 'triceps_surae', 'shin'],
+  arms_delts: ['delts', 'rotator_cuff', 'elbow_flexors', 'elbow_extensors', 'forearm', 'neck'],
   custom: [],
 };
 
-export function splitOf(id: SplitId, days: number, custom: readonly (readonly string[])[] = []): SplitDay[] {
-  return splitDays(id, days, (f) => FOCUS_GROUPS[f], custom);
+export const groupsOfFocus = (f: DayFocus): readonly string[] | null => FOCUS_GROUPS[f];
+
+export interface SplitEntry extends SplitDef {
+  frequency: { min: number; max: number };
+  text: { name: string; what: string; who: string; why: string; pros: string; limits: string };
+  evidence: Evidence;
+}
+export const splits = splitsJson as unknown as readonly SplitEntry[];
+export const splitById = (id: string): SplitEntry | undefined => splits.find((x) => x.id === id);
+const templates = templatesJson as unknown as TemplatesFile;
+
+/** Frequência de cada grupo (vezes por semana) para uma sequência e um ritmo. */
+export const frequencyOf = (s: Pick<SplitDef, 'sequence' | 'rhythm'>, group: string): number => groupFrequency(s, group, groupsOfFocus);
+export const rangeOfSplit = (s: Pick<SplitDef, 'sequence' | 'rhythm'>): [number, number] => frequencyRange(s, groupsOfFocus);
+
+/** Dias do plano nascem com letras A, B, C… na ordem da sequência. */
+const DAY_IDS = 'ABCDEFG';
+export const dayId = (i: number): string => DAY_IDS[i] ?? String(i + 1);
+
+/** Dias vazios de uma sequência (montar do zero). */
+export const emptyDays = (sequence: readonly DayFocus[]): PlanDayEntry[] => sequence.map((focus, i) => ({ id: dayId(i), focus, items: [] }));
+
+/**
+ * Dias do modelo da divisão. Exercício que o equipamento não permite vira o primeiro substituto
+ * (mesmo alvo, equipamento do perfil); sem substituto, sai do dia.
+ */
+export function templateDays(splitId: string, equipment: readonly string[]): PlanDayEntry[] {
+  return (templates[splitId] ?? []).map((d, i) => {
+    const today = new Set<string>(d.items.map((x) => x.exerciseId));
+    const items: PlanItemEntry[] = [];
+    for (const it of d.items) {
+      let id = it.exerciseId;
+      const cat = catalogIndex.get(id);
+      if (equipment.length > 0 && cat && !hasEquipment(cat, equipment)) {
+        const sub = substitutes(id, catalogList, equipment, [...today, ...items.map((x) => x.exerciseId)])[0];
+        if (!sub) continue;
+        id = sub.id;
+      }
+      items.push({ exerciseId: id, sets: it.sets, reps: [it.reps[0], it.reps[1]], restSec: it.restSec });
+    }
+    return { id: dayId(i), focus: d.focus as DayFocus, items };
+  });
 }
 
-export interface BuildInput {
-  split: SplitId;
-  days: number;
-  customDays: string[][];
-  priorities: Record<string, Priority>;
-  targets: Record<string, number>;
-  equipment: string[];
+/** Prioridade e meta de cada grupo lidas do volume que o plano já tem (a tabela de volume continua valendo). */
+export function goalsFromDays(days: readonly PlanDayEntry[]): { priorities: Record<string, PlanPriority>; targets: Record<string, number> } {
+  const v = volumeOf(days).byGroup;
+  const priorities: Record<string, PlanPriority> = {};
+  const targets: Record<string, number> = {};
+  for (const g of plannableGroups) {
+    const n = v.get(g)?.direct ?? 0;
+    priorities[g] = n >= planning.volume.priorizar.value[0] ? 'priorizar' : n > 0 ? 'manter' : 'fora';
+    targets[g] = n;
+  }
+  return { priorities, targets };
 }
-
-const cfgFull = { ...config, rest: planning.rest.value };
-
-export function buildPlanDays(input: BuildInput): PlanDayEntry[] {
-  const split = splitOf(input.split, input.days, input.customDays);
-  return generatePlan({ ...input, days: split.length, split, regionOf, catalog: catalogList, config: cfgFull }).map((d) => ({
-    id: d.id,
-    focus: d.focus,
-    ...(d.groups && { groups: d.groups }),
-    items: d.items.map((i) => ({ exerciseId: i.exerciseId, sets: i.sets, reps: [i.reps[0], i.reps[1]] as [number, number], ...(i.restSec && { restSec: i.restSec }) })),
-  }));
-}
-
-export const unplaced = (input: Pick<BuildInput, 'split' | 'days' | 'customDays' | 'targets' | 'priorities'>): string[] =>
-  unplacedGroups(
-    splitOf(input.split, input.days, input.customDays),
-    Object.fromEntries(Object.entries(input.targets).filter(([g]) => input.priorities[g] !== 'fora' && plannableGroups.includes(g as MuscleGroup))),
-  );
 
 /** Prescrição nova para um exercício posto à mão. */
 export function defaultItem(exerciseId: string): PlanItemEntry {

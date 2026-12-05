@@ -9,7 +9,7 @@ export interface TextField {
   text: string;
 }
 
-const KEYS = new Set(['name', 'label', 'note', 'text', 'summary', 'origin', 'insertion', 'unmodeled', 'short', 'locator', 'aliases', 'setup', 'mistakes', 'population']);
+const KEYS = new Set(['name', 'label', 'note', 'text', 'summary', 'origin', 'insertion', 'unmodeled', 'short', 'locator', 'aliases', 'setup', 'mistakes', 'population', 'what', 'who', 'why', 'pros', 'limits']);
 // Referências: título, autores e licença ficam no original; só a citação das fontes do próprio SBL View (sbl_*, joelho, estática) é texto nosso.
 const ONLY = new Map([['references', new Set(['note'])]]);
 const OWN_CITATION = /^(sbl_|knee_torque_angle_lit|statics_textbook)/;

@@ -2,13 +2,7 @@
 
 export type Priority = 'priorizar' | 'manter' | 'fora';
 
-/** Região que decide em quais dias da divisão legada (sem `split`) o grupo pode entrar. */
-export type Region = 'upper' | 'lower' | 'trunk';
-
-/**
- * Foco do dia. Os da divisão legada são `full | upper | lower`; as divisões explícitas trazem
- * empurrar/puxar/pernas, Arnold, tronco/membros, por grupo e o dia personalizado.
- */
+/** Foco do dia de treino. `custom` é o dia montado à mão. */
 export type DayFocus =
   | 'full'
   | 'upper'
@@ -24,6 +18,11 @@ export type DayFocus =
   | 'back'
   | 'shoulders'
   | 'arms'
+  | 'anterior'
+  | 'posterior'
+  | 'push_quads'
+  | 'pull_hams'
+  | 'arms_delts'
   | 'custom';
 
 export const DAY_FOCI: readonly DayFocus[] = [
@@ -41,14 +40,13 @@ export const DAY_FOCI: readonly DayFocus[] = [
   'back',
   'shoulders',
   'arms',
+  'anterior',
+  'posterior',
+  'push_quads',
+  'pull_hams',
+  'arms_delts',
   'custom',
 ];
-
-/** Um dia da divisão: o foco e os grupos que podem entrar nele (`null` = qualquer). */
-export interface SplitDay {
-  focus: DayFocus;
-  groups: readonly string[] | null;
-}
 
 /** O que o planejador precisa saber de um exercício da biblioteca. */
 export interface CatalogEntry {
@@ -84,29 +82,4 @@ export interface PlanDay {
   /** Só no dia personalizado: os grupos escolhidos. */
   groups?: string[];
   items: PlanItem[];
-}
-
-export interface PlanConfig {
-  maxSetsPerSession: number;
-  maxSetsPerSlot: number;
-  /** Mínimo de dias por semana para grupo priorizado. */
-  frequency: number;
-  reps: { composto: readonly [number, number]; isolado: readonly [number, number] };
-  preferLong: boolean;
-  /** Descanso padrão por tipo de exercício (s). Ausente = item sem descanso prescrito. */
-  rest?: { composto: number; isolado: number };
-}
-
-export interface GenerateInput {
-  days: number;
-  /** Divisão explícita. Ausente = legada pelo número de dias (`splitFor` + `regionOf`). */
-  split?: readonly SplitDay[];
-  /** Séries diretas por semana que cada grupo deve receber (0 = fora). */
-  targets: Readonly<Record<string, number>>;
-  priorities: Readonly<Record<string, Priority>>;
-  /** Equipamento disponível. Vazio = qualquer. */
-  equipment: readonly string[];
-  regionOf: (group: string) => Region;
-  catalog: readonly CatalogEntry[];
-  config: PlanConfig;
 }

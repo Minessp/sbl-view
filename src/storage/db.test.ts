@@ -132,7 +132,8 @@ describe('repositório de treino (IndexedDB)', () => {
     const t0 = Date.UTC(2026, 10, 12, 10);
     const base = {
       name: 'Plano',
-      split: 'full_body' as const,
+      split: 'full_body_3',
+      rhythm: { kind: 'weekdays' as const, days: [0, 2, 4] },
       weeks: 5,
       deload: true,
       equipment: [],
@@ -175,10 +176,24 @@ describe('repositório de treino (IndexedDB)', () => {
     const plan = { id: 'p', createdAt: 1, updatedAt: 1, name: 'x', weeks: 4, deload: true, equipment: [], priorities: {}, targets: {} };
     const day = (id: string, focus: string) => ({ id, focus, items: [{ exerciseId: 'squat', sets: 3, reps: [6, 10] }] });
     const r = parseBackup(JSON.stringify({ app: 'sbl-view', version: 1, exportedAt: 1, sessions: [], sets: [], plans: [{ ...plan, days: ['A', 'B', 'C', 'D'].map((d, i) => day(d, i % 2 ? 'lower' : 'upper')) }] }));
-    expect(r.ok && r.backup.plans?.[0]?.split).toBe('upper_lower');
+    expect(r.ok && r.backup.plans?.[0]?.split).toBe('upper_lower_4');
+    expect(r.ok && r.backup.plans?.[0]?.rhythm).toEqual({ kind: 'weekdays', days: [0, 1, 3, 4] });
   });
 
-  it('atualização do banco (v2 → v3) dá divisão aos planos antigos sem mexer em updatedAt', async () => {
+  it('backup v2 com plano sem ritmo: entra com os dias espalhados e mantém a divisão', () => {
+    const plan = { id: 'p', createdAt: 1, updatedAt: 1, name: 'x', split: 'ppl', weeks: 4, deload: true, equipment: [], priorities: {}, targets: {} };
+    const day = (id: string, focus: string) => ({ id, focus, items: [{ exerciseId: 'squat', sets: 3, reps: [6, 10] }] });
+    const r = parseBackup(JSON.stringify({ app: 'sbl-view', version: 2, exportedAt: 1, sessions: [], sets: [], plans: [{ ...plan, days: [day('A', 'push'), day('B', 'pull'), day('C', 'legs')] }] }));
+    expect(r.ok && r.backup.plans?.[0]?.split).toBe('ppl_3');
+    expect(r.ok && r.backup.plans?.[0]?.rhythm).toEqual({ kind: 'weekdays', days: [0, 2, 4] });
+  });
+
+  it('backup v3 recusa ritmo inválido', () => {
+    const plan = { id: 'p', createdAt: 1, updatedAt: 1, name: 'x', split: 'fbeod', rhythm: { kind: 'cycle', pattern: [true] }, weeks: 4, deload: true, equipment: [], priorities: {}, targets: {}, days: [{ id: 'A', focus: 'full', items: [] }] };
+    expect(parseBackup(JSON.stringify({ app: 'sbl-view', version: 3, exportedAt: 1, sessions: [], sets: [], plans: [plan] }))).toMatchObject({ ok: false, error: 'invalid' });
+  });
+
+  it('atualização do banco (v2 → v4) dá divisão e ritmo aos planos antigos sem mexer em updatedAt', async () => {
     const name = `test-up-${n++}`;
     const old = new Dexie(name);
     old.version(1).stores({ sessions: 'id, startedAt, mesocycleId, updatedAt', sets: 'id, sessionId, exerciseId, [exerciseId+createdAt], createdAt, updatedAt' });
@@ -188,7 +203,8 @@ describe('repositório de treino (IndexedDB)', () => {
     old.close();
     const repo = createDexieRepository(new SblDb(name));
     const p = await repo.getPlan('p');
-    expect(p?.split).toBe('full_body');
+    expect(p?.split).toBe('full_body_2');
+    expect(p?.rhythm).toEqual({ kind: 'weekdays', days: [0] });
     expect(p?.updatedAt).toBe(7);
   });
 
@@ -228,7 +244,7 @@ describe('arquivo de backup', () => {
   it('recusa o que não é JSON, não é backup, é de versão mais nova ou está quebrado', () => {
     expect(parseBackup('{oi')).toMatchObject({ ok: false, error: 'not-json' });
     expect(parseBackup('{"app":"outro"}')).toMatchObject({ ok: false, error: 'not-backup' });
-    expect(parseBackup(JSON.stringify({ ...base, version: 3 }))).toMatchObject({ ok: false, error: 'newer-version' });
+    expect(parseBackup(JSON.stringify({ ...base, version: 4 }))).toMatchObject({ ok: false, error: 'newer-version' });
     const bad = { ...base, sessions: [{ id: 's', createdAt: 1, updatedAt: 1, startedAt: 1 }], sets: [{ id: 'x', createdAt: 1, updatedAt: 1, sessionId: 's', exerciseId: 'squat', order: 0, kind: 'trabalho', reps: -1, loadKg: 10 }] };
     expect(parseBackup(JSON.stringify(bad))).toMatchObject({ ok: false, error: 'invalid' });
     const extra = { ...base, sessions: [{ id: 's', createdAt: 1, updatedAt: 1, startedAt: 1, evil: '<script>' }] };

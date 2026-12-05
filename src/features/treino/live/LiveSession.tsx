@@ -7,6 +7,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'wouter';
 import trainingJson from '@/data/training.json';
 import type { TrainingFile } from '@/data/schema/planning';
+import { rhythmLabel } from '@/features/plano/rhythmLabel';
+import { restToday } from '@/engine/planning/rhythm';
 import { currentWeek, nextDay, scaleSets } from '@/engine/planning/volume';
 import { doubleProgression, type Suggestion } from '@/engine/training/progression';
 import { epley1RM } from '@/engine/training/progress';
@@ -304,6 +306,7 @@ export function LiveSession({ open, onLogged, onContext }: Props) {
   const startTimer = useRestTimer((s) => s.start);
   const [plan, setPlan] = useState<Plan | null>(null);
   const [lastDay, setLastDay] = useState<string | undefined>();
+  const [lastAt, setLastAt] = useState<number | null>(null);
   const [picked, setPicked] = useState<string | undefined>();
   const [history, setHistory] = useState<SetEntry[]>([]);
   const [msg, setMsg] = useState('');
@@ -327,7 +330,10 @@ export function LiveSession({ open, onLogged, onContext }: Props) {
         setPlan(p ?? null);
         if (p) {
           const ss = await r.planSessions(p.id);
-          if (alive) setLastDay(ss.at(-1)?.session.dayId);
+          if (alive) {
+            setLastDay(ss.at(-1)?.session.dayId);
+            setLastAt(ss.at(-1)?.session.startedAt ?? null);
+          }
         }
       } catch {
         if (alive) setPlan(null);
@@ -349,6 +355,7 @@ export function LiveSession({ open, onLogged, onContext }: Props) {
 
   if (!plan || week === null) return null;
   const presc = weeksOf(plan)[Math.min(week, plan.weeks) - 1];
+  const resting = plan.startedAt !== undefined && restToday(plan.rhythm, plan.startedAt, lastAt, Date.now());
   const day = plan.days.find((d) => d.id === dayId);
   const openSets = open?.sets ?? [];
 
@@ -406,6 +413,7 @@ export function LiveSession({ open, onLogged, onContext }: Props) {
               </button>
             ))}
           </div>
+          {resting && <p className="section__note">{t.plan.restNow(rhythmLabel(plan.rhythm))}</p>}
           <p className="logger__status" role="status">
             {msg}
           </p>

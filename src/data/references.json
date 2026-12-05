@@ -344,5 +344,19 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36662126/",
     "verified": true,
     "note": "Resumo conferido: revisão sistemática, 11 estudos. Completa e parcial no início da amplitude (músculo alongado) cresceram mais que a parcial no fim em vários músculos; recomenda combinar parcial alongada e completa."
+  },
+  {
+    "id": "ramoscampo2024split",
+    "citation": "Ramos-Campo DJ, Benito-Peinado PJ, Caravaca LA, Rojo-Tirado MA, Rubio-Arias JÁ. Efficacy of split versus full-body resistance training on strength and muscle growth: a systematic review with meta-analysis. Journal of Strength and Conditioning Research. 2024;38(7):1330-1340.",
+    "doi": "10.1519/JSC.0000000000004774",
+    "verified": true,
+    "note": "Resumo conferido (PubMed 38595233). 14 estudos, 392 pessoas: divisão e corpo inteiro deram o mesmo ganho de força e de área muscular (cotovelo, vasto lateral, massa magra) com volume igualado; a escolha pode seguir a preferência."
+  },
+  {
+    "id": "bartolomei2021split",
+    "citation": "Bartolomei S, Nigro F, Malagoli Lanzoni I, Masina F, Di Michele R, Hoffman JR. A comparison between total body and split routine resistance training programs in trained men. Journal of Strength and Conditioning Research. 2021;35(6):1520-1526.",
+    "doi": "10.1519/JSC.0000000000003573",
+    "verified": true,
+    "note": "Resumo conferido (PubMed 32168178). 21 homens treinados, 10 semanas: ambos melhoraram força e espessura muscular; corpo inteiro ganhou mais num teste isocinético, divisão ganhou mais espessura do vasto lateral (p = 0,037)."
   }
 ]

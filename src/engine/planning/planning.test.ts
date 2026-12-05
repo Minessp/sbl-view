@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { generatePlan, splitFor, spread, targetGroups } from './generate';
-import type { CatalogEntry, GenerateInput, PlanConfig, Region } from './types';
+import type { CatalogEntry } from './types';
 import { classify, currentWeek, mesocycle, nextDay, planVolume, scaleSets } from './volume';
-
-const cfg: PlanConfig = { maxSetsPerSession: 8, maxSetsPerSlot: 4, frequency: 2, reps: { composto: [6, 10], isolado: [8, 15] }, preferLong: true };
 
 const ex = (id: string, isolated: boolean, equipment: string[], targets: [string, string, 'alvo' | 'sinergista'][], long = false): CatalogEntry => ({
   id,
@@ -23,87 +20,9 @@ const catalog: CatalogEntry[] = [
   ex('row', false, ['polia'], [['ld', 'lats', 'alvo']]),
   ex('pushdown', true, ['polia'], [['tri', 'arms', 'alvo']]),
 ];
-const REG: Record<string, Region> = { quads: 'lower', glutes: 'lower', hams: 'lower', chest: 'upper', lats: 'upper', arms: 'upper', back: 'trunk' };
-const base = (over: Partial<GenerateInput> = {}): GenerateInput => ({
-  days: 3,
-  targets: { quads: 12, glutes: 12, hams: 4, chest: 12, lats: 12, arms: 4 },
-  priorities: { quads: 'priorizar', glutes: 'priorizar', hams: 'manter', chest: 'priorizar', lats: 'priorizar', arms: 'manter', back: 'fora' },
-  equipment: [],
-  regionOf: (g) => REG[g] ?? 'trunk',
-  catalog,
-  config: cfg,
-  ...over,
-});
 const byId = (id: string) => catalog.find((e) => e.id === id);
 
-describe('planejador', () => {
-  it('divisões por número de dias', () => {
-    expect(splitFor(3)).toEqual(['full', 'full', 'full']);
-    expect(splitFor(4)).toEqual(['upper', 'lower', 'upper', 'lower']);
-    expect(splitFor(6).filter((f) => f === 'upper')).toHaveLength(3);
-  });
-
-  it('reparte séries com as maiores primeiro', () => {
-    expect(spread(12, 2)).toEqual([6, 6]);
-    expect(spread(7, 3)).toEqual([3, 2, 2]);
-  });
-
-  it('é determinístico', () => {
-    expect(generatePlan(base())).toEqual(generatePlan(base()));
-  });
-
-  it('cumpre a meta direta de cada grupo e não deixa grupo priorizado num dia só', () => {
-    for (const days of [2, 3, 4, 5, 6]) {
-      const plan = generatePlan(base({ days }));
-      const v = planVolume(plan, byId).byGroup;
-      for (const [g, n] of Object.entries(base().targets)) expect(v.get(g)?.direct ?? 0, `${g} em ${days} dias`).toBeGreaterThanOrEqual(n);
-      for (const g of ['quads', 'chest']) {
-        const daysWith = plan.filter((d) => d.items.some((it) => byId(it.exerciseId) && targetGroups(byId(it.exerciseId) as CatalogEntry).includes(g)));
-        expect(daysWith.length, `${g} em ${days} dias`).toBeGreaterThanOrEqual(2);
-      }
-    }
-  });
-
-  it('respeita a divisão superior/inferior', () => {
-    const plan = generatePlan(base({ days: 4 }));
-    for (const d of plan) {
-      for (const it of d.items) {
-        const groups = targetGroups(byId(it.exerciseId) as CatalogEntry);
-        if (d.focus === 'upper') expect(groups.some((g) => REG[g] === 'lower')).toBe(false);
-        if (d.focus === 'lower') expect(groups.some((g) => REG[g] === 'upper')).toBe(false);
-      }
-    }
-  });
-
-  it('sem outro exercício para o grupo, as séries ficam no mesmo', () => {
-    const plan = generatePlan(base({ days: 2, targets: { lats: 12 }, priorities: { lats: 'priorizar' } }));
-    expect(plan.map((d) => d.items.map((i) => [i.exerciseId, i.sets]))).toEqual([[['row', 6]], [['row', 6]]]);
-  });
-
-  it('respeita o teto por exercício e o equipamento disponível', () => {
-    const plan = generatePlan(base({ equipment: ['maquina', 'polia', 'barra', 'banco'], targets: { ...base().targets, lats: 8, glutes: 8, quads: 8 } }));
-    const ids = plan.flatMap((d) => d.items.map((i) => i.exerciseId));
-    expect(ids).not.toContain('squat');
-    for (const d of plan) for (const it of d.items) expect(it.sets).toBeLessThanOrEqual(cfg.maxSetsPerSlot + 1);
-  });
-
-  it('prefere composto e põe composto antes de isolado', () => {
-    const plan = generatePlan(base());
-    const first = plan[0]?.items[0];
-    expect(first && byId(first.exerciseId)?.isolated).toBe(false);
-    for (const d of plan) {
-      const iso = d.items.map((i) => byId(i.exerciseId)?.isolated === true);
-      expect(iso).toEqual([...iso].sort((a, b) => Number(a) - Number(b)));
-    }
-  });
-
-  it('grupo fora ou sem exercício possível não recebe meta', () => {
-    const plan = generatePlan(base({ targets: { quads: 6, glutes: 0, lats: 6 }, priorities: { quads: 'priorizar', lats: 'fora' }, equipment: ['maquina'] }));
-    const v = planVolume(plan, byId).byGroup;
-    expect(v.get('lats')).toBeUndefined();
-    expect(v.get('quads')?.direct).toBeGreaterThanOrEqual(6);
-  });
-
+describe('volume do plano', () => {
   it('sinergista conta como indireta, nunca como direta', () => {
     const v = planVolume([{ id: 'A', focus: 'full', items: [{ exerciseId: 'bench', sets: 3, reps: [6, 10] }] }], byId);
     expect(v.byMuscle.get('pm')).toEqual({ direct: 3, indirect: 0 });
