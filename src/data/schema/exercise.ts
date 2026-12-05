@@ -56,7 +56,9 @@ export type Exercise = z.infer<typeof Exercise>;
 export const MovementPattern = z.enum(['agachamento', 'dobradica', 'empurrar_horizontal', 'empurrar_vertical', 'puxar_horizontal', 'puxar_vertical', 'isolado', 'core']);
 export type MovementPattern = z.infer<typeof MovementPattern>;
 
-export const Equipment = z.enum(['barra', 'halteres', 'maquina', 'polia', 'banco', 'rack', 'peso_corporal']);
+export const Equipment = z.enum(['barra', 'halteres', 'maquina', 'polia', 'banco', 'rack', 'peso_corporal',
+  'smith', 'landmine', 'barra_hexagonal', 'barra_fixa', 'paralelas', 'tornozeleira', 'caneleira', 'elastico', 'anilha', 'roda_abdominal',
+]);
 export type Equipment = z.infer<typeof Equipment>;
 
 /** Onde a carga pega o músculo-alvo: alongado, na faixa média ou encurtado. */

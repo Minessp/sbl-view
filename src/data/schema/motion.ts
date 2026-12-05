@@ -27,7 +27,7 @@ export type Place = z.infer<typeof Place>;
 const Angle = z.union([z.number(), DegKeys]);
 export type Angle = z.infer<typeof Angle>;
 
-export const Support = z.enum(['standing', 'seated', 'supine', 'prone', 'incline', 'hanging', 'kneeling']);
+export const Support = z.enum(['standing', 'seated', 'supine', 'prone', 'incline', 'hanging', 'kneeling', 'quadruped', 'side_lying']);
 export type Support = z.infer<typeof Support>;
 
 /**
@@ -38,13 +38,17 @@ export type Support = z.infer<typeof Support>;
  *   Segmento com lado explícito (`shank_l`: joelho esquerdo no banco) recebe o ponto do próprio lado, sem espelho.
  */
 export const RootSpec = z.discriminatedUnion('mode', [
-  z.object({ mode: z.literal('plant') }),
+  /** `foot: 'l'`: só o pé esquerdo ancora; a perna direita fica livre (FK pelas trilhas `*_r`). */
+  z.object({ mode: z.literal('plant'), foot: z.enum(['both', 'l']).optional() }),
   z.object({
     mode: z.literal('pin'),
     segment: z.string(),
     point: Vec3,
     at: Place,
     pitch: Angle.optional(),
+    /** Giro em Z (deitado de lado = ±90) e em Y, em graus. */
+    roll: Angle.optional(),
+    yaw: Angle.optional(),
   }),
 ]);
 export type RootSpec = z.infer<typeof RootSpec>;
@@ -116,6 +120,7 @@ export const StationId = z.enum([
   'pec_deck',
   'chest_press',
   'shoulder_press',
+  'smith_machine',
 ]);
 export type StationId = z.infer<typeof StationId>;
 
@@ -129,8 +134,10 @@ export const Equipment = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('barbell'),
     plates: z.number().int().min(0).max(4),
-    bar: z.enum(['olympic', 'curl', 'fixed']).optional(),
+    bar: z.enum(['olympic', 'curl', 'fixed', 'smith', 'hex']).optional(),
     on: Vec3.optional(),
+    /** Landmine: a barra gira num pivô (mundo) e vai do pivô até a pegada. */
+    pivot: Vec3.optional(),
     /** Espuma no meio da barra (elevação pélvica): a barra apoia no quadril sem marcar o osso. */
     pad: z.boolean().optional(),
   }),
@@ -146,9 +153,27 @@ export const Equipment = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('cable'),
     pulley: Vec3,
-    handle: z.enum(['bar', 'rope', 'v', 'single']),
+    handle: z.enum(['bar', 'rope', 'v', 'single', 'cuff']),
     mirror: z.boolean().optional(),
+    /** Tornozeleira ou munhequeira: o cabo sai de um ponto do segmento (pose neutra), não da pegada. */
+    attach: z.object({ segment: z.string(), point: Vec3 }).optional(),
   }),
+  /** Caneleira (`ankle`) ou anilha solta (`plate`) presa a um ponto de segmento; `both`: um em cada lado. */
+  z.object({
+    kind: z.literal('weight'),
+    shape: z.enum(['ankle', 'plate']),
+    segment: z.string(),
+    point: Vec3,
+    both: z.boolean().optional(),
+  }),
+  /** Elástico da âncora (mundo ou ponto de segmento) até as pegadas ou outro ponto de segmento. */
+  z.object({
+    kind: z.literal('band'),
+    anchor: z.union([Vec3, z.object({ segment: z.string(), point: Vec3 })]),
+    to: z.union([z.literal('grips'), z.object({ segment: z.string(), point: Vec3 })]),
+  }),
+  /** Roda abdominal entre as pegadas. */
+  z.object({ kind: z.literal('wheel'), radius: z.number().positive() }),
   /**
    * Peça: banco, assento, encosto, degrau, plataforma. Caixa com inclinação em X (graus). Com `segment`, a peça anda com o
    * segmento (centro dado na pose neutra; inclinação somada à do segmento): plataforma do leg press, trenó do hack.
@@ -206,6 +231,8 @@ export const Load = z.discriminatedUnion('kind', [
     point: Vec3.optional(),
   }),
   z.object({ kind: z.literal('cable') }),
+  /** Elástico: do ponto preso para a âncora; cresce com o estiramento (só a direção vale no vetor). */
+  z.object({ kind: z.literal('band') }),
   z.object({ kind: z.literal('lever') }),
   z.object({
     kind: z.literal('guided'),
@@ -255,7 +282,7 @@ export const ClipEntry = z.union([
   MotionClip,
   z.object({
     id: z.string().regex(/^[a-z_]+$/),
-    mold: z.enum(['curl', 'press', 'row', 'squat']),
+    mold: z.enum(['curl', 'press', 'row', 'squat', 'fly', 'raise', 'pulldown', 'legswing', 'hinge']),
     params: z.record(z.string(), z.unknown()),
     evidence: Evidence,
   }),

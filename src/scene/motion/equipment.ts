@@ -118,7 +118,14 @@ export class EquipmentView {
   private build(e: ResolvedEquipment, index: number, frames: readonly MotionFrame[]) {
     switch (e.kind) {
       case 'barbell':
-        return e.bar === 'fixed' ? this.buildPullupBar(e) : this.buildBarbell(e);
+        if (e.bar === 'fixed') return this.buildPullupBar(e);
+        return e.bar === 'hex' ? this.buildHexBar(e) : this.buildBarbell(e);
+      case 'weight':
+        return this.buildWeight(e);
+      case 'band':
+        return this.buildBand(e);
+      case 'wheel':
+        return this.buildWheel(e);
       case 'dumbbell':
         return this.buildDumbbell(e, index);
       case 'cable':
@@ -149,7 +156,14 @@ export class EquipmentView {
     const g = new Group();
     this.group.add(g);
     const chrome = this.mat('chrome');
-    if (e.bar === 'olympic') {
+    if (e.pivot) {
+      // Landmine: base de borracha no chão e luva do pivô; só a ponta livre leva anilhas.
+      const base = this.mesh(this.geo(rod(0.09, 0.03, 28)), this.mat('rubber'));
+      base.position.set(e.pivot[0], 0.015, e.pivot[2]);
+      const cup = this.mesh(this.geo(ball(0.04)), this.mat('chrome'));
+      cup.position.set(e.pivot[0], e.pivot[1], e.pivot[2]);
+    }
+    if (e.bar === 'olympic' || e.bar === 'smith') {
       // Eixo de 28 mm: centro liso, recartilhado onde as mãos pegam, colar interno, manga de 50 mm.
       this.mesh(this.geo(rod(0.014, 0.42)), chrome, g);
       if (e.pad) this.mesh(this.geo(rod(0.045, 0.4, 28)), this.mat('pad'), g);
@@ -171,14 +185,15 @@ export class EquipmentView {
         const cap = this.mesh(this.geo(rod(0.027, 0.006, 28)), chrome, g);
         cap.position.y = s * 1.093;
         let y = 0.678;
-        for (let i = 0; i < e.plates; i++) {
+        const loaded = e.pivot && s < 0 ? 0 : e.plates;
+        for (let i = 0; i < loaded; i++) {
           const t = i === 0 ? 0.045 : 0.032;
           const d = i === 0 ? 0.45 : 0.4 - (i - 1) * 0.05;
           const p = this.mesh(this.geo(plateGeometry(d, t)), this.mat('iron'), g);
           p.position.y = s * (y + t / 2);
           y += t + 0.002;
         }
-        if (e.plates > 0) {
+        if (loaded > 0) {
           // Presilha de mola: três espiras na manga e as duas alças.
           for (let k = 0; k < 3; k++) {
             const coil = this.mesh(this.geo(new TorusGeometry(0.0285, 0.0042, 8, 28)), this.mat('steel'), g);
@@ -214,6 +229,94 @@ export class EquipmentView {
     }
     this.updaters.push((r) => {
       if (r.kind !== 'barbell') return;
+      orient(g, r.center, r.axis);
+    });
+  }
+
+  /** Barra hexagonal: quadro em seis lados com duas manoplas paralelas (neutras) e mangas dos dois lados. */
+  private buildHexBar(e: Extract<ResolvedEquipment, { kind: 'barbell' }>) {
+    const g = new Group();
+    this.group.add(g);
+    // Eixo local Y = linha entre as mãos; manoplas ao longo de Z, a 28 cm do centro.
+    const H = 0.28,
+      Z0 = 0.2,
+      Z1 = 0.33;
+    for (const s of [-1, 1]) {
+      const grip = this.mesh(this.geo(rod(0.016, 0.13, 18)), this.mat('rubber'), g);
+      grip.rotation.x = Math.PI / 2;
+      grip.position.set(0, s * H, 0);
+      for (const z of [-1, 1]) this.kit.beam(g, [0, s * H, z * Z0 * 0.5], [0, s * H * 0.55, z * Z1], 0.028, 'steel');
+    }
+    for (const z of [-1, 1]) this.kit.beam(g, [0, -H * 0.55, z * Z1], [0, H * 0.55, z * Z1], 0.032, 'steel');
+    // Mangas de carga saem dos cantos da frente e de trás, ao longo de Z.
+    for (const z of [-1, 1]) {
+      const sleeve = this.mesh(this.geo(rod(0.025, 0.2, 24)), this.mat('chrome'), g);
+      sleeve.rotation.x = Math.PI / 2;
+      sleeve.position.set(0, 0, z * (Z1 + 0.1));
+      for (let i = 0; i < e.plates; i++) {
+        const p = this.mesh(this.geo(plateGeometry(0.45 - i * 0.05, 0.035)), this.mat('iron'), g);
+        p.rotation.x = Math.PI / 2;
+        p.position.set(0, 0, z * (Z1 + 0.03 + i * 0.037));
+      }
+    }
+    this.updaters.push((r) => {
+      if (r.kind !== 'barbell') return;
+      orient(g, r.center, r.axis);
+    });
+  }
+
+  /** Caneleira (bolsa estofada com tira de velcro) ou anilha solta, presa a um ponto de segmento. */
+  private buildWeight(e: Extract<ResolvedEquipment, { kind: 'weight' }>) {
+    const parts = e.centers.map(() => {
+      const g = new Group();
+      this.group.add(g);
+      if (e.shape === 'ankle') {
+        this.mesh(this.geo(rod(0.068, 0.15, 28)), this.mat('pad'), g);
+        const strap = this.mesh(this.geo(rod(0.071, 0.04, 28)), this.mat('rubber'), g);
+        strap.position.y = 0.01;
+        for (const s of [-1, 1]) {
+          const seam = this.mesh(this.geo(rod(0.0695, 0.004, 28)), this.mat('steel'), g);
+          seam.position.y = s * 0.073;
+        }
+      } else {
+        const plate = this.mesh(this.geo(plateGeometry(0.3, 0.03)), this.mat('iron'), g);
+        plate.rotation.x = Math.PI / 2;
+      }
+      return g;
+    });
+    this.updaters.push((r) => {
+      if (r.kind !== 'weight') return;
+      parts.forEach((g, i) => {
+        const c = r.centers[i];
+        const a = r.axes[i];
+        if (c && a) orient(g, c, a);
+      });
+    });
+  }
+
+  /** Elástico: fita fosca que afina ao esticar. */
+  private buildBand(e: Extract<ResolvedEquipment, { kind: 'band' }>) {
+    const strip = this.tube('rubber');
+    const L0 = Math.hypot(e.to[0] - e.from[0], e.to[1] - e.from[1], e.to[2] - e.from[2]);
+    this.updaters.push((r) => {
+      if (r.kind !== 'band') return;
+      const L = Math.hypot(r.to[0] - r.from[0], r.to[1] - r.from[1], r.to[2] - r.from[2]);
+      stretch(strip, r.from, r.to, Math.max(0.006, 0.018 * Math.sqrt(Math.min(1, L0 / Math.max(L, 1e-3)))));
+    });
+  }
+
+  /** Roda abdominal: roda de borracha no eixo entre as mãos, com as duas manoplas. */
+  private buildWheel(e: Extract<ResolvedEquipment, { kind: 'wheel' }>) {
+    const g = new Group();
+    this.group.add(g);
+    this.mesh(this.geo(rod(e.radius, 0.05, 40)), this.mat('rubber'), g);
+    this.mesh(this.geo(rod(0.012, 0.3, 18)), this.mat('chrome'), g);
+    for (const s of [-1, 1]) {
+      const grip = this.mesh(this.geo(rod(0.017, 0.1, 18)), this.mat('rubber'), g);
+      grip.position.y = s * 0.14;
+    }
+    this.updaters.push((r) => {
+      if (r.kind !== 'wheel') return;
       orient(g, r.center, r.axis);
     });
   }
@@ -400,7 +503,7 @@ export class EquipmentView {
     };
   }
 
-  private buildHandle(kind: 'bar' | 'rope' | 'v' | 'single'): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
+  private buildHandle(kind: 'bar' | 'rope' | 'v' | 'single' | 'cuff'): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
     const chrome = this.mat('chrome');
     const rubber = this.mat('rubber');
     if (kind === 'bar') {
@@ -411,8 +514,10 @@ export class EquipmentView {
       return {
         update: (r) => {
           const [g0, g1] = [r.grips[0] ?? r.pulley, r.grips[1] ?? r.grips[0] ?? r.pulley];
-          const a = r.axis;
-          const half = Math.max(0.26, Math.hypot(g1[0] - g0[0], g1[1] - g0[1], g1[2] - g0[2]) / 2 + 0.08);
+          const span = Math.hypot(g1[0] - g0[0], g1[1] - g0[1], g1[2] - g0[2]);
+          // Barra reta entre as duas mãos (não gira com a pronação); curta quando a pegada é fechada.
+          const a: Vec3 = span > 0.05 ? [(g1[0] - g0[0]) / span, (g1[1] - g0[1]) / span, (g1[2] - g0[2]) / span] : r.axis;
+          const half = span < 0.3 ? span / 2 + 0.06 : Math.max(0.26, span / 2 + 0.08);
           const mid: Vec3 = [(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2, (g0[2] + g1[2]) / 2];
           const p = (k: number): Vec3 => [mid[0] + a[0] * k, mid[1] + a[1] * k, mid[2] + a[2] * k];
           stretch(bar, p(-half), p(half), 0.012);
@@ -471,6 +576,21 @@ export class EquipmentView {
             stretch(arms[i] as Mesh, knot, g, 0.011);
             orient(grips[i] as Mesh, g, [g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]]);
           });
+          return knot;
+        },
+      };
+    }
+    if (kind === 'cuff') {
+      // Tornozeleira: tira acolchoada em volta do segmento, com argola onde o cabo prende.
+      const strap = this.mesh(this.geo(rod(0.06, 0.07, 28)), this.mat('pad'));
+      const ring = this.mesh(this.geo(ball(0.016)), chrome);
+      return {
+        update: (r) => {
+          const g = r.grips[0] ?? r.pulley;
+          orient(strap, g, r.axis);
+          tA.set(r.pulley[0] - g[0], r.pulley[1] - g[1], r.pulley[2] - g[2]).normalize();
+          const knot: Vec3 = [g[0] + tA.x * 0.07, g[1] + tA.y * 0.07, g[2] + tA.z * 0.07];
+          ring.position.set(knot[0], knot[1], knot[2]);
           return knot;
         },
       };

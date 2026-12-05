@@ -416,6 +416,8 @@ export interface SquatParams {
   readonly loadKg: number;
   /** Halter seguro no peito (goblet) em vez da barra. */
   readonly implement?: 'barbell' | 'dumbbell';
+  /** Barra guiada nas colunas do Smith (a estação troca a gaiola). */
+  readonly smith?: boolean;
   /** Braços só por FK pelo `hold` (apoio frontal): a barra fica no ombro (`bar`), as mãos só encostam. O IK com a mão colada no ombro não tem ramo estável. */
   readonly fkArms?: boolean;
   readonly hold?: Readonly<Record<string, number>>;
@@ -480,7 +482,10 @@ export function squatClip(p: SquatParams, ctx: MoldContext): Base {
     equipment:
       p.implement === 'dumbbell'
         ? [{ kind: 'dumbbell', hands: 'shared' }]
-        : [{ kind: 'barbell', plates: p.plates, ...(p.fkArms ? { on: p.bar } : {}) }, { kind: 'station', id: 'power_rack' }],
+        : [
+            { kind: 'barbell', plates: p.plates, ...(p.fkArms ? { on: p.bar } : {}), ...(p.smith ? { bar: 'smith' as const } : {}) },
+            { kind: 'station', id: p.smith ? 'smith_machine' : 'power_rack' },
+          ],
     load: { kind: 'gravity' },
     tempo: p.tempo,
     view: p.view,

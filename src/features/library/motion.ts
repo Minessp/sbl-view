@@ -8,7 +8,7 @@ import { skeletonDef } from '@/data';
 import type { ClipEntry, MotionClip } from '@/data/schema/motion';
 import { buildSkeleton } from '@/engine/kinematics/skeleton';
 import { compileClip, type CompiledClip } from '@/engine/motion/evaluate';
-import { expandMold } from '@/engine/motion/molds';
+import { expandMoldAll } from '@/engine/motion/molds-ii';
 import { segmentMasses, type AnthropometryInput } from '@/engine/statics/mass';
 
 export const motionSkeleton = buildSkeleton(skeletonDef);
@@ -21,7 +21,7 @@ export function expandEntry(e: ClipEntry): MotionClip {
   if ('mold' in e)
     return {
       id: e.id,
-      ...expandMold(e.mold, e.params, {
+      ...expandMoldAll(e.mold, e.params, {
         sk: motionSkeleton,
         masses: motionMasses,
       }),

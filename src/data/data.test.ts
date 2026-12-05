@@ -19,6 +19,7 @@ import trainingJson from './training.json';
 import planningJson from './planning.json';
 import musclePathsJson from './muscle-paths.json';
 import clipsJson from './exercises/clips.json';
+import proofJson from './exercises/proof.json';
 import variationsJson from './exercises/variations.json';
 import { LabVariationFile } from './schema/lab';
 import { applyPatches } from '@/engine/motion/patch';
@@ -483,6 +484,7 @@ describe('clipes de movimento', () => {
       if (clip.root.mode === 'plant')
         for (const s of ['r', 'l'] as const) {
           if (clip.reach.some((r) => r.limb === 'leg' && (r.side === 'both' || r.side === s))) continue;
+          if (s === 'r' && clip.root.foot === 'l') continue;
           const up = rotate(must(f.pose.world, `foot_${s}`, 'segmento').rotation, [0, 1, 0]);
           expect(Math.acos(Math.min(1, up[1])) / DEG, `pé ${s} rolado em u=${f.u.toFixed(2)}`).toBeLessThan(1);
         }
@@ -491,6 +493,21 @@ describe('clipes de movimento', () => {
 
   it.each(entries.map((e) => [e.id, e] as const))('%s: molde gera clipe válido; DOFs na amplitude, restrições fechadas, sem NaN', (_, entry) => {
     expectValidClip(MotionClip.parse(expandEntry(entry)));
+  });
+
+  // Clipes de prova do motor (Fase 43): fora do catálogo, mesmas regras de validade.
+  const proofs = ClipFile.parse(proofJson);
+  it.each(proofs.map((e) => [e.id, e] as const))('prova %s: clipe válido; trilhas dos moldes monótonas', { timeout: 30000 }, (_, entry) => {
+    const clip = MotionClip.parse(expandEntry(entry));
+    expectValidClip(clip);
+    if ('mold' in entry && entry.mold !== 'squat')
+      for (const t of clip.tracks) {
+        const d = t.keys.map((k) => k.deg);
+        const up = d.every((v, i) => i === 0 || v >= (d[i - 1] ?? v) - 1e-9);
+        const down = d.every((v, i) => i === 0 || v <= (d[i - 1] ?? v) + 1e-9);
+        expect(up || down, `${t.dof} não monótona`).toBe(true);
+      }
+    expect(lib.map((e) => e.id)).not.toContain(entry.id);
   });
 
   const variations = LabVariationFile.parse(variationsJson);

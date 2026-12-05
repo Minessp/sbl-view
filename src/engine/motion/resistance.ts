@@ -24,7 +24,7 @@ export interface LoadAttachment {
 
 /**
  * Onde a carga do clipe encosta no corpo. Peso num ponto de segmento, guiada num ponto de segmento ou rolo de alavanca:
- * esse ponto. Peso nas mãos, cabo e guiada nas mãos: a pegada direita (cada mão leva a sua parte; a barra fica entre as
+ * esse ponto; cabo com tornozeleira e elástico preso a um segmento: o ponto dele. Peso nas mãos, cabo e guiada nas mãos: a pegada direita (cada mão leva a sua parte; a barra fica entre as
  * pegadas e o eixo do DOF é do lado direito).
  */
 export function loadAttachment(c: CompiledClip): LoadAttachment {
@@ -35,6 +35,11 @@ export function loadAttachment(c: CompiledClip): LoadAttachment {
     const pad = c.clip.equipment.find((e) => e.kind === 'pad' && e.lever);
     if (pad && pad.kind === 'pad') return at(pad.segment, pad.point);
   }
+  // Tornozeleira ou elástico preso ao corpo: a carga age no ponto do segmento, não na mão.
+  const cuff = L.kind === 'cable' ? c.clip.equipment.find((e) => e.kind === 'cable' && e.attach) : undefined;
+  if (cuff && cuff.kind === 'cable' && cuff.attach) return at(cuff.attach.segment, cuff.attach.point);
+  const band = L.kind === 'band' ? c.clip.equipment.find((e) => e.kind === 'band') : undefined;
+  if (band && band.kind === 'band' && band.to !== 'grips') return at(band.to.segment, band.to.point);
   return { segment: 'hand_r', local: c.grip.r };
 }
 

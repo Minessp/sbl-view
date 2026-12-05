@@ -9,6 +9,7 @@ import type { Vec3 } from '@/engine/math/vec';
 import type { GearKit } from '../kit';
 import { adjustableBench, flatBench, preacherBench } from './bench';
 import { benchRack, powerRack } from './rack';
+import { smithMachine } from './smith';
 import { dipStation, hyperBench, latTower, nordicAnchor, rowStation } from './frames';
 import { calfSeated, calfStanding, chestPress, hackSquat, hipAbductor, legCurlLying, legCurlSeated, legExtension, legPress, pecDeck, pendulum, shoulderPress } from './machines';
 
@@ -48,6 +49,7 @@ export const STATIONS: Readonly<Record<StationId, StationBuilder>> = {
   pec_deck: pecDeck,
   chest_press: chestPress,
   shoulder_press: shoulderPress,
+  smith_machine: smithMachine,
 };
 
 /** Estações que desenham a estrutura do banco: a peça do clipe fica só com o estofado. */
@@ -83,6 +85,7 @@ export const FRAMED_STATIONS: ReadonlySet<StationId> = new Set([
   'pec_deck',
   'chest_press',
   'shoulder_press',
+  'smith_machine',
 ]);
 
 export function buildStation(id: StationId, ctx: StationContext, params: Readonly<Record<string, number>> = {}, at?: Vec3, yaw = 0): StationView {

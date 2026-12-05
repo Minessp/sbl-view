@@ -140,18 +140,22 @@ export function incrementKind(exerciseId: string): keyof PlanningFile['progressi
   if (eq.includes('halteres')) return 'halteres';
   if (eq.includes('maquina')) return 'maquina';
   if (eq.includes('polia')) return 'polia';
-  return eq.includes('peso_corporal') ? 'peso_corporal' : 'maquina';
+  return eq.some((q) => q === 'peso_corporal' || q === 'barra_fixa' || q === 'paralelas') ? 'peso_corporal' : 'maquina';
 }
 
 export const incrementFor = (exerciseId: string, unit: Unit): number => planning.progression.value.increment[unit][incrementKind(exerciseId)];
 export const usesBarbell = (exerciseId: string): boolean => (catalogIndex.get(exerciseId)?.equipment ?? []).includes('barra');
 
 /** Perfis de equipamento prontos. Os salvos pela pessoa ficam no banco (`profiles`). */
-export const EQUIPMENT_ALL = ['barra', 'halteres', 'maquina', 'polia', 'banco', 'rack', 'peso_corporal'] as const;
-export const BUILTIN_PROFILES: readonly { id: 'gym' | 'machines' | 'home' | 'bodyweight'; equipment: readonly string[] }[] = [
+export const EQUIPMENT_ALL = [
+  'barra', 'halteres', 'maquina', 'polia', 'banco', 'rack', 'peso_corporal',
+  'smith', 'landmine', 'barra_hexagonal', 'barra_fixa', 'paralelas', 'tornozeleira', 'caneleira', 'elastico', 'anilha', 'roda_abdominal',
+] as const;
+export const BUILTIN_PROFILES: readonly { id: 'gym' | 'machines' | 'home' | 'bodyweight' | 'calisthenics'; equipment: readonly string[] }[] = [
   { id: 'gym', equipment: EQUIPMENT_ALL },
-  { id: 'machines', equipment: ['maquina', 'polia', 'banco', 'peso_corporal'] },
-  { id: 'home', equipment: ['halteres', 'banco', 'peso_corporal'] },
+  { id: 'machines', equipment: ['maquina', 'polia', 'banco', 'peso_corporal', 'smith', 'tornozeleira', 'barra_fixa', 'paralelas'] },
+  { id: 'home', equipment: ['halteres', 'banco', 'peso_corporal', 'elastico', 'caneleira'] },
   { id: 'bodyweight', equipment: ['peso_corporal'] },
+  { id: 'calisthenics', equipment: ['peso_corporal', 'barra_fixa', 'paralelas'] },
 ];
 export const exercisesWith = (equipment: readonly string[]): number => catalogList.filter((e) => hasEquipment(e, equipment)).length;

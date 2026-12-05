@@ -32,7 +32,7 @@ export interface Capsule {
 const defaultVolumes = volumesJson as unknown as BodyVolumes;
 
 /** Meio comprimento da barra entre os colares (o que pode encostar no corpo), por tipo. */
-const BAR_HALF = { olympic: 0.655, curl: 0.6, fixed: 0.55 } as const;
+const BAR_HALF = { olympic: 0.655, curl: 0.6, fixed: 0.55, smith: 0.655, hex: 0.6 } as const;
 const BAR_R = 0.0142;
 
 const SUPPORT: Readonly<Record<string, readonly string[]>> = {

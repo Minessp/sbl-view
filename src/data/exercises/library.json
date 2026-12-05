@@ -1155,7 +1155,7 @@
     "name": "Elevação de pernas na barra",
     "aliases": ["hanging leg raise", "elevação de joelhos na barra", "abdominal pendurado"],
     "pattern": "core",
-    "equipment": ["peso_corporal"],
+    "equipment": ["barra_fixa"],
     "status": "consolidado",
     "summary": "Pendurado na barra, levantar os joelhos até o quadril passar de 90° enrolando a pelve.",
     "how": {
@@ -1416,7 +1416,7 @@
     "name": "Paralelas (peito)",
     "aliases": ["chest dip", "dips", "mergulho nas paralelas"],
     "pattern": "empurrar_vertical",
-    "equipment": ["peso_corporal"],
+    "equipment": ["paralelas"],
     "status": "consolidado",
     "summary": "Nas barras paralelas, tronco inclinado à frente, descer até os ombros ficarem abaixo dos cotovelos e subir.",
     "how": {
@@ -1541,7 +1541,7 @@
     "name": "Barra fixa pronada",
     "aliases": ["pull up", "pull-up", "barra fixa", "barra pronada"],
     "pattern": "puxar_vertical",
-    "equipment": ["peso_corporal"],
+    "equipment": ["barra_fixa"],
     "status": "consolidado",
     "summary": "Pendurado com pegada aberta, puxar até o queixo passar a barra e descer até os braços estenderem.",
     "how": {
@@ -1573,7 +1573,7 @@
     "name": "Barra fixa supinada",
     "aliases": ["chin up", "chin-up", "barra supinada"],
     "pattern": "puxar_vertical",
-    "equipment": ["peso_corporal"],
+    "equipment": ["barra_fixa"],
     "status": "consolidado",
     "summary": "Pegada supinada na largura dos ombros, puxar até o queixo passar a barra.",
     "how": {

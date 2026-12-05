@@ -8,6 +8,7 @@ import { lazy, Suspense, useMemo, useState } from 'react';
 import { MotionClip as MotionClipSchema, type MotionClip } from '@/data/schema/motion';
 import { cycleLength, repAt, timeAtU } from '@/engine/motion/keys';
 import { clipEntries, compileLoose, expandEntry, motionSkeleton } from '@/features/library/motion';
+import { proofEntries } from './proof';
 import { exerciseById } from '@/features/library/catalog';
 import { Player } from '@/features/library/player/Player';
 import { usePlayer } from '@/features/library/player/store';
@@ -21,6 +22,7 @@ const DOFS = [...new Map(motionSkeleton.segments.flatMap((s) => s.dofs.map((d) =
 }));
 
 
+const ALL_ENTRIES = [...clipEntries, ...proofEntries];
 const round = (v: number, k = 10) => Math.round(v * k) / k;
 
 const ContactSheet = lazy(() => import('./ContactSheet'));
@@ -37,11 +39,11 @@ export default function DevClips() {
 }
 
 function ClipEditor() {
-  const [id, setId] = useState(clipEntries[0]?.id ?? '');
+  const [id, setId] = useState(ALL_ENTRIES[0]?.id ?? '');
   const [text, setText] = useState(() =>
     JSON.stringify(
       expandEntry(
-        clipEntries[0] ??
+        ALL_ENTRIES[0] ??
           (() => {
             throw new Error('sem clipes');
           })(),
@@ -111,11 +113,11 @@ function ClipEditor() {
             value={id}
             onChange={(e) => {
               setId(e.target.value);
-              const entry = clipEntries.find((c) => c.id === e.target.value);
+              const entry = ALL_ENTRIES.find((c) => c.id === e.target.value);
               if (entry) write(expandEntry(entry));
             }}
           >
-            {clipEntries.map((c) => (
+            {ALL_ENTRIES.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.id}
               </option>
@@ -194,6 +196,53 @@ function ClipEditor() {
               Adicionar trilha
             </button>
           </p>
+          <h3>Apoio e implementos</h3>
+          {clip.root.mode === 'plant' ? (
+            <label className="field">
+              Pé de apoio
+              <select value={clip.root.foot ?? 'both'} onChange={(e) => write({ ...clip, root: e.target.value === 'l' ? { mode: 'plant', foot: 'l' } : { mode: 'plant' } })}>
+                <option value="both">os dois</option>
+                <option value="l">só o esquerdo (perna direita livre)</option>
+              </select>
+            </label>
+          ) : (
+            (['roll', 'yaw'] as const).map((k) => {
+              const root = clip.root;
+              if (root.mode !== 'pin') return null;
+              const v = root[k];
+              return (
+                <label key={k} className="field">
+                  {`${k === 'roll' ? 'Giro de lado (Z)' : 'Giro em Y'}: ${typeof v === 'number' ? v : 0}°`}
+                  <input type="range" min={-180} max={180} step={1} value={typeof v === 'number' ? v : 0} onChange={(e) => write({ ...clip, root: { ...root, [k]: Number(e.target.value) } })} />
+                </label>
+              );
+            })
+          )}
+          {clip.equipment.map((q, i) =>
+            q.kind === 'barbell' ? (
+              <label key={i} className="field">
+                Barra
+                <select value={q.bar ?? ''} onChange={(e) => write({ ...clip, equipment: clip.equipment.map((x, j) => (j === i && x.kind === 'barbell' ? { ...x, bar: (e.target.value || undefined) as typeof q.bar } : x)) })}>
+                  {['', 'olympic', 'curl', 'fixed', 'smith', 'hex'].map((b) => (
+                    <option key={b} value={b}>
+                      {b || 'padrão'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : q.kind === 'cable' ? (
+              <label key={i} className="field">
+                Pegador
+                <select value={q.handle} onChange={(e) => write({ ...clip, equipment: clip.equipment.map((x, j) => (j === i && x.kind === 'cable' ? { ...x, handle: e.target.value as typeof q.handle } : x)) })}>
+                  {['bar', 'rope', 'v', 'single', 'cuff'].map((h) => (
+                    <option key={h} value={h}>
+                      {h}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null,
+          )}
           <h3>Pose fixa</h3>
           {Object.entries(clip.hold).map(([dof, v]) => {
             const d = DOFS.find((x) => x.id === dof.replace(/_[rl]$/, ''));

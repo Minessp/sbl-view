@@ -84,6 +84,8 @@ export interface CompiledClip {
   readonly hold: Readonly<Record<string, number>>;
   readonly tracks: readonly { readonly dof: string; readonly curve: Curve }[];
   readonly pitch: Curve | null;
+  readonly roll: Curve | null;
+  readonly yaw: Curve | null;
   /** Onde a raiz presa fica (modo `pin`). */
   readonly rootAt: CompiledPlace | null;
   readonly legs: readonly CompiledReach[];
@@ -177,6 +179,8 @@ export function compileClip(clip: MotionClip, sk: EngineSkeleton, masses: readon
     hold,
     tracks,
     pitch: clip.root.mode === 'pin' && clip.root.pitch !== undefined ? curveOf(clip.root.pitch) : null,
+    roll: clip.root.mode === 'pin' && clip.root.roll !== undefined ? curveOf(clip.root.roll) : null,
+    yaw: clip.root.mode === 'pin' && clip.root.yaw !== undefined ? curveOf(clip.root.yaw) : null,
     rootAt: clip.root.mode === 'pin' ? placeOf(clip.root.at) : null,
     legs: clip.reach.filter((r) => r.limb === 'leg').map(reach),
     arms: clip.reach.filter((r) => r.limb === 'arm').map(reach),
@@ -273,9 +277,14 @@ export type ResolvedEquipment =
       readonly center: Vec3;
       readonly axis: Vec3;
       readonly plates: number;
-      readonly bar: 'olympic' | 'curl' | 'fixed';
+      readonly bar: 'olympic' | 'curl' | 'fixed' | 'smith' | 'hex';
       readonly pad: boolean;
+      /** Landmine: o pivô (mundo) da ponta presa; o centro e o eixo seguem do pivô à pegada. */
+      readonly pivot?: Vec3;
     }
+  | { readonly kind: 'weight'; readonly shape: 'ankle' | 'plate'; readonly centers: readonly Vec3[]; readonly axes: readonly Vec3[] }
+  | { readonly kind: 'band'; readonly from: Vec3; readonly to: Vec3 }
+  | { readonly kind: 'wheel'; readonly center: Vec3; readonly axis: Vec3; readonly radius: number }
   | { readonly kind: 'rail'; readonly from: Vec3; readonly to: Vec3; readonly gauge: number }
   | { readonly kind: 'swing'; readonly pivot: Vec3; readonly end: Vec3 }
   | { readonly kind: 'dumbbell'; readonly center: Vec3; readonly axis: Vec3; readonly style: 'round' | 'hex' }
@@ -290,7 +299,7 @@ export type ResolvedEquipment =
       readonly kind: 'cable';
       readonly grips: readonly Vec3[];
       readonly pulley: Vec3;
-      readonly handle: 'bar' | 'rope' | 'v' | 'single';
+      readonly handle: 'bar' | 'rope' | 'v' | 'single' | 'cuff';
       readonly axis: Vec3;
       /** Eixo da pegada de cada mão (atravessa o punho fechado), na ordem de `grips`. */
       readonly through: readonly Vec3[];
@@ -352,21 +361,25 @@ function placeRoot(c: CompiledClip, rad: Readonly<Record<string, number>>, u: nu
   if (root.mode === 'plant') {
     // Só a parte sagital da âncora: o pé direito volta à inclinação e à altura/profundidade neutras. Com abdução
     // simétrica, a âncora rígida rolaria o corpo inteiro; assim a pelve fica no meio e de nível.
+    const anchor = root.foot === 'l' ? 'foot_l' : 'foot_r';
     const raw = forwardKinematics(sk, rad, { clampToRom: false, root: base });
-    const foot = must(raw.world, 'foot_r', 'segmento');
+    const foot = must(raw.world, anchor, 'segmento');
     const f = rotate(foot.rotation, [0, 0, 1]);
     const dq = quatFromAxisAngle([1, 0, 0], Math.atan2(f[1], Math.hypot(f[0], f[2])));
     const p = rotate(dq, sub(foot.position, base.position));
-    const n = must(sk.neutralOrigin, 'foot_r', 'segmento');
+    const n = must(sk.neutralOrigin, anchor, 'segmento');
     return {
       position: [base.position[0], n[1] - p[1], n[2] - p[2]],
       rotation: dq,
     };
   }
   const pitch = c.pitch ? evalCurve(c.pitch, u) : 0;
+  const roll = c.roll ? evalCurve(c.roll, u) : 0;
+  const yaw = c.yaw ? evalCurve(c.yaw, u) : 0;
+  const tilt = quatFromAxisAngle([1, 0, 0], pitch * DEG);
   const rotated: Transform = {
     position: base.position,
-    rotation: quatFromAxisAngle([1, 0, 0], pitch * DEG),
+    rotation: roll || yaw ? quatMul(quatFromAxisAngle([0, 1, 0], yaw * DEG), quatMul(quatFromAxisAngle([0, 0, 1], roll * DEG), tilt)) : tilt,
   };
   const raw = forwardKinematics(sk, rad, { clampToRom: false, root: rotated });
   const { segment, local } = localOf(sk, root.segment, root.point, 'r');
@@ -380,6 +393,8 @@ function placeRoot(c: CompiledClip, rad: Readonly<Record<string, number>>, u: nu
 
 /** Raio (m) da frente da coxa e da canela até a linha do osso, perto da ponta proximal e da distal (malha, de perfil). */
 const LEG_FRONT = { thigh: [0.085, 0.06], shank: [0.05, 0.035] } as const;
+/** Meia barra do landmine (m): o centro do desenho fica a meio caminho do pivô à ponta. */
+const LANDMINE_HALF = 1.0;
 /** Raio da barra olímpica + folga até a pele. */
 const BAR_CLEAR = 0.02;
 
@@ -558,7 +573,7 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
   // perna estendida (quadril e joelho a 0): com o quadril fletido a mesma rotação não gira mais em torno da vertical, e a
   // ponta fechava ao agachar ----
   if (c.clip.root.mode === 'plant') {
-    const free = (['r', 'l'] as const).filter((s) => !feet.some((f) => f.side === s));
+    const free = (['r', 'l'] as const).filter((s) => !feet.some((f) => f.side === s) && !(s === 'r' && c.clip.root.mode === 'plant' && c.clip.root.foot === 'l'));
     const pinned = pinFeet ? plantedFeet(c) : {};
     // Pé parado no chão: a perna vai por IK até a ponta e a abertura do quadro de referência, o joelho no plano do pé
     // (com abdução e rotação fixas, o FK arrastava o pé pelo chão ao fletir o quadril).
@@ -669,6 +684,21 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
   switch (eq.kind) {
     case 'barbell': {
       const on = eq.on && localOf(sk, 'trunk', eq.on, 'r').local;
+      if (eq.pivot) {
+        const mid = lerp(grips.r, grips.l, 0.5);
+        const dir = normalize(sub(mid, eq.pivot));
+        return [
+          {
+            kind: 'barbell',
+            center: add(eq.pivot, scale(dir, LANDMINE_HALF)),
+            axis: dir,
+            plates: eq.plates,
+            bar: eq.bar ?? 'olympic',
+            pad: false,
+            pivot: eq.pivot,
+          },
+        ];
+      }
       return [
         {
           kind: 'barbell',
@@ -697,7 +727,31 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
       }));
     case 'station':
       return [{ kind: 'station', id: eq.id, at: eq.at, yaw: eq.yaw ?? 0, params: eq.params ?? {} }];
+    case 'weight': {
+      const sides = eq.both ? (['r', 'l'] as const) : (['r'] as const);
+      const at = sides.map((s) => {
+        const a = localOf(sk, eq.segment, eq.point, s);
+        return { p: pointToWorld(pose, a.segment, a.local), ax: rotate(must(pose.world, a.segment, 'segmento').rotation, [0, 1, 0]) };
+      });
+      return [{ kind: 'weight', shape: eq.shape, centers: at.map((x) => x.p), axes: at.map((x) => x.ax) }];
+    }
+    case 'band': {
+      const at = (e: Vec3 | { segment: string; point: Vec3 }): Vec3 => {
+        if (Array.isArray(e)) return e as unknown as Vec3;
+        const t = e as { segment: string; point: Vec3 };
+        const a = localOf(sk, t.segment, t.point, 'r');
+        return pointToWorld(pose, a.segment, a.local);
+      };
+      return [{ kind: 'band', from: at(eq.anchor), to: eq.to === 'grips' ? lerp(grips.r, grips.l, 0.5) : at(eq.to) }];
+    }
+    case 'wheel':
+      return [{ kind: 'wheel', center: lerp(grips.r, grips.l, 0.5), axis: normalize(sub(grips.l, grips.r)), radius: eq.radius }];
     case 'cable': {
+      if (eq.attach) {
+        const a = localOf(sk, eq.attach.segment, eq.attach.point, 'r');
+        const at = pointToWorld(pose, a.segment, a.local);
+        return [{ kind: 'cable', grips: [at], pulley: eq.pulley, handle: 'cuff', axis: rotate(must(pose.world, a.segment, 'segmento').rotation, [0, 1, 0]), through: [], mirror: false }];
+      }
       const axis = normalize(sub(grips.l, grips.r));
       if (eq.mirror)
         return (['r', 'l'] as const).map((s) => ({
@@ -884,8 +938,13 @@ function loadOf(c: CompiledClip, u: number, fr: ReturnType<typeof solveFrame>, e
   if (L.kind === 'cable') {
     const cab = eq.find((e) => e.kind === 'cable');
     if (!cab || cab.kind !== 'cable') return null;
-    const at = cab.mirror || cab.handle === 'single' ? fr.grips.r : handle;
+    const at = cab.grips.length === 1 ? (cab.grips[0] ?? fr.grips.r) : handle;
     return { point: at, dir: normalize(sub(cab.pulley, at)) };
+  }
+  if (L.kind === 'band') {
+    const b = eq.find((e) => e.kind === 'band');
+    if (!b || b.kind !== 'band') return null;
+    return { point: b.to, dir: normalize(sub(b.from, b.to)) };
   }
   if (L.kind === 'guided') {
     // Contra o caminho do ponto na fase concêntrica (diferença finita em u).

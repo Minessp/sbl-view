@@ -1,0 +1,613 @@
+[
+  {
+    "id": "proof_cable_kickback",
+    "mold": "legswing",
+    "params": {
+      "support": "quadruped",
+      "dof": "hip_flex",
+      "deg": [
+        92,
+        50
+      ],
+      "implement": "cuff",
+      "pulley": [
+        -0.1,
+        0.3,
+        -1
+      ],
+      "hold": {
+        "knee_flex_r": 100
+      },
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_side_lying_abduction",
+    "mold": "legswing",
+    "params": {
+      "support": "side_lying",
+      "dof": "hip_abd",
+      "deg": [
+        0,
+        40
+      ],
+      "implement": "weight",
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "front"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_standing_kickback",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "hip_flex",
+      "deg": [
+        25,
+        -20
+      ],
+      "implement": "cuff",
+      "pulley": [
+        -0.1,
+        0.3,
+        0.9
+      ],
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_smith_squat",
+    "mold": "squat",
+    "params": {
+      "depthDeg": 112,
+      "ankleMaxDeg": 32,
+      "bar": [
+        0,
+        1.455,
+        -0.078
+      ],
+      "halfWidth": 0.31,
+      "pole": [
+        -0.6,
+        -1,
+        -0.2
+      ],
+      "plates": 2,
+      "loadKg": 100,
+      "smith": true,
+      "tempo": {
+        "eccentric": 2.2,
+        "stretched": 0.3,
+        "concentric": 1.4,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "diagonal"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_hex_deadlift",
+    "mold": "hinge",
+    "params": {
+      "variant": "bilateral",
+      "implement": "hex",
+      "plates": 2,
+      "loadKg": 100,
+      "hip": [
+        110,
+        0
+      ],
+      "knee": [
+        70,
+        2
+      ],
+      "lumbar": [
+        6,
+        0
+      ],
+      "thorax": [
+        10,
+        0
+      ],
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_supine_fly",
+    "mold": "fly",
+    "params": {
+      "support": "supine",
+      "implement": "dumbbell",
+      "from": {
+        "az": 90,
+        "el": -12
+      },
+      "to": {
+        "az": 0,
+        "el": 86
+      },
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "front"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_scaption_raise",
+    "mold": "raise",
+    "params": {
+      "support": "standing",
+      "side": "r",
+      "implement": "dumbbell",
+      "plane": 60,
+      "range": [
+        8,
+        85
+      ],
+      "elbow": 15,
+      "pronation": 90,
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "diagonal"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_kneeling_pulldown",
+    "mold": "pulldown",
+    "params": {
+      "stance": "kneeling",
+      "halfWidth": 0.12,
+      "path": [
+        {
+          "u": 0,
+          "y": 1.5,
+          "z": 0.12
+        },
+        {
+          "u": 1,
+          "y": 1,
+          "z": 0.2
+        }
+      ],
+      "pole": [
+        -0.4,
+        -1,
+        -0.3
+      ],
+      "pulley": [
+        0,
+        2.3,
+        0.1
+      ],
+      "handle": "rope",
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.5,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "stretched"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_band_curl",
+    "support": "standing",
+    "root": {
+      "mode": "plant"
+    },
+    "hold": {
+      "shoulder_flex": 0,
+      "shoulder_abd": 6,
+      "shoulder_rot": 0,
+      "forearm_pro": 5,
+      "clav_elev": 0,
+      "scap_uprot": 0,
+      "hip_flex": 0,
+      "hip_abd": 3
+    },
+    "tracks": [
+      {
+        "dof": "elbow_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 5
+          },
+          {
+            "u": 1,
+            "deg": 135
+          }
+        ]
+      }
+    ],
+    "reach": [],
+    "equipment": [
+      {
+        "kind": "band",
+        "anchor": [
+          0,
+          0.01,
+          0.03
+        ],
+        "to": "grips"
+      }
+    ],
+    "load": {
+      "kind": "band"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.5,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "stretched"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_landmine_row",
+    "support": "standing",
+    "root": {
+      "mode": "plant"
+    },
+    "hold": {
+      "hip_flex": 82,
+      "knee_flex": 34,
+      "lumbar_flex": 4,
+      "hip_abd": 4,
+      "forearm_pro": 110,
+      "neck_flex": -10
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.25,
+                0.588,
+                0.094
+              ]
+            },
+            {
+              "u": 1,
+              "p": [
+                -0.25,
+                0.789,
+                0.005
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.4,
+          0.3,
+          -1
+        ]
+      }
+    ],
+    "balance": {
+      "massKg": 60,
+      "rangeDeg": [
+        -20,
+        25
+      ]
+    },
+    "equipment": [
+      {
+        "kind": "barbell",
+        "plates": 2,
+        "pivot": [
+          0,
+          0.1,
+          1.75
+        ]
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.5,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "stretched"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  },
+  {
+    "id": "proof_ab_wheel",
+    "support": "kneeling",
+    "root": {
+      "mode": "pin",
+      "segment": "shank_r",
+      "point": [
+        -0.0758,
+        0.43,
+        0.02
+      ],
+      "at": [
+        -0.0758,
+        0.15,
+        0
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 72
+        },
+        {
+          "u": 0.5,
+          "deg": 74
+        },
+        {
+          "u": 1,
+          "deg": 80
+        }
+      ]
+    },
+    "hold": {
+      "ankle_dorsi": -45,
+      "forearm_pro": 80,
+      "neck_flex": 0
+    },
+    "tracks": [
+      {
+        "dof": "hip_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 0
+          },
+          {
+            "u": 0.5,
+            "deg": 55
+          },
+          {
+            "u": 1,
+            "deg": 110
+          }
+        ]
+      },
+      {
+        "dof": "knee_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 18
+          },
+          {
+            "u": 0.5,
+            "deg": 71
+          },
+          {
+            "u": 1,
+            "deg": 120
+          }
+        ]
+      },
+      {
+        "dof": "lumbar_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 0
+          },
+          {
+            "u": 0.5,
+            "deg": 8
+          },
+          {
+            "u": 1,
+            "deg": 15
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.1,
+                0.08,
+                1.0
+              ]
+            },
+            {
+              "u": 1,
+              "p": [
+                -0.1,
+                0.08,
+                0.4
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.3,
+          0.2,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "wheel",
+        "radius": 0.08
+      },
+      {
+        "kind": "block",
+        "role": "platform",
+        "center": [
+          0,
+          0.05,
+          -0.15
+        ],
+        "size": [
+          0.6,
+          0.1,
+          0.62
+        ]
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.5,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Clipe de prova do motor (Fase 43): pose e caminho autorais, fora do catálogo."
+    }
+  }
+]
