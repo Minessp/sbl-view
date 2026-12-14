@@ -16,7 +16,7 @@ import { add, cross, dot, length, lerp, normalize, rotate, scale, sub, type Vec3
 import { orient, placeBeam, stretch, type GearKit } from '../kit';
 import { ball, padGeometry, plateGeometry, rod, sheaveGeometry } from '../parts';
 import { weightStack } from '../stack';
-import { blocks, foot, tLeg, toWorld } from './bench';
+import { blocks, flatBench, foot, tLeg, toWorld } from './bench';
 import type { StationBuilder, StationView } from './index';
 
 type Eq = MotionFrame['equipment'][number];
@@ -313,6 +313,113 @@ export const legCurlLying: StationBuilder = ({ frames, kit }) => {
   const under = bench.center[1] - bench.size[1] / 2 - 0.02;
   fixedHandles(kit, g, f, (s, m) => [sx(s) * 0.12, under, m[2]]);
   return { group: g };
+};
+
+export const legCurlStanding: StationBuilder = ({ frames, kit }) => {
+  const g = new Group();
+  const f = frames[0];
+  if (f) {
+    leverTower(kit, g, f, [-0.38, F, 0.36]);
+    for (const x of [-0.32, 0.32]) kit.beam(g, [x, F, 0.36], [x, f.grips.r[1], 0.36], 0.055);
+    fixedHandles(kit, g, f, (s, m) => [sx(s) * 0.32, m[1], 0.36]);
+  }
+  return { group: g };
+};
+
+export const beltSquat: StationBuilder = ({ frames, kit }) => {
+  const g = new Group();
+  const f = frames[0];
+  const platform = blocks(frames).find((b) => b.role === 'platform');
+  if (!f || !platform) return { group: g };
+  const z = platform.center[2] + platform.size[2] / 2;
+  const half = platform.size[0] / 2;
+  const axle: Vec3 = [0, 0.13, z + 0.38];
+  tLeg(kit, g, 0, axle[2], axle[1], half);
+  hub(kit, g, axle, X);
+  for (const x of [-half, half]) kit.beam(g, [x, F, z - platform.size[2]], [x, F, axle[2]], 0.07);
+  fixedHandles(kit, g, f, (s, m) => {
+    const end: Vec3 = [sx(s) * half, m[1], z + 0.1];
+    kit.beam(g, end, [end[0], F, end[2]], 0.055);
+    return end;
+  });
+  const lever = mover(kit, g);
+  const belt = kit.tube(g, 'rubber');
+  const tether = kit.tube(g, 'cable');
+  const weight = horn(kit, g);
+  return {
+    group: g,
+    update(frame) {
+      const left = pointToWorld(frame.pose, 'pelvis', [-0.15, -0.014, 0.13]);
+      const right = pointToWorld(frame.pose, 'pelvis', [0.15, -0.014, 0.13]);
+      const center = lerp(left, right, 0.5);
+      const tip: Vec3 = [0, 0.18 + (center[1] - 0.6) * 0.5, center[2] + 0.06];
+      lever(axle, tip);
+      stretch(belt, left, right, 0.025);
+      stretch(tether, center, tip, 0.008);
+      weight(lerp(axle, tip, 0.6), X);
+    },
+  };
+};
+
+export const ghdBench: StationBuilder = (ctx, params) => {
+  const { kit, frames } = ctx;
+  const { group } = flatBench(ctx, params);
+  const center = find(frames[0], 'pad')?.centers[0];
+  if (center) {
+    const [x, y, z] = center;
+    const g = new Group();
+    group.add(g);
+    tLeg(kit, g, x, z, y, 0.28);
+    kit.beam(g, [x, F, z], [x, F, z + 0.45], 0.07);
+  }
+  return { group };
+};
+
+export const hipThrustMachine: StationBuilder = (ctx, params) => {
+  const { kit, frames } = ctx;
+  const { group } = flatBench(ctx, params);
+  const g = new Group();
+  group.add(g);
+  const pivot: Vec3 = [-0.36, 0.28, -0.13];
+  tLeg(kit, g, pivot[0], pivot[2], pivot[1], 0.16);
+  hub(kit, g, pivot, X);
+  const lever = mover(kit, g);
+  const hornAt = horn(kit, g);
+  const f = frames[0];
+  if (f) fixedHandles(kit, g, f, (s, m) => {
+    const end: Vec3 = [sx(s) * 0.4, m[1] - 0.08, m[2]];
+    kit.beam(g, end, [end[0], F, end[2]], 0.055);
+    return end;
+  });
+  return {
+    group,
+    update(frame) {
+      const pad = find(frame, 'pad')?.centers[0];
+      if (!pad) return;
+      const contact: Vec3 = [pivot[0], pad[1], pad[2]];
+      lever(pivot, contact);
+      hornAt(lerp(pivot, contact, 0.7), [-1, 0, 0]);
+    },
+  };
+};
+
+export const reverseHyperMachine: StationBuilder = (ctx, params) => {
+  const { kit, frames } = ctx;
+  const { group } = flatBench(ctx, params);
+  const f = frames[0];
+  const swing = find(f, 'swing');
+  if (f && swing) {
+    const g = new Group();
+    group.add(g);
+    for (const x of [-0.32, 0.32]) {
+      const [, y, z] = swing.pivot;
+      kit.beam(g, [x, F, z], [x, y, z], 0.065);
+      kit.beam(g, [x, F, z - 0.24], [x, F, z + 0.62], 0.07);
+      hub(kit, g, [x, y, z], X);
+    }
+    fixedHandles(kit, g, f, (s, m) => [sx(s) * 0.24, m[1] - 0.08, m[2] - 0.16]);
+  }
+  return { group };
 };
 
 // ---- Panturrilha ----

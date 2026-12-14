@@ -382,5 +382,39 @@
       "confidence": "provavel",
       "note": "Kassiano 2023: 42 mulheres não treinadas, leg press horizontal, 8 semanas. Larsen 2025 (dois estudos, em pé no Smith, não treinados e treinados) e Goli 2026 (em pé, volume igualado: empate). A encurtada só foi testada no leg press."
     }
+  },
+  {
+    "exercise": "heel_elevated_squat",
+    "id": "wedge",
+    "kind": "feet",
+    "label": "Cunha",
+    "options": [
+      {
+        "id": "flat",
+        "label": "plano",
+        "patches": [
+          {
+            "path": "params.heelWedgeDeg",
+            "op": "set",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "raised",
+        "label": "15°",
+        "base": true,
+        "patches": []
+      }
+    ],
+    "text": "A cunha eleva o calcanhar e altera a amplitude de flexão do joelho no agachamento.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "ghasemi2026_heel_elevation"
+        }
+      ],
+      "confidence": "provavel"
+    }
   }
 ]

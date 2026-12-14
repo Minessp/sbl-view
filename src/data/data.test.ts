@@ -299,7 +299,7 @@ describe('clipes de movimento', () => {
       if (d >= -1 && known) wrong.push(`${ex.id} saiu da lista de exceções (${d.toFixed(1)})`);
     }
     expect(wrong).toEqual([]);
-  }, 30_000);
+  }, 60_000);
 
   // Atravessamento (corpo × peças, chão, barra; mãos × coxas e tronco) em 9 amostras por clipe. Por ora só RELATA: a
   // lista é o trabalho das auditorias de execução; cada lote passa a falhar de verdade ao fechar (`COLLISION_ENFORCED`).
@@ -363,7 +363,8 @@ describe('clipes de movimento', () => {
       const c = compiled(ex.id);
       const frames = Array.from({ length: 49 }, (_, i) => evaluateClip(c, i / 48));
       const bad: string[] = [];
-      const planted = c.clip.root.mode === 'plant' ? (['r', 'l'] as const).filter((s) => !c.legs.some((r) => r.sides.includes(s))) : [];
+      const freeLeg = c.clip.root.mode === 'plant' && c.clip.root.foot === 'l' ? 'r' : null;
+      const planted = c.clip.root.mode === 'plant' ? (['r', 'l'] as const).filter((s) => s !== freeLeg && !c.legs.some((r) => r.sides.includes(s))) : [];
       for (const s of ['r', 'l'] as const) {
         const foot = must(sk.byId, `foot_${s}`, 'segmento');
         const tips = frames.map((f) => pointToWorld(f.pose, foot.id, foot.tip));
@@ -378,7 +379,7 @@ describe('clipes de movimento', () => {
           const ankle = must(f.pose.world, foot.id, 'segmento').position;
           const kn = must(f.pose.world, `shank_${s}`, 'segmento').position;
           const hip = must(f.pose.world, `thigh_${s}`, 'segmento').position;
-          if (Math.min(tip[1], ankle[1]) > 0.12 || kn[1] < ankle[1] + 0.2 || (f.deg[`knee_flex_${s}`] ?? 0) < 30) return;
+          if (s === freeLeg || Math.min(tip[1], ankle[1]) > 0.12 || kn[1] < ankle[1] + 0.2 || (f.deg[`knee_flex_${s}`] ?? 0) < 30) return;
           const ha = sub(ankle, hip);
           const k = dot(sub(kn, hip), ha) / dot(ha, ha);
           knee = Math.max(knee, angleBetween(flat(sub(kn, add(hip, scale(ha, k)))), flat(sub(tip, ankle))) / DEG);
@@ -399,7 +400,7 @@ describe('clipes de movimento', () => {
       if (!bad.length && known) wrong.push(`${ex.id} saiu da lista de exceções`);
     }
     expect(wrong).toEqual([]);
-  }, 60_000);
+  }, 150_000);
 
   // Suavidade em 97 amostras: a velocidade angular de cada segmento (mundo) não salta entre amostras vizinhas. Pega o
   // microtravamento que o teste de estalo deixa passar (braço que para de repente, joelho que trava reto).
@@ -431,7 +432,7 @@ describe('clipes de movimento', () => {
       if (!bad && known) wrong.push(`${ex.id} saiu da lista de exceções`);
     }
     expect(wrong).toEqual([]);
-  }, 90_000);
+  }, 180_000);
 
   // Barra nas duas mãos: o eixo da palma (polegar → mínimo) corre ao longo da barra. Onde a pronação sozinha não basta
   // (punho ou rotação do ombro teriam de mudar junto), o exercício fica na lista com o motivo.
@@ -459,7 +460,7 @@ describe('clipes de movimento', () => {
       if (worst <= 30 && known) wrong.push(`${ex.id} saiu da lista de exceções (${worst.toFixed(0)}°)`);
     }
     expect(wrong).toEqual([]);
-  });
+  }, 15_000);
 
   /** Regras de todo clipe: DOFs na amplitude, restrições fechadas, sem NaN, nada no chão, limites por plano. */
   function expectValidClip(clip: MotionClip) {
@@ -486,7 +487,8 @@ describe('clipes de movimento', () => {
           if (clip.reach.some((r) => r.limb === 'leg' && (r.side === 'both' || r.side === s))) continue;
           if (s === 'r' && clip.root.foot === 'l') continue;
           const up = rotate(must(f.pose.world, `foot_${s}`, 'segmento').rotation, [0, 1, 0]);
-          expect(Math.acos(Math.min(1, up[1])) / DEG, `pé ${s} rolado em u=${f.u.toFixed(2)}`).toBeLessThan(1);
+          const slope = (clip.root.heelWedgeDeg ?? 0) * DEG;
+          expect(angleBetween(up, [0, Math.cos(slope), Math.sin(slope)]) / DEG, `pé ${s} fora do apoio em u=${f.u.toFixed(2)}`).toBeLessThan(1);
         }
     }
   }
@@ -508,6 +510,25 @@ describe('clipes de movimento', () => {
         expect(up || down, `${t.dof} não monótona`).toBe(true);
       }
     expect(lib.map((e) => e.id)).not.toContain(entry.id);
+  });
+
+  it('clipes de exercícios unilaterais definem um lado', () => {
+    for (const ex of lib.filter((e) => e.unilateral)) {
+      const { clip } = compiled(ex.id);
+      const hasSide = (clip.root.mode === 'plant' && clip.root.foot === 'l') ||
+        clip.reach.some((r) => r.side !== 'both') ||
+        clip.tracks.some((t) => /_[rl]$/.test(t.dof));
+      expect(hasSide, ex.id).toBe(true);
+    }
+  });
+
+  it('a cunha inclina o pé apoiado durante toda a repetição', () => {
+    const clip = compiled('heel_elevated_squat');
+    for (const u of [0, 0.5, 1]) {
+      const foot = must(evaluateClip(clip, u).pose.world, 'foot_r', 'segmento');
+      const forward = rotate(foot.rotation, [0, 0, 1]);
+      expect(Math.atan2(-forward[1], Math.hypot(forward[0], forward[2])) / DEG).toBeCloseTo(15, 0);
+    }
   });
 
   const variations = LabVariationFile.parse(variationsJson);

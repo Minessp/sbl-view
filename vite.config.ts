@@ -25,8 +25,7 @@ function walk(ctx: Ctx, roots: string[], edge: 'importedIds' | 'importers'): Set
 
 /**
  * Chunk `shared`: módulos que a shell e o palco 3D importam em comum e que não dependem do idioma. Sem ele esses módulos
- * ficam no chunk de entrada, que muda com o idioma, e o nome com hash do palco (~1 MB) mudaria junto: dois downloads.
- * `scripts/build.mjs` falha se o palco ainda sair diferente nos dois idiomas.
+ * ficam no chunk de entrada, que muda com o idioma. O renderizador fica em um chunk compartilhado pelos dois builds.
  */
 function stageShared() {
   let shared: Set<string> | undefined;
@@ -69,7 +68,16 @@ export default defineConfig(({ command, mode }) => {
       target: 'es2022',
       // three.js entra no chunk lazy do palco (~250 KB gzip), nunca na shell.
       chunkSizeWarningLimit: 1100,
-      rolldownOptions: { output: { codeSplitting: { groups: [{ name: stageShared() }] } } },
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: 'three-renderer', test: /[\\/]node_modules[\\/]three[\\/]/, priority: 20 },
+              { name: stageShared(), debugName: 'stage-shared' },
+            ],
+          },
+        },
+      },
     },
     test: {
       environment: 'node',

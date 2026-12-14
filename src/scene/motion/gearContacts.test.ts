@@ -20,6 +20,8 @@ const GEAR_ENFORCED = new Set<string>([
   'behind_back_cable_lateral_raise', 'cable_external_rotation', 'incline_y_raise', 'crunch', 'cable_crunch', 'hanging_leg_raise',
   'incline_dumbbell_curl', 'bayesian_curl', 'preacher_curl', 'hammer_curl', 'spider_curl', 'reverse_curl', 'overhead_triceps_extension', 'triceps_pushdown',
   'skull_crusher', 'overhead_dumbbell_extension', 'wrist_curl', 'reverse_wrist_curl',
+  'dumbbell_rdl', 'b_stance_rdl', 'single_leg_rdl', 'sumo_deadlift', 'low_bar_squat', 'single_leg_extension',
+  'glute_bridge', 'single_leg_hip_thrust', 'heel_elevated_squat', 'glute_ham_raise', 'step_down', 'cossack_squat',
 ]);
 const GEAR_EXCEPTIONS: Record<string, string> = {
   bayesian_curl: 'o cabo da polia baixa passa rente ao braço atrás do tronco; clipe aprovado pelo usuário, a cápsula acusa ~4 cm a mais que a pele',

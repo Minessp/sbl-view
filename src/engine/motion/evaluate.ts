@@ -365,9 +365,12 @@ function placeRoot(c: CompiledClip, rad: Readonly<Record<string, number>>, u: nu
     const raw = forwardKinematics(sk, rad, { clampToRom: false, root: base });
     const foot = must(raw.world, anchor, 'segmento');
     const f = rotate(foot.rotation, [0, 0, 1]);
-    const dq = quatFromAxisAngle([1, 0, 0], Math.atan2(f[1], Math.hypot(f[0], f[2])));
+    const wedge = (root.heelWedgeDeg ?? 0) * DEG;
+    const dq = quatFromAxisAngle([1, 0, 0], Math.atan2(f[1], Math.hypot(f[0], f[2])) + wedge);
     const p = rotate(dq, sub(foot.position, base.position));
-    const n = must(sk.neutralOrigin, anchor, 'segmento');
+    const neutral = must(sk.neutralOrigin, anchor, 'segmento');
+    const ball: Vec3 = [neutral[0], 0, (0.15 * sk.stature) / 1.75];
+    const n = wedge ? add(ball, rotate(quatFromAxisAngle([1, 0, 0], wedge), sub(neutral, ball))) : neutral;
     return {
       position: [base.position[0], n[1] - p[1], n[2] - p[2]],
       rotation: dq,
@@ -573,6 +576,7 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
   // perna estendida (quadril e joelho a 0): com o quadril fletido a mesma rotação não gira mais em torno da vertical, e a
   // ponta fechava ao agachar ----
   if (c.clip.root.mode === 'plant') {
+    const wedge = (c.clip.root.heelWedgeDeg ?? 0) * DEG;
     const free = (['r', 'l'] as const).filter((s) => !feet.some((f) => f.side === s) && !(s === 'r' && c.clip.root.mode === 'plant' && c.clip.root.foot === 'l'));
     const pinned = pinFeet ? plantedFeet(c) : {};
     // Pé parado no chão: a perna vai por IK até a ponta e a abertura do quadro de referência, o joelho no plano do pé
@@ -613,9 +617,10 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
     for (const side of free.filter((s) => !held.some((h) => h.side === s))) {
       const upright = forwardKinematics(sk, { ...rad, [`hip_flex_${side}`]: 0, [`knee_flex_${side}`]: 0 }, { clampToRom: false, root });
       const fwd = rotate(must(upright.world, `foot_${side}`, 'segmento').rotation, [0, 0, 1]);
-      const flat = quatFromAxisAngle([0, 1, 0], Math.atan2(fwd[0], fwd[2]));
+      const yaw = quatFromAxisAngle([0, 1, 0], Math.atan2(fwd[0], fwd[2]));
+      const supportRotation = wedge ? quatMul(quatFromAxisAngle([1, 0, 0], wedge), yaw) : yaw;
       const shank = must(pose.world, `shank_${side}`, 'segmento');
-      Object.assign(rad, anglesFromRotation(must(sk.byId, `foot_${side}`, 'segmento'), quatMul(quatConj(shank.rotation), flat)));
+      Object.assign(rad, anglesFromRotation(must(sk.byId, `foot_${side}`, 'segmento'), quatMul(quatConj(shank.rotation), supportRotation)));
     }
     if (free.length) pose = fk();
   }

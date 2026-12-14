@@ -408,6 +408,7 @@ export function rowClip(p: RowParams): Base {
 export interface SquatParams {
   readonly depthDeg: number;
   readonly ankleMaxDeg: number;
+  readonly heelWedgeDeg?: number;
   /** Barra (centro, pose neutra, no tronco). */
   readonly bar: Vec3;
   readonly halfWidth: number;
@@ -437,7 +438,7 @@ export function squatClip(p: SquatParams, ctx: MoldContext): Base {
     {
       depthDeg: p.depthDeg,
       ankleMaxDeg: p.ankleMaxDeg,
-      heelWedgeDeg: 0,
+      heelWedgeDeg: p.heelWedgeDeg ?? 0,
       load: {
         segment: 'trunk',
         local: [p.bar[0], p.bar[1] - 1.1593, p.bar[2] + 0.011],
@@ -458,7 +459,7 @@ export function squatClip(p: SquatParams, ctx: MoldContext): Base {
   });
   return {
     support: 'standing',
-    root: { mode: 'plant' },
+    root: { mode: 'plant', ...(p.heelWedgeDeg && { heelWedgeDeg: p.heelWedgeDeg }) },
     // Base aberta: joelho segue a ponta do pé, aberta uns 15° (a planta acompanha a rotação do quadril).
     hold: { hip_abd: 10, hip_rot: -15, forearm_pro: 80, ...p.hold },
     tracks: [track('hip_flex', 'hip_flex_r'), track('knee_flex', 'knee_flex_r'), track('ankle_dorsi', 'ankle_dorsi_r'), track('lumbar_flex', 'lumbar_flex')],
@@ -481,7 +482,12 @@ export function squatClip(p: SquatParams, ctx: MoldContext): Base {
     ...(p.implement === 'dumbbell' ? { fingers: { r: 0.4, l: 0.4 } } : p.fkArms ? { fingers: { r: 0.7, l: 0.7 } } : {}),
     equipment:
       p.implement === 'dumbbell'
-        ? [{ kind: 'dumbbell', hands: 'shared' }]
+        ? [
+            { kind: 'dumbbell', hands: 'shared' },
+            ...(p.heelWedgeDeg
+              ? [{ kind: 'block' as const, role: 'step' as const, center: [0, 0.019, 0.004] as Vec3, size: [0.44, 0.036, 0.28] as Vec3, pitch: p.heelWedgeDeg }]
+              : []),
+          ]
         : [
             { kind: 'barbell', plates: p.plates, ...(p.fkArms ? { on: p.bar } : {}), ...(p.smith ? { bar: 'smith' as const } : {}) },
             { kind: 'station', id: p.smith ? 'smith_machine' : 'power_rack' },

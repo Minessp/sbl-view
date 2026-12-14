@@ -9,7 +9,7 @@ export function WeekStrip({ rhythm, sequence, days = 14 }: { rhythm: Rhythm; seq
   const ids = sequence.map((_, i) => dayId(i));
   const strip = preview(rhythm, ids, days);
   return (
-    <ol className="week-strip" aria-label={P.stripLabel}>
+    <ol className="week-strip" aria-label={P.stripLabel} tabIndex={0}>
       {strip.map((id, i) => {
         const focus = id === null ? undefined : sequence[ids.indexOf(id)];
         const what = id === null ? P.stripRest : `${P.day(id)}, ${focus ? P.focus[focus] : ''}`;

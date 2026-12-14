@@ -289,9 +289,9 @@ await step('biblioteca: alvo da arara filtra por músculo; setas trocam o foco; 
 await step('biblioteca: filtros pela URL + busca deixam um exercício', async () => {
   await page.goto(`${base}/exercicios?longo=1&status=consolidado`, { waitUntil: 'networkidle' });
   await page.getByRole('status').filter({ hasText: /^\s*\d+ exercícios/ }).waitFor();
-  await page.getByLabel('Buscar', { exact: true }).fill('extensora');
+  await page.getByLabel('Buscar', { exact: true }).fill('extensora reclinada');
   await page.getByRole('status').filter({ hasText: '1 exercício' }).waitFor();
-  if (!page.url().includes('q=extensora')) throw new Error(`URL sem a busca: ${page.url()}`);
+  if (new URL(page.url()).searchParams.get('q') !== 'extensora reclinada') throw new Error(`URL sem a busca: ${page.url()}`);
   await page.locator('.wall').getByRole('link', { name: /Cadeira extensora reclinada/ }).click();
   await page.getByRole('heading', { level: 1, name: 'Cadeira extensora reclinada' }).waitFor();
 });

@@ -12,6 +12,7 @@ import { benchRack, powerRack } from './rack';
 import { smithMachine } from './smith';
 import { dipStation, hyperBench, latTower, nordicAnchor, rowStation } from './frames';
 import { calfSeated, calfStanding, chestPress, hackSquat, hipAbductor, legCurlLying, legCurlSeated, legExtension, legPress, pecDeck, pendulum, shoulderPress } from './machines';
+import { beltSquat, ghdBench, hipThrustMachine, legCurlStanding, reverseHyperMachine } from './machines';
 
 export interface StationContext {
   /** Primeiro quadro e outras amostras do clipe (u crescente). */
@@ -50,6 +51,11 @@ export const STATIONS: Readonly<Record<StationId, StationBuilder>> = {
   chest_press: chestPress,
   shoulder_press: shoulderPress,
   smith_machine: smithMachine,
+  belt_squat_machine: beltSquat,
+  ghd_bench: ghdBench,
+  hip_thrust_machine: hipThrustMachine,
+  reverse_hyper_machine: reverseHyperMachine,
+  leg_curl_standing: legCurlStanding,
 };
 
 /** Estações que desenham a estrutura do banco: a peça do clipe fica só com o estofado. */
@@ -69,6 +75,9 @@ export const BENCH_STATIONS: ReadonlySet<StationId> = new Set([
   'pec_deck',
   'chest_press',
   'shoulder_press',
+  'ghd_bench',
+  'hip_thrust_machine',
+  'reverse_hyper_machine',
 ]);
 
 /** Máquinas: a estrutura entra inteira na caixa do clipe (enquadramento do player). */
@@ -86,6 +95,11 @@ export const FRAMED_STATIONS: ReadonlySet<StationId> = new Set([
   'chest_press',
   'shoulder_press',
   'smith_machine',
+  'belt_squat_machine',
+  'ghd_bench',
+  'hip_thrust_machine',
+  'reverse_hyper_machine',
+  'leg_curl_standing',
 ]);
 
 export function buildStation(id: StationId, ctx: StationContext, params: Readonly<Record<string, number>> = {}, at?: Vec3, yaw = 0): StationView {

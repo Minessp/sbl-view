@@ -16,9 +16,9 @@ await build({ mode: 'en', publicDir: false, build: { outDir: EN, emptyOutDir: tr
 
 const ptAssets = new Set(readdirSync(`${DIST}/assets`));
 const enAssets = readdirSync(`${EN}/assets`);
-// O palco 3D (~1 MB) não tem texto de idioma: tem de sair o mesmo arquivo nos dois (vite.config.ts → stageShared).
-const stage = enAssets.filter((f) => /^Stage-.+\.js$/.test(f));
-if (stage.length !== 1 || !ptAssets.has(stage[0])) throw new Error(`chunk do palco difere entre os idiomas: ${stage.join(', ')}`);
+// As entradas do palco importam dados localizados. O Three.js deve manter o mesmo hash nos dois idiomas.
+const renderer = enAssets.filter((f) => /^three-renderer-.+\.js$/.test(f));
+if (renderer.length !== 1 || !ptAssets.has(renderer[0])) throw new Error(`renderizador 3D difere entre os idiomas: ${renderer.join(', ')}`);
 cpSync(`${EN}/assets`, `${DIST}/assets`, { recursive: true });
 mkdirSync(`${DIST}/en`, { recursive: true });
 cpSync(`${EN}/index.html`, `${DIST}/en/index.html`);

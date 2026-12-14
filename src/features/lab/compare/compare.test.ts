@@ -82,12 +82,13 @@ describe('comparação', () => {
     }
   });
 
-  it('análise determinística e sem NaN em todo par exercício × alvo', () => {
-    for (const m of comparableTargets())
-      for (const e of exercisesTargeting(m)) {
-        const a = analyze({ exercise: e.id, options: {} }, m);
-        if (!a) continue;
-        for (const s of [a.length, a.angle, a.arm, a.load, a.profile]) for (const v of s) expect(Number.isFinite(v), `${e.id}/${m}`).toBe(true);
+  it.each(comparableTargets())('análise sem NaN nos exercícios para %s', (muscle) => {
+    for (const exercise of exercisesTargeting(muscle)) {
+      const analysis = analyze({ exercise: exercise.id, options: {} }, muscle);
+      if (!analysis) continue;
+      for (const series of [analysis.length, analysis.angle, analysis.arm, analysis.load, analysis.profile]) {
+        expect(series.every(Number.isFinite), exercise.id).toBe(true);
       }
+    }
   }, 60_000);
 });

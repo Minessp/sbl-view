@@ -2278,5 +2278,2058 @@
       "source": [{ "refId": "sbl_reasoning" }],
       "confidence": "especulativo"
     }
+  },
+  {
+    "id": "dumbbell_rdl",
+    "name": "Terra romeno com halteres",
+    "aliases": [
+      "rdl com halteres",
+      "dumbbell rdl",
+      "terra romeno halter"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "consolidado",
+    "summary": "Igual ao terra romeno, com um halter em cada mão ao lado das pernas. A carga pende junto às coxas e a descida vai até esticar a parte de trás da coxa.",
+    "how": {
+      "setup": [
+        "Em pé com um halter em cada mão, palmas voltadas para as coxas.",
+        "Joelhos destravados, um pouco dobrados, e fixos assim."
+      ],
+      "execution": [
+        {
+          "text": "Leve o quadril para trás e incline o tronco, halteres rentes às pernas.",
+          "u": 0.5
+        },
+        {
+          "text": "Desça até sentir a parte de trás da coxa esticar, coluna neutra.",
+          "u": 0
+        },
+        {
+          "text": "Volte empurrando o quadril à frente até ficar em pé.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Halteres se afastam das pernas: deslize-os pelas coxas.",
+        "Costas arredondam no fundo: pare a descida antes.",
+        "Joelho dobra cada vez mais: o movimento é do quadril."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Mesma posição do terra romeno com barra: no ponto mais baixo o quadril está fletido e o joelho quase reto, com os isquiotibiais no maior comprimento do exercício. Os halteres soltam a barra da frente das coxas e deixam a pegada mais livre.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "trap_bar_deadlift",
+    "name": "Terra com barra hexagonal",
+    "aliases": [
+      "trap bar deadlift",
+      "terra hex",
+      "hex bar deadlift"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "barra_hexagonal"
+    ],
+    "status": "consolidado",
+    "summary": "Dentro da barra hexagonal, pegada nas alças laterais. A carga fica ao lado do corpo, o tronco fica mais vertical e o joelho trabalha mais que no terra convencional.",
+    "how": {
+      "setup": [
+        "Em pé dentro da barra, pés na largura do quadril, pegada nas alças.",
+        "Quadril acima do joelho, peito para cima, costas neutras."
+      ],
+      "execution": [
+        {
+          "text": "Empurre o chão e tire a barra do solo.",
+          "u": 0
+        },
+        {
+          "text": "A barra sobe ao lado das pernas, quadril e joelho estendem juntos.",
+          "u": 0.5
+        },
+        {
+          "text": "Termine em pé, sem inclinar para trás.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Quadril sobe antes da barra: empurre o chão com as pernas.",
+        "Costas arredondam: reduza a carga.",
+        "Inclinar para trás no topo: pare ao ficar em pé."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Com a carga ao lado do corpo o tronco fica mais ereto e o joelho dobra mais: quadríceps e glúteo saem do chão em comprimento médio-longo; os isquiotibiais, com o joelho também fletido, ficam menos alongados que no romeno.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "sumo_deadlift",
+    "name": "Terra sumô",
+    "aliases": [
+      "sumo deadlift",
+      "terra sumo",
+      "sumô"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "barra"
+    ],
+    "status": "consolidado",
+    "summary": "Pés bem abertos e pontas para fora, pegada por dentro das pernas. O tronco fica mais vertical e os adutores participam mais da extensão do quadril.",
+    "how": {
+      "setup": [
+        "Pés bem abertos, pontas para fora, barra sobre o meio do pé.",
+        "Pegada por dentro dos joelhos, braços retos, peito para cima."
+      ],
+      "execution": [
+        {
+          "text": "Empurre o chão abrindo os joelhos na direção dos pés.",
+          "u": 0
+        },
+        {
+          "text": "A barra sobe rente às pernas.",
+          "u": 0.5
+        },
+        {
+          "text": "Termine em pé, quadril e joelho estendidos juntos.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Joelhos caem para dentro: empurre-os na direção dos pés.",
+        "Quadril sobe antes da barra: empurre o chão.",
+        "Costas arredondam: reduza a carga."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_lateralis",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A base aberta encurta o trajeto da barra e coloca o adutor magno em comprimento médio-longo com o quadril fletido e abduzido; como no convencional, o joelho também dobra e os isquiotibiais não ficam muito alongados.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "b_stance_rdl",
+    "name": "Terra romeno B-stance",
+    "aliases": [
+      "b-stance rdl",
+      "terra romeno com apoio",
+      "kickstand rdl"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "hipotese",
+    "summary": "Terra romeno com a perna de trás apoiada só na ponta do pé, dando equilíbrio. A perna da frente faz quase todo o trabalho.",
+    "how": {
+      "setup": [
+        "Um halter em cada mão, perna da frente firme e a de trás um passo atrás, só a ponta do pé no chão.",
+        "Joelho da frente destravado."
+      ],
+      "execution": [
+        {
+          "text": "Leve o quadril para trás sobre a perna da frente, halteres rentes à coxa.",
+          "u": 0.5
+        },
+        {
+          "text": "Desça até sentir a parte de trás da coxa da frente esticar.",
+          "u": 0
+        },
+        {
+          "text": "Volte empurrando o quadril à frente.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Perna de trás faz força demais: ela só dá equilíbrio.",
+        "Quadril gira: mantenha-o paralelo ao chão.",
+        "Costas arredondam no fundo."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Mesma posição do romeno na perna da frente: quadril fletido e joelho quase reto, isquiotibiais no maior comprimento. A perna de trás só equilibra. Sem estudo direto; é raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "single_leg_rdl",
+    "unilateral": true,
+    "name": "Terra romeno unilateral",
+    "aliases": [
+      "single-leg rdl",
+      "terra unilateral",
+      "stiff unilateral"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "hipotese",
+    "summary": "Terra romeno sobre uma perna, a outra vai para trás em linha com o tronco. Exige equilíbrio e carga menor.",
+    "how": {
+      "setup": [
+        "Em pé sobre uma perna, joelho destravado, halter na mão do lado oposto ou um em cada mão.",
+        "Olhar para o chão, um passo à frente."
+      ],
+      "execution": [
+        {
+          "text": "Leve o quadril para trás, a perna livre sobe atrás do corpo.",
+          "u": 0.5
+        },
+        {
+          "text": "Desça até o tronco ficar quase paralelo ao chão.",
+          "u": 0
+        },
+        {
+          "text": "Volte empurrando o quadril à frente.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Quadril gira para o lado: mantenha-o paralelo ao chão.",
+        "Joelho de apoio dobra cada vez mais.",
+        "Costas arredondam no fundo."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Na perna de apoio o quadril está fletido com o joelho quase reto, como no romeno; o glúteo médio trabalha para segurar a pelve. Sem estudo direto de hipertrofia.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_leg_curl",
+    "unilateral": true,
+    "name": "Flexão de joelho no cabo",
+    "aliases": [
+      "leg curl no cabo",
+      "cable leg curl",
+      "flexora na polia"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "tornozeleira"
+    ],
+    "status": "hipotese",
+    "summary": "Em pé, tornozeleira na perna livre e cabo à frente. Dobre o joelho levando o calcanhar para o glúteo, com o quadril parado.",
+    "how": {
+      "setup": [
+        "Tornozeleira presa acima do tornozelo, polia baixa à sua frente.",
+        "Em pé, mãos num apoio, quadril da perna livre neutro."
+      ],
+      "execution": [
+        {
+          "text": "Perna estendida, cabo sob tensão.",
+          "u": 0
+        },
+        {
+          "text": "Dobre o joelho levando o calcanhar para o glúteo.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Quadril se projeta à frente: mantenha-o parado.",
+        "Tronco inclina para trás: segure o apoio."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gastrocnemius",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "Com o quadril neutro os isquiotibiais não estão muito alongados; a resistência do cabo pesa mais no fim da flexão, com o músculo encurtado. Sem estudo direto: raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_glute_kickback",
+    "unilateral": true,
+    "name": "Coice de glúteo no cabo",
+    "aliases": [
+      "kickback no cabo",
+      "cable glute kickback",
+      "glúteo na polia"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "tornozeleira"
+    ],
+    "status": "hipotese",
+    "summary": "Em pé, tornozeleira na perna livre e cabo à frente. Estenda o quadril levando a perna para trás, joelho quase reto.",
+    "how": {
+      "setup": [
+        "Tornozeleira presa acima do tornozelo, polia baixa à sua frente.",
+        "Mãos num apoio, tronco levemente inclinado."
+      ],
+      "execution": [
+        {
+          "text": "Perna à frente do corpo, cabo sob tensão.",
+          "u": 0
+        },
+        {
+          "text": "Estenda o quadril levando a perna para trás.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Lombar arqueia para ganhar amplitude: pare quando o quadril termina.",
+        "Joelho dobra e vira um coice curto."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O cabo cobra mais do glúteo máximo quando o quadril passa da vertical, com o músculo já encurtado; a perna começa à frente, com ele alongado e pouca carga. Sem estudo direto: raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_hip_abduction",
+    "unilateral": true,
+    "name": "Abdução de quadril no cabo",
+    "aliases": [
+      "abdução no cabo",
+      "cable hip abduction",
+      "abdutora na polia"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "tornozeleira"
+    ],
+    "status": "hipotese",
+    "summary": "Em pé de lado para a polia, tornozeleira na perna de fora. Abra a perna para o lado sem girar o tronco.",
+    "how": {
+      "setup": [
+        "Tornozeleira presa acima do tornozelo, polia baixa do lado oposto à perna que vai trabalhar.",
+        "Mão num apoio, tronco reto."
+      ],
+      "execution": [
+        {
+          "text": "Perna junto da outra, cabo sob tensão.",
+          "u": 0
+        },
+        {
+          "text": "Abra a perna para o lado, joelho reto.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Tronco inclina para o lado: fique reto.",
+        "Perna gira e vai para a frente: mantenha a ponta do pé para frente."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_medius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_minimus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "tensor_fasciae_latae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Com a perna junto da outra o cabo cruza a linha do corpo e o glúteo médio já está um pouco alongado; a resistência continua no fim da abertura. Sem estudo direto: raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_hip_adduction",
+    "unilateral": true,
+    "name": "Adução de quadril no cabo",
+    "aliases": [
+      "adução no cabo",
+      "cable hip adduction",
+      "adutora na polia"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "tornozeleira"
+    ],
+    "status": "hipotese",
+    "summary": "Em pé de lado para a polia, tornozeleira na perna de dentro. Leve a perna aberta para dentro, cruzando à frente da outra.",
+    "how": {
+      "setup": [
+        "Tornozeleira presa acima do tornozelo, polia baixa do mesmo lado da perna que vai trabalhar.",
+        "Mão num apoio, tronco reto."
+      ],
+      "execution": [
+        {
+          "text": "Perna aberta para o lado, cabo sob tensão.",
+          "u": 0
+        },
+        {
+          "text": "Leve a perna para dentro até passar da linha do corpo.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Tronco inclina para o lado: fique reto.",
+        "Quadril gira junto: mantenha-o parado."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "adductor_longus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_brevis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "pectineus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gracilis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A perna começa aberta, com os adutores alongados e o cabo já puxando; é o oposto da máquina de adução, que também cobra com a perna aberta. Sem estudo direto: raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_hip_flexion",
+    "unilateral": true,
+    "name": "Flexão de quadril no cabo",
+    "aliases": [
+      "flexão de quadril no cabo",
+      "cable hip flexion",
+      "elevação de joelho no cabo"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "tornozeleira"
+    ],
+    "status": "hipotese",
+    "summary": "Em pé de costas para a polia, tornozeleira na perna livre. Leve a coxa à frente dobrando o quadril, joelho dobrado.",
+    "how": {
+      "setup": [
+        "Tornozeleira presa acima do tornozelo, polia baixa atrás de você.",
+        "Mãos num apoio, tronco reto."
+      ],
+      "execution": [
+        {
+          "text": "Perna atrás do corpo, cabo sob tensão.",
+          "u": 0
+        },
+        {
+          "text": "Leve o joelho à frente e para cima.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Tronco inclina para trás: fique reto.",
+        "Lombar arredonda no topo: pare antes."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "iliopsoas",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "sartorius",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "tensor_fasciae_latae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O cabo atrás puxa a perna para a extensão: a carga é maior no começo, com o iliopsoas alongado; no topo a polia some do caminho e o esforço cai. Sem estudo direto: raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "glute_medius_kickback",
+    "unilateral": true,
+    "name": "Coice diagonal no cabo",
+    "aliases": [
+      "coice diagonal",
+      "glute medius kickback",
+      "abdução diagonal no cabo"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "tornozeleira"
+    ],
+    "status": "hipotese",
+    "summary": "Em pé, tornozeleira na perna livre e cabo à frente. Leve a perna para trás e para fora em diagonal, com o quadril quase reto.",
+    "how": {
+      "setup": [
+        "Tornozeleira presa acima do tornozelo, polia baixa à frente e do lado oposto.",
+        "Mãos num apoio, tronco levemente inclinado."
+      ],
+      "execution": [
+        {
+          "text": "Perna perto da outra, cabo sob tensão.",
+          "u": 0
+        },
+        {
+          "text": "Leve a perna para trás e para fora, a uns 30° do plano lateral.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Tronco inclina para o lado: fique reto.",
+        "Joelho dobra e a perna balança."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_medius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_minimus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A diagonal combina abdução e extensão: o glúteo médio posterior e o máximo trabalham com o quadril já estendido, em comprimento curto. Sem estudo direto: é hipótese de comunidade.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "smith_squat",
+    "name": "Agachamento no Smith",
+    "aliases": [
+      "smith squat",
+      "agachamento guiado",
+      "agachamento na máquina smith"
+    ],
+    "pattern": "agachamento",
+    "equipment": [
+      "smith"
+    ],
+    "status": "hipotese",
+    "summary": "Barra presa nas colunas do Smith, sem precisar equilibrar. Dá para posicionar os pés um pouco à frente e manter o tronco mais vertical.",
+    "how": {
+      "setup": [
+        "Barra apoiada nos trapézios, mãos um pouco além dos ombros.",
+        "Pés na largura dos ombros, um pouco à frente da barra, e destrave o gancho."
+      ],
+      "execution": [
+        {
+          "text": "Desça dobrando joelhos e quadril até as coxas passarem da paralela.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o chão com o pé inteiro, joelhos na direção dos pés.",
+          "u": 0.5
+        },
+        {
+          "text": "Suba até quase estender os joelhos.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Pés muito à frente tiram carga dos quadríceps e forçam a lombar.",
+        "Calcanhar sobe no fundo: afaste os pés da barra ou use uma cunha.",
+        "Joelhos caem para dentro."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "soleus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O trilho guiado tira o equilíbrio da conta e deixa a flexão funda do joelho com o tronco mais ereto; o quadríceps é cobrado perto do comprimento longo. Sem estudo direto, é raciocínio mecânico.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "low_bar_squat",
+    "name": "Agachamento barra baixa",
+    "aliases": [
+      "low bar squat",
+      "agachamento com barra baixa",
+      "low-bar"
+    ],
+    "pattern": "agachamento",
+    "equipment": [
+      "barra",
+      "rack"
+    ],
+    "status": "consolidado",
+    "summary": "Barra apoiada mais abaixo, sobre os deltoides posteriores. O tronco inclina mais e o quadril trabalha mais que no agachamento comum.",
+    "how": {
+      "setup": [
+        "Barra sobre os deltoides posteriores, cotovelos para trás e para cima.",
+        "Pés na largura dos ombros, pontas levemente abertas."
+      ],
+      "execution": [
+        {
+          "text": "Leve o quadril para trás e desça até as coxas passarem da paralela.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o chão, mantendo o tronco inclinado.",
+          "u": 0.5
+        },
+        {
+          "text": "Suba até ficar em pé.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Barra escorrega: aperte as escápulas e segure-a firme.",
+        "Tronco cai para a frente: mantenha o peito aberto."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "soleus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A barra mais baixa e atrás do eixo inclina o tronco e aumenta o braço de momento no quadril: glúteo e adutor magno ganham carga em relação ao agachamento com barra alta. Raciocínio mecânico, sem estudo direto.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "single_leg_extension",
+    "name": "Extensora unilateral",
+    "aliases": [
+      "extensora unilateral",
+      "single leg extension",
+      "cadeira extensora uma perna"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "consolidado",
+    "summary": "Mesma cadeira extensora, uma perna de cada vez. Dá para dosar o lado mais fraco e evitar que o mais forte compense.",
+    "how": {
+      "setup": [
+        "Ajuste o encosto para o joelho alinhar com o eixo da máquina.",
+        "Almofada logo acima do tornozelo de uma perna, a outra fica apoiada."
+      ],
+      "execution": [
+        {
+          "text": "Perna dobrada, quadríceps alongado.",
+          "u": 0
+        },
+        {
+          "text": "Estenda o joelho até quase travar.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Quadril sai do assento: segure as alças.",
+        "Balançar a perna para ganhar impulso."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Com o encosto reclinado o reto femoral já está alongado pelo quadril fletido e o joelho dobrado; o trabalho unilateral mantém essa posição, com a vantagem de igualar os lados.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "unilateral": true
+  },
+  {
+    "id": "single_leg_press",
+    "name": "Leg press unilateral",
+    "aliases": [
+      "leg press uma perna",
+      "single leg press",
+      "leg press unilateral"
+    ],
+    "pattern": "agachamento",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "consolidado",
+    "summary": "Leg press com uma perna só na plataforma. A carga cai e o equilíbrio da pelve entra na conta.",
+    "how": {
+      "setup": [
+        "Pé inteiro na plataforma, joelho alinhado com a ponta do pé.",
+        "Outra perna dobrada e relaxada, fora da plataforma."
+      ],
+      "execution": [
+        {
+          "text": "Desça até o joelho dobrar bem, sem a pelve sair do encosto.",
+          "u": 0
+        },
+        {
+          "text": "Empurre a plataforma com o pé inteiro.",
+          "u": 0.5
+        },
+        {
+          "text": "Estenda sem travar o joelho.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Pelve gira ou sai do encosto no fundo.",
+        "Joelho cai para dentro."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Igual ao leg press com as duas pernas, com o quadril fletido e o joelho bem dobrado no fundo; a carga por perna é maior para o mesmo peso na máquina. Sem estudo direto.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "unilateral": true
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Ponte de glúteo",
+    "aliases": [
+      "glute bridge",
+      "ponte",
+      "ponte com barra"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "peso_corporal"
+    ],
+    "status": "consolidado",
+    "summary": "Deitado no chão, pés apoiados, eleve a pelve até o tronco alinhar com as coxas. Só com o peso do corpo, é a versão leve do hip thrust.",
+    "how": {
+      "setup": [
+        "Costas no chão, joelhos dobrados, pés na largura do quadril.",
+        "Braços ao longo do corpo, palmas no chão."
+      ],
+      "execution": [
+        {
+          "text": "Pelve perto do chão, glúteos alongados.",
+          "u": 0
+        },
+        {
+          "text": "Empurre os pés e suba a pelve.",
+          "u": 0.5
+        },
+        {
+          "text": "Termine com coxa e tronco alinhados, sem arquear a lombar.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Lombar arqueia no topo: pare quando o quadril estender.",
+        "Pés muito longe: sobrecarrega os isquiotibiais."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "vastus_lateralis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "No chão a amplitude é menor que no hip thrust apoiado no banco: o quadril não passa abaixo da linha do corpo, então o glúteo não chega tão alongado embaixo. O pico de esforço continua no topo, com o músculo encurtado. Sem estudo direto.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "single_leg_hip_thrust",
+    "name": "Elevação pélvica unilateral",
+    "aliases": [
+      "hip thrust unilateral",
+      "single leg hip thrust",
+      "elevação pélvica uma perna"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Hip thrust com uma perna só no chão e a outra elevada. Exige menos carga e treina cada lado separado.",
+    "how": {
+      "setup": [
+        "Parte alta das costas no banco, um pé no chão, a outra perna dobrada ao peito.",
+        "Peso do corpo, sem barra, ou um halter na pelve."
+      ],
+      "execution": [
+        {
+          "text": "Pelve baixa, glúteo alongado.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o pé e suba a pelve.",
+          "u": 0.5
+        },
+        {
+          "text": "Termine com o tronco alinhado à coxa, pelve nivelada.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Pelve gira para o lado da perna elevada.",
+        "Lombar arqueia no topo."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "vastus_lateralis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "Mesma posição do hip thrust bilateral, com a carga em um só glúteo; o pico de esforço continua no topo, com o músculo encurtado. Sem estudo direto.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "unilateral": true
+  },
+  {
+    "id": "glute_back_extension",
+    "name": "Extensão 45° para glúteo",
+    "aliases": [
+      "extensão 45 glúteo",
+      "glute-focused back extension",
+      "hiperextensão arredondada"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "banco"
+    ],
+    "status": "hipotese",
+    "summary": "Extensão no banco 45° com a coluna arredondada e o queixo no peito. O movimento sai do quadril e puxa o glúteo, em vez da lombar.",
+    "how": {
+      "setup": [
+        "Quadril na borda do apoio, calcanhares presos, pés levemente abertos.",
+        "Braços cruzados no peito, coluna arredondada."
+      ],
+      "execution": [
+        {
+          "text": "Desça arredondando e dobrando no quadril.",
+          "u": 0
+        },
+        {
+          "text": "Suba estendendo o quadril, mantendo a coluna arredondada.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Subir além da linha do corpo: arqueia a lombar.",
+        "Pés muito fechados: perde a abertura do quadril."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo",
+        "parts": [
+          "biceps_femoris_long"
+        ]
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Com a coluna arredondada a lombar trabalha menos e o quadril faz a maior parte da extensão: o glúteo sai alongado embaixo, em flexão de quadril alta. É escolha de comunidade, sem estudo direto.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "belt_squat",
+    "name": "Agachamento com cinto",
+    "aliases": [
+      "belt squat",
+      "agachamento de cinto"
+    ],
+    "pattern": "agachamento",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Flexione quadril e joelhos mantendo os pés apoiados. Estenda quadril e joelhos para voltar ao alto.",
+    "how": {
+      "setup": [
+        "Prenda o cinto à carga e fique sobre a plataforma."
+      ],
+      "execution": [
+        {
+          "text": "Flexione quadril e joelhos mantendo os pés apoiados.",
+          "u": 0
+        },
+        {
+          "text": "Estenda quadril e joelhos para voltar ao alto.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A carga aplicada à pelve permite agachar sem apoiar a barra nos ombros.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "heel_elevated_squat",
+    "name": "Agachamento com calcanhar elevado",
+    "aliases": [
+      "heel-elevated squat",
+      "agachamento com cunha"
+    ],
+    "pattern": "agachamento",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "hipotese",
+    "summary": "Desça com os joelhos acompanhando a direção dos pés. Empurre o apoio mantendo os calcanhares na cunha.",
+    "how": {
+      "setup": [
+        "Apoie os calcanhares na cunha e segure o halter junto ao peito."
+      ],
+      "execution": [
+        {
+          "text": "Desça com os joelhos acompanhando a direção dos pés.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o apoio mantendo os calcanhares na cunha.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "adductor_longus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "No modelo, os vastos ficam mais longos no fundo. Uma revisão encontrou aumento médio de 4,94° na amplitude do joelho com a elevação do calcanhar.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "ghasemi2026_heel_elevation"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "glute_ham_raise",
+    "name": "Glute-ham raise",
+    "aliases": [
+      "glute-ham raise",
+      "flexão no GHD"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Estenda os joelhos até aproximar o tronco da horizontal. Flexione os joelhos para elevar o corpo.",
+    "how": {
+      "setup": [
+        "Prenda os pés entre os rolos e apoie a frente das coxas na almofada."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os joelhos até aproximar o tronco da horizontal.",
+          "u": 0
+        },
+        {
+          "text": "Flexione os joelhos para elevar o corpo.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. Flexionar os joelhos contra o peso do corpo carrega os isquiotibiais.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "machine_hip_thrust",
+    "name": "Elevação pélvica na máquina",
+    "aliases": [
+      "machine hip thrust",
+      "elevação de quadril na máquina"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Desça o quadril de forma controlada. Eleve a pelve contra a almofada até estender o quadril.",
+    "how": {
+      "setup": [
+        "Apoie as costas no encosto, os pés na plataforma e a almofada no quadril."
+      ],
+      "execution": [
+        {
+          "text": "Desça o quadril de forma controlada.",
+          "u": 0
+        },
+        {
+          "text": "Eleve a pelve contra a almofada até estender o quadril.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "vastus_lateralis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A alavanca transmite a resistência à pelve durante a extensão do quadril.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "reverse_hyper",
+    "name": "Hiperextensão reversa",
+    "aliases": [
+      "reverse hyperextension",
+      "extensão lombar reversa"
+    ],
+    "pattern": "dobradica",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Deixe as pernas descerem sob controle. Eleve as pernas até alinhá-las ao tronco.",
+    "how": {
+      "setup": [
+        "Deite de bruços sobre a plataforma e prenda os pés à alavanca."
+      ],
+      "execution": [
+        {
+          "text": "Deixe as pernas descerem sob controle.",
+          "u": 0
+        },
+        {
+          "text": "Eleve as pernas até alinhá-las ao tronco.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo",
+        "parts": [
+          "biceps_femoris_long"
+        ]
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. O glúteo máximo estende o quadril enquanto o tronco permanece apoiado.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "standing_leg_curl",
+    "name": "Flexora em pé",
+    "aliases": [
+      "standing leg curl",
+      "flexão de joelho em pé"
+    ],
+    "unilateral": true,
+    "pattern": "isolado",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Controle a volta até quase estender o joelho. Leve o calcanhar para trás mantendo o quadril firme.",
+    "how": {
+      "setup": [
+        "Alinhe o joelho ao eixo e encoste a parte baixa da panturrilha no rolo."
+      ],
+      "execution": [
+        {
+          "text": "Controle a volta até quase estender o joelho.",
+          "u": 0
+        },
+        {
+          "text": "Leve o calcanhar para trás mantendo o quadril firme.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gastrocnemius",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A alavanca aplica resistência à flexão de um joelho por vez.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "front_foot_elevated_split_squat",
+    "name": "Afundo com pé da frente elevado",
+    "aliases": [
+      "front-foot elevated split squat",
+      "afundo no degrau"
+    ],
+    "unilateral": true,
+    "pattern": "agachamento",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "hipotese",
+    "summary": "Desça aproximando o joelho de trás do chão. Empurre o degrau com o pé da frente para subir.",
+    "how": {
+      "setup": [
+        "Apoie o pé da frente no degrau e a ponta do pé de trás no chão."
+      ],
+      "execution": [
+        {
+          "text": "Desça aproximando o joelho de trás do chão.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o degrau com o pé da frente para subir.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gluteus_medius",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. O degrau dá espaço para descer a pelve mantendo o pé da frente apoiado.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "forward_lunge",
+    "name": "Avanço à frente",
+    "aliases": [
+      "forward lunge",
+      "passada à frente"
+    ],
+    "unilateral": true,
+    "pattern": "agachamento",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "hipotese",
+    "summary": "Dê um passo à frente e flexione os dois joelhos. Empurre o chão com o pé da frente para retornar.",
+    "how": {
+      "setup": [
+        "Comece em pé com um halter em cada mão."
+      ],
+      "execution": [
+        {
+          "text": "Dê um passo à frente e flexione os dois joelhos.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o chão com o pé da frente para retornar.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gluteus_medius",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A perna que avança freia a descida e impulsiona a volta.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "step_up",
+    "name": "Subida no banco",
+    "aliases": [
+      "step-up",
+      "subida no degrau"
+    ],
+    "unilateral": true,
+    "pattern": "agachamento",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "hipotese",
+    "summary": "Desça devagar até o pé livre chegar ao chão. Empurre o banco com a perna de cima para subir.",
+    "how": {
+      "setup": [
+        "Coloque o pé inteiro sobre um banco firme e segure os halteres ao lado do corpo."
+      ],
+      "execution": [
+        {
+          "text": "Desça devagar até o pé livre chegar ao chão.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o banco com a perna de cima para subir.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gluteus_medius",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A perna apoiada no banco estende quadril e joelho para elevar o corpo.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "step_down",
+    "name": "Descida controlada do degrau",
+    "aliases": [
+      "step-down",
+      "descida do degrau"
+    ],
+    "unilateral": true,
+    "pattern": "agachamento",
+    "equipment": [
+      "peso_corporal"
+    ],
+    "status": "hipotese",
+    "summary": "Flexione o joelho de apoio até o calcanhar livre chegar perto do chão. Estenda o joelho de apoio para retornar ao alto.",
+    "how": {
+      "setup": [
+        "Fique sobre um degrau com a perna livre junto à borda."
+      ],
+      "execution": [
+        {
+          "text": "Flexione o joelho de apoio até o calcanhar livre chegar perto do chão.",
+          "u": 0
+        },
+        {
+          "text": "Estenda o joelho de apoio para retornar ao alto.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A perna sobre o degrau controla a descida do peso corporal.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cossack_squat",
+    "name": "Agachamento cossaco",
+    "aliases": [
+      "cossack squat",
+      "agachamento lateral"
+    ],
+    "unilateral": true,
+    "pattern": "agachamento",
+    "equipment": [
+      "peso_corporal"
+    ],
+    "status": "hipotese",
+    "summary": "Desloque a pelve para um lado e flexione esse joelho mantendo a outra perna estendida. Empurre o chão para voltar ao centro.",
+    "how": {
+      "setup": [
+        "Comece em pé com os pés bem afastados."
+      ],
+      "execution": [
+        {
+          "text": "Desloque a pelve para um lado e flexione esse joelho mantendo a outra perna estendida.",
+          "u": 0
+        },
+        {
+          "text": "Empurre o chão para voltar ao centro.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "soleus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. O deslocamento lateral concentra a flexão de quadril e joelho em uma perna.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "spanish_squat",
+    "name": "Agachamento espanhol",
+    "aliases": [
+      "spanish squat",
+      "agachamento com faixa atrás dos joelhos"
+    ],
+    "pattern": "agachamento",
+    "equipment": [
+      "elastico"
+    ],
+    "status": "hipotese",
+    "summary": "Desça mantendo a faixa tensionada e os pés apoiados. Estenda os joelhos para retornar à posição em pé.",
+    "how": {
+      "setup": [
+        "Prenda uma faixa a um ponto firme à frente e passe-a por trás dos joelhos."
+      ],
+      "execution": [
+        {
+          "text": "Desça mantendo a faixa tensionada e os pés apoiados.",
+          "u": 0
+        },
+        {
+          "text": "Estenda os joelhos para retornar à posição em pé.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite perder o controle na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "rectus_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_lateralis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_medialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "vastus_intermedius",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A faixa puxa os joelhos para a frente enquanto o quadríceps estende os joelhos.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
   }
 ]

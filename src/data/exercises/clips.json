@@ -7715,5 +7715,2732 @@
       "confidence": "especulativo",
       "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
     }
+  },
+  {
+    "id": "dumbbell_rdl",
+    "mold": "hinge",
+    "params": {
+      "variant": "bilateral",
+      "implement": "dumbbell",
+      "plates": 0,
+      "loadKg": 40,
+      "hip": [
+        82,
+        0
+      ],
+      "knee": [
+        20,
+        6
+      ],
+      "tempo": {
+        "eccentric": 2.4,
+        "stretched": 0.3,
+        "concentric": 1.3,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "trap_bar_deadlift",
+    "mold": "hinge",
+    "params": {
+      "variant": "bilateral",
+      "implement": "hex",
+      "plates": 2,
+      "loadKg": 100,
+      "hip": [
+        100,
+        0
+      ],
+      "knee": [
+        75,
+        5
+      ],
+      "lumbar": [
+        8,
+        0
+      ],
+      "thorax": [
+        10,
+        0
+      ],
+      "tempo": {
+        "eccentric": 2.4,
+        "stretched": 0.3,
+        "concentric": 1.3,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "sumo_deadlift",
+    "mold": "hinge",
+    "params": {
+      "variant": "sumo",
+      "implement": "barbell",
+      "plates": 2,
+      "loadKg": 100,
+      "hip": [
+        85,
+        0
+      ],
+      "knee": [
+        65,
+        5
+      ],
+      "lumbar": [
+        8,
+        0
+      ],
+      "thorax": [
+        8,
+        0
+      ],
+      "tempo": {
+        "eccentric": 2.4,
+        "stretched": 0.3,
+        "concentric": 1.3,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "side",
+      "hold": {
+        "hip_abd": 22,
+        "hip_rot": -8
+      }
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "b_stance_rdl",
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
+    },
+    "hold": {
+      "hip_abd": 5,
+      "forearm_pro": 90,
+      "neck_flex": 5
+    },
+    "tracks": [
+      {
+        "dof": "hip_flex_l",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 82
+          },
+          {
+            "u": 1,
+            "deg": 0
+          }
+        ]
+      },
+      {
+        "dof": "knee_flex_l",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 20
+          },
+          {
+            "u": 1,
+            "deg": 6
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "hang",
+          "out": 0.12
+        },
+        "pole": [
+          -0.4,
+          0,
+          -1
+        ]
+      },
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.09,
+            0.012,
+            -0.22
+          ],
+          "pitch": 29
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "dumbbell",
+        "style": "hex"
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 2.4,
+      "stretched": 0.3,
+      "concentric": 1.3,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "single_leg_rdl",
+    "mold": "hinge",
+    "params": {
+      "variant": "unilateral",
+      "implement": "dumbbell",
+      "plates": 0,
+      "loadKg": 20,
+      "hip": [
+        75,
+        0
+      ],
+      "knee": [
+        18,
+        6
+      ],
+      "free": [
+        0,
+        0
+      ],
+      "tempo": {
+        "eccentric": 2.4,
+        "stretched": 0.3,
+        "concentric": 1.3,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "cable_leg_curl",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "knee_flex",
+      "deg": [
+        3,
+        115
+      ],
+      "implement": "cuff",
+      "pulley": [
+        0,
+        0.25,
+        0.9
+      ],
+      "hold": {
+        "hip_flex_r": -8
+      },
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.4,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "cable_glute_kickback",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "hip_flex",
+      "deg": [
+        35,
+        -22
+      ],
+      "implement": "cuff",
+      "pulley": [
+        0,
+        0.25,
+        0.9
+      ],
+      "hold": {
+        "knee_flex_r": 5
+      },
+      "handHold": [
+        -0.22,
+        1.02,
+        0.4
+      ],
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.4,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "cable_hip_abduction",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "hip_abd",
+      "deg": [
+        2,
+        38
+      ],
+      "implement": "cuff",
+      "pulley": [
+        0.45,
+        0.25,
+        0
+      ],
+      "handHold": [
+        -0.22,
+        1.02,
+        0.0
+      ],
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.4,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "cable_hip_adduction",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "hip_abd",
+      "deg": [
+        32,
+        -4
+      ],
+      "implement": "cuff",
+      "pulley": [
+        -0.45,
+        0.25,
+        0
+      ],
+      "handHold": [
+        -0.22,
+        1.02,
+        0.0
+      ],
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.4,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "cable_hip_flexion",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "hip_flex",
+      "deg": [
+        -12,
+        85
+      ],
+      "implement": "cuff",
+      "pulley": [
+        0,
+        0.25,
+        -0.9
+      ],
+      "hold": {
+        "knee_flex_r": 60
+      },
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.4,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "glute_medius_kickback",
+    "mold": "legswing",
+    "params": {
+      "support": "standing",
+      "dof": "hip_abd",
+      "deg": [
+        2,
+        35
+      ],
+      "implement": "cuff",
+      "pulley": [
+        0.35,
+        0.25,
+        0.7
+      ],
+      "hold": {
+        "hip_flex_r": -10
+      },
+      "handHold": [
+        -0.22,
+        1.02,
+        0.2
+      ],
+      "tempo": {
+        "eccentric": 2,
+        "stretched": 0.4,
+        "concentric": 1.2,
+        "shortened": 0.5,
+        "start": "shortened"
+      },
+      "view": "side"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "smith_squat",
+    "mold": "squat",
+    "params": {
+      "depthDeg": 106,
+      "ankleMaxDeg": 32,
+      "bar": [
+        0,
+        1.455,
+        -0.078
+      ],
+      "halfWidth": 0.31,
+      "pole": [
+        -0.6,
+        -1,
+        -0.2
+      ],
+      "plates": 2,
+      "loadKg": 100,
+      "tempo": {
+        "eccentric": 2.2,
+        "stretched": 0.3,
+        "concentric": 1.4,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "diagonal",
+      "smith": true
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "low_bar_squat",
+    "mold": "squat",
+    "params": {
+      "depthDeg": 102,
+      "ankleMaxDeg": 32,
+      "bar": [
+        0,
+        1.418,
+        -0.09
+      ],
+      "halfWidth": 0.35,
+      "pole": [
+        -0.85,
+        -0.55,
+        0
+      ],
+      "plates": 2,
+      "loadKg": 100,
+      "tempo": {
+        "eccentric": 2.2,
+        "stretched": 0.3,
+        "concentric": 1.4,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "diagonal"
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "single_leg_extension",
+    "support": "seated",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.775,
+        -0.035
+      ],
+      "at": [
+        0,
+        0.52,
+        0
+      ],
+      "pitch": -12
+    },
+    "hold": {
+      "hip_flex": 80,
+      "forearm_pro": 80,
+      "knee_flex_l": 92
+    },
+    "tracks": [
+      {
+        "dof": "knee_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 92
+          },
+          {
+            "u": 1,
+            "deg": 4
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.27,
+                0.6,
+                0.04
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0.85,
+      "l": 0.85
+    },
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "seat",
+        "center": [
+          0,
+          0.48,
+          0.13
+        ],
+        "size": [
+          0.42,
+          0.08,
+          0.44
+        ]
+      },
+      {
+        "kind": "block",
+        "role": "back",
+        "center": [
+          0,
+          0.86,
+          -0.2
+        ],
+        "size": [
+          0.4,
+          0.62,
+          0.08
+        ],
+        "pitch": -12
+      },
+      {
+        "kind": "pad",
+        "segment": "shank_r",
+        "point": [
+          0,
+          0.14,
+          0.04
+        ],
+        "lever": true,
+        "both": false
+      },
+      {
+        "kind": "station",
+        "id": "leg_extension"
+      }
+    ],
+    "load": {
+      "kind": "lever"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.6,
+      "start": "stretched"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "single_leg_press",
+    "support": "incline",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.9852,
+        -0.0127
+      ],
+      "at": [
+        0,
+        0.6144,
+        -0.1329
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": -57
+        },
+        {
+          "u": 1,
+          "deg": -45
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 90,
+      "neck_flex": 25,
+      "hip_flex_l": 95,
+      "knee_flex_l": 105,
+      "ankle_dorsi_l": 0
+    },
+    "tracks": [
+      {
+        "dof": "lumbar_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 12
+          },
+          {
+            "u": 1,
+            "deg": 0
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            {
+              "u": 0,
+              "p": [
+                -0.1105,
+                1.1747,
+                0.3197
+              ]
+            },
+            {
+              "u": 1,
+              "p": [
+                -0.1105,
+                1.2922,
+                0.4322
+              ]
+            }
+          ],
+          "pitch": -135
+        },
+        "pole": [
+          -0.25,
+          1,
+          0.3
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.31,
+                0.47,
+                -0.1
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0.85,
+      "l": 0.85
+    },
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "seat",
+        "center": [
+          0,
+          0.445,
+          -0.04
+        ],
+        "size": [
+          0.42,
+          0.08,
+          0.32
+        ],
+        "pitch": -15
+      },
+      {
+        "kind": "block",
+        "role": "back",
+        "center": [
+          0,
+          0.6586,
+          -0.3924
+        ],
+        "size": [
+          0.3,
+          0.8,
+          0.08
+        ],
+        "pitch": -45
+      },
+      {
+        "kind": "rail",
+        "from": [
+          0,
+          0.418,
+          0.251
+        ],
+        "to": [
+          0,
+          1.337,
+          1.17
+        ],
+        "gauge": 0.5
+      },
+      {
+        "kind": "station",
+        "id": "leg_press",
+        "params": {
+          "drop": 0.16
+        }
+      }
+    ],
+    "load": {
+      "kind": "guided",
+      "segment": "foot_r",
+      "point": [
+        -0.1,
+        0.02,
+        0.06
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "glute_bridge",
+    "support": "supine",
+    "root": {
+      "mode": "pin",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.3,
+        -0.118
+      ],
+      "at": [
+        0,
+        0.135,
+        -0.02
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": -90
+        },
+        {
+          "u": 1,
+          "deg": -105
+        }
+      ]
+    },
+    "hold": {
+      "neck_flex": 25,
+      "forearm_pro": 100,
+      "shoulder_flex": 26,
+      "shoulder_abd": 10,
+      "elbow_flex": 5
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "both",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.13,
+            0.012,
+            0.68
+          ]
+        },
+        "pole": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "equipment": [],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 1.8,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.8,
+      "start": "stretched"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "single_leg_hip_thrust",
+    "support": "supine",
+    "root": {
+      "mode": "pin",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.3,
+        -0.118
+      ],
+      "at": [
+        0,
+        0.43,
+        -0.02
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": -52
+        },
+        {
+          "u": 1,
+          "deg": -86
+        }
+      ]
+    },
+    "hold": {
+      "neck_flex": 25,
+      "forearm_pro": 100,
+      "hip_flex_l": 75,
+      "knee_flex_l": 95
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.16,
+            0.012,
+            0.95
+          ]
+        },
+        "pole": [
+          -0.2,
+          1,
+          0.3
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "attach",
+          "segment": "pelvis",
+          "point": [
+            -0.22,
+            0.96,
+            0.125
+          ]
+        },
+        "pole": [
+          -0.7,
+          -1,
+          -0.2
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "barbell",
+        "plates": 2,
+        "pad": true
+      },
+      {
+        "kind": "block",
+        "role": "bench",
+        "center": [
+          0,
+          0.21,
+          -0.17
+        ],
+        "size": [
+          1,
+          0.42,
+          0.32
+        ]
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 1.8,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.8,
+      "start": "stretched"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "glute_back_extension",
+    "support": "prone",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        0,
+        1.04,
+        0
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 140
+        },
+        {
+          "u": 1,
+          "deg": 45
+        }
+      ]
+    },
+    "hold": {
+      "shoulder_flex": 20,
+      "shoulder_abd": 10,
+      "elbow_flex": 125,
+      "forearm_pro": 80,
+      "neck_flex": 0
+    },
+    "tracks": [
+      {
+        "dof": "lumbar_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 28
+          },
+          {
+            "u": 1,
+            "deg": 16
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "both",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.105,
+            0.3195,
+            -0.5138
+          ],
+          "pitch": 45
+        },
+        "pole": [
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "bench",
+        "center": [
+          0,
+          0.79,
+          -0.08
+        ],
+        "size": [
+          0.42,
+          0.08,
+          0.26
+        ],
+        "pitch": -45
+      },
+      {
+        "kind": "block",
+        "role": "platform",
+        "center": [
+          0,
+          0.368,
+          -0.602
+        ],
+        "size": [
+          0.42,
+          0.04,
+          0.3
+        ],
+        "pitch": 45
+      },
+      {
+        "kind": "station",
+        "id": "hyper_bench"
+      }
+    ],
+    "load": {
+      "kind": "gravity",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.3,
+        0
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    }
+  },
+  {
+    "id": "heel_elevated_squat",
+    "mold": "squat",
+    "params": {
+      "depthDeg": 120,
+      "ankleMaxDeg": 36,
+      "bar": [
+        0,
+        1.3,
+        0.2
+      ],
+      "halfWidth": 0.07,
+      "pole": [
+        -0.25,
+        -1,
+        -0.5
+      ],
+      "plates": 0,
+      "loadKg": 24,
+      "implement": "dumbbell",
+      "hold": {
+        "hip_abd": 12,
+        "hip_rot": -10,
+        "forearm_pro": 20
+      },
+      "tempo": {
+        "eccentric": 2.2,
+        "stretched": 0.3,
+        "concentric": 1.4,
+        "shortened": 0.6,
+        "start": "shortened"
+      },
+      "view": "diagonal",
+      "heelWedgeDeg": 15
+    },
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "belt_squat",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            0,
+            0.61,
+            -0.18
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            0.9500000000000001,
+            -0.104
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 28
+        },
+        {
+          "u": 1,
+          "deg": 0
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 80
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "both",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.156,
+            0.172,
+            0.16
+          ],
+          "pitch": 0,
+          "yaw": 8
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.29,
+                1.22,
+                0.37
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "platform",
+        "center": [
+          0,
+          0.08,
+          0.05
+        ],
+        "size": [
+          0.8,
+          0.16,
+          0.6
+        ]
+      },
+      {
+        "kind": "station",
+        "id": "belt_squat_machine"
+      }
+    ],
+    "load": {
+      "kind": "gravity",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.86,
+        0.1
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "diagonal",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    },
+    "fingers": {
+      "r": 0.85,
+      "l": 0.85
+    }
+  },
+  {
+    "id": "glute_ham_raise",
+    "support": "kneeling",
+    "root": {
+      "mode": "pin",
+      "segment": "shank_r",
+      "point": [
+        -0.0758,
+        0.43,
+        0.02
+      ],
+      "at": [
+        -0.0758,
+        0.93,
+        0.14
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 84
+        },
+        {
+          "u": 1,
+          "deg": 0
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 70,
+      "shoulder_flex": 45,
+      "elbow_flex": 115,
+      "hip_flex": 6,
+      "ankle_dorsi": -37
+    },
+    "tracks": [
+      {
+        "dof": "knee_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 12
+          },
+          {
+            "u": 1,
+            "deg": 92
+          }
+        ]
+      }
+    ],
+    "reach": [],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "bench",
+        "center": [
+          0,
+          0.79,
+          0.26
+        ],
+        "size": [
+          0.48,
+          0.22,
+          0.34
+        ]
+      },
+      {
+        "kind": "pad",
+        "segment": "shank_r",
+        "point": [
+          0,
+          0.105,
+          -0.11
+        ],
+        "lever": false,
+        "both": false
+      },
+      {
+        "kind": "station",
+        "id": "ghd_bench"
+      }
+    ],
+    "load": {
+      "kind": "gravity",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.25,
+        0
+      ]
+    },
+    "tempo": {
+      "eccentric": 3.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.8,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "machine_hip_thrust",
+    "support": "supine",
+    "root": {
+      "mode": "pin",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.3,
+        -0.118
+      ],
+      "at": [
+        0,
+        0.43,
+        -0.02
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": -52
+        },
+        {
+          "u": 1,
+          "deg": -86
+        }
+      ]
+    },
+    "hold": {
+      "neck_flex": 25,
+      "forearm_pro": 100
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "both",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.16,
+            0.012,
+            0.95
+          ]
+        },
+        "pole": [
+          -0.2,
+          1,
+          0.3
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "attach",
+          "segment": "pelvis",
+          "point": [
+            -0.22,
+            0.96,
+            0.125
+          ]
+        },
+        "pole": [
+          -0.7,
+          -1,
+          -0.2
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "pad",
+        "segment": "pelvis",
+        "point": [
+          0,
+          0.96,
+          0.15
+        ],
+        "lever": false,
+        "both": false
+      },
+      {
+        "kind": "block",
+        "role": "bench",
+        "center": [
+          0,
+          0.21,
+          -0.17
+        ],
+        "size": [
+          0.57,
+          0.42,
+          0.32
+        ]
+      },
+      {
+        "kind": "station",
+        "id": "hip_thrust_machine"
+      }
+    ],
+    "load": {
+      "kind": "guided",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.96,
+        0.15
+      ]
+    },
+    "tempo": {
+      "eccentric": 1.8,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.8,
+      "start": "stretched"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    },
+    "fingers": {
+      "r": 0.65,
+      "l": 0.65
+    }
+  },
+  {
+    "id": "reverse_hyper",
+    "support": "prone",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        0,
+        1.18,
+        -0.26
+      ],
+      "pitch": 90
+    },
+    "hold": {
+      "knee_flex": 8,
+      "ankle_dorsi": -15,
+      "neck_flex": -8,
+      "forearm_pro": 80
+    },
+    "tracks": [
+      {
+        "dof": "hip_flex",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 78
+          },
+          {
+            "u": 1,
+            "deg": 2
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.3,
+                1.04,
+                0.38
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "bench",
+        "center": [
+          0,
+          1.03,
+          0.06
+        ],
+        "size": [
+          0.55,
+          0.13,
+          0.65
+        ]
+      },
+      {
+        "kind": "pad",
+        "segment": "shank_r",
+        "point": [
+          0,
+          0.15,
+          0.055
+        ],
+        "lever": false,
+        "both": false
+      },
+      {
+        "kind": "swing",
+        "pivot": [
+          0,
+          1.12,
+          -0.27
+        ],
+        "segment": "shank_r",
+        "point": [
+          0,
+          0.15,
+          0.055
+        ]
+      },
+      {
+        "kind": "station",
+        "id": "reverse_hyper_machine"
+      }
+    ],
+    "load": {
+      "kind": "guided",
+      "segment": "shank_r",
+      "point": [
+        0,
+        0.15,
+        0.055
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    },
+    "fingers": {
+      "r": 0.9,
+      "l": 0.9
+    }
+  },
+  {
+    "id": "standing_leg_curl",
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
+    },
+    "hold": {
+      "hip_abd_l": 2,
+      "hip_flex_r": -4,
+      "forearm_pro": 80
+    },
+    "tracks": [
+      {
+        "dof": "knee_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 5
+          },
+          {
+            "u": 1,
+            "deg": 102
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.23,
+                1.12,
+                0.36
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "pad",
+        "segment": "shank_r",
+        "point": [
+          -0.077,
+          0.145,
+          -0.075
+        ],
+        "lever": true,
+        "both": false
+      },
+      {
+        "kind": "station",
+        "id": "leg_curl_standing"
+      }
+    ],
+    "load": {
+      "kind": "lever"
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    },
+    "fingers": {
+      "r": 0.85,
+      "l": 0.85
+    }
+  },
+  {
+    "id": "front_foot_elevated_split_squat",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            0,
+            0.555,
+            -0.18
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            0.79,
+            -0.12
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 18
+        },
+        {
+          "u": 1,
+          "deg": 2
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 60
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.105,
+            0.132,
+            0.145
+          ],
+          "pitch": 0,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "leg",
+        "side": "l",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.105,
+            0.012,
+            -0.4
+          ],
+          "pitch": 43,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "hang",
+          "out": 0.05
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "step",
+        "center": [
+          0,
+          0.06,
+          0.14
+        ],
+        "size": [
+          0.42,
+          0.12,
+          0.35
+        ]
+      },
+      {
+        "kind": "dumbbell"
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "forward_lunge",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            0,
+            0.56,
+            0.09
+          ]
+        },
+        {
+          "u": 0.5,
+          "p": [
+            0,
+            0.79,
+            -0.12
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            0.873,
+            -0.37
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 17
+        },
+        {
+          "u": 1,
+          "deg": 0
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 60
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            {
+              "u": 0,
+              "p": [
+                -0.105,
+                0.012,
+                0.45
+              ]
+            },
+            {
+              "u": 0.54,
+              "p": [
+                -0.105,
+                0.09,
+                0.13
+              ]
+            },
+            {
+              "u": 1,
+              "p": [
+                -0.105,
+                0.012,
+                -0.23
+              ]
+            }
+          ],
+          "pitch": 0,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "leg",
+        "side": "l",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.105,
+            0.012,
+            -0.26
+          ],
+          "pitch": [
+            {
+              "u": 0,
+              "deg": 46
+            },
+            {
+              "u": 1,
+              "deg": 0
+            }
+          ],
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "hang",
+          "out": 0.05
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "dumbbell"
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "step_up",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            0,
+            0.7999999999999999,
+            -0.21
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            1.0399999999999998,
+            -0.06999999999999999
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 18
+        },
+        {
+          "u": 1,
+          "deg": 2
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 60
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.105,
+            0.272,
+            0.145
+          ],
+          "pitch": 0,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "leg",
+        "side": "l",
+        "target": {
+          "kind": "ball",
+          "point": [
+            {
+              "u": 0,
+              "p": [
+                -0.16,
+                0.012,
+                -0.37
+              ]
+            },
+            {
+              "u": 1,
+              "p": [
+                -0.16,
+                0.272,
+                -0.074
+              ]
+            }
+          ],
+          "pitch": [
+            {
+              "u": 0,
+              "deg": 30
+            },
+            {
+              "u": 1,
+              "deg": 0
+            }
+          ],
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "hang",
+          "out": 0.05
+        },
+        "pole": [
+          -0.3,
+          0,
+          -1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "step",
+        "center": [
+          -0.09,
+          0.13,
+          0.16
+        ],
+        "size": [
+          0.47,
+          0.26,
+          0.38
+        ]
+      },
+      {
+        "kind": "dumbbell"
+      }
+    ],
+    "load": {
+      "kind": "gravity"
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "step_down",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            0,
+            0.823,
+            -0.045
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            0.957,
+            -0.09
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 18
+        },
+        {
+          "u": 1,
+          "deg": 2
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 60
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.105,
+            0.192,
+            0.145
+          ],
+          "pitch": 0,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "leg",
+        "side": "l",
+        "target": {
+          "kind": "ball",
+          "point": [
+            {
+              "u": 0,
+              "p": [
+                -0.19,
+                0.028,
+                0.28
+              ]
+            },
+            {
+              "u": 1,
+              "p": [
+                -0.19,
+                0.174,
+                0.28
+              ]
+            }
+          ],
+          "pitch": 0,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "block",
+        "role": "step",
+        "center": [
+          -0.13,
+          0.09,
+          0.14
+        ],
+        "size": [
+          0.26,
+          0.18,
+          0.42
+        ]
+      }
+    ],
+    "load": {
+      "kind": "gravity",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.25,
+        0
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "cossack_squat",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            -0.24,
+            0.66,
+            -0.08
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            0.79,
+            -0.07
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 24
+        },
+        {
+          "u": 1,
+          "deg": 0
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 70,
+      "shoulder_flex": 45,
+      "elbow_flex": 115
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "r",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.44,
+            0.012,
+            0.16
+          ],
+          "pitch": 0,
+          "yaw": 4
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "limb": "leg",
+        "side": "l",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.44,
+            0.012,
+            0.16
+          ],
+          "pitch": 0,
+          "yaw": 4
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "equipment": [],
+    "load": {
+      "kind": "gravity",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.25,
+        0
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "front",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
+  },
+  {
+    "id": "spanish_squat",
+    "support": "standing",
+    "root": {
+      "mode": "pin",
+      "segment": "pelvis",
+      "point": [
+        0,
+        0.8814,
+        0
+      ],
+      "at": [
+        {
+          "u": 0,
+          "p": [
+            0,
+            0.565,
+            -0.3
+          ]
+        },
+        {
+          "u": 1,
+          "p": [
+            0,
+            0.873,
+            -0.02
+          ]
+        }
+      ],
+      "pitch": [
+        {
+          "u": 0,
+          "deg": 7
+        },
+        {
+          "u": 1,
+          "deg": 0
+        }
+      ]
+    },
+    "hold": {
+      "forearm_pro": 70,
+      "shoulder_flex": 45,
+      "elbow_flex": 115
+    },
+    "tracks": [],
+    "reach": [
+      {
+        "limb": "leg",
+        "side": "both",
+        "target": {
+          "kind": "ball",
+          "point": [
+            -0.134,
+            0.012,
+            0.145
+          ],
+          "pitch": 0,
+          "yaw": 0
+        },
+        "pole": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "kind": "band",
+        "anchor": [
+          -0.084,
+          0.43,
+          0.81
+        ],
+        "to": {
+          "segment": "shank_r",
+          "point": [
+            -0.084,
+            0.423,
+            -0.045
+          ]
+        }
+      },
+      {
+        "kind": "band",
+        "anchor": [
+          0.084,
+          0.43,
+          0.81
+        ],
+        "to": {
+          "segment": "shank_l",
+          "point": [
+            0.084,
+            0.423,
+            -0.045
+          ]
+        }
+      },
+      {
+        "kind": "station",
+        "id": "power_rack",
+        "at": [
+          0,
+          0,
+          0.59
+        ]
+      }
+    ],
+    "load": {
+      "kind": "gravity",
+      "segment": "trunk",
+      "point": [
+        0,
+        1.25,
+        0
+      ]
+    },
+    "tempo": {
+      "eccentric": 2.2,
+      "stretched": 0.3,
+      "concentric": 1.4,
+      "shortened": 0.6,
+      "start": "shortened"
+    },
+    "view": "side",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_authored"
+        }
+      ],
+      "confidence": "especulativo",
+      "note": "Pose e trajetória autorais no modelo."
+    }
   }
 ]

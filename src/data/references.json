@@ -358,5 +358,13 @@
     "doi": "10.1519/JSC.0000000000003573",
     "verified": true,
     "note": "Resumo conferido (PubMed 32168178). 21 homens treinados, 10 semanas: ambos melhoraram força e espessura muscular; corpo inteiro ganhou mais num teste isocinético, divisão ganhou mais espessura do vasto lateral (p = 0,037)."
+  },
+  {
+    "id": "ghasemi2026_heel_elevation",
+    "citation": "Ghasemi M, Emami M, Yaghoubi UM. Heel elevation increases ankle and knee range of motion during squatting in healthy adults: a systematic review with meta-analysis. Sports Biomechanics. 2026;25(7):1022–1038.",
+    "doi": "10.1080/14763141.2026.2619893",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41612762/",
+    "verified": true,
+    "note": "Resumo conferido. Em 14 estudos (177 participantes), a elevação do calcanhar aumentou a amplitude média do joelho em 4,94° e a do tornozelo em 4,33°. O desfecho foi amplitude de movimento."
   }
 ]

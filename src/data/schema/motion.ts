@@ -39,7 +39,7 @@ export type Support = z.infer<typeof Support>;
  */
 export const RootSpec = z.discriminatedUnion('mode', [
   /** `foot: 'l'`: só o pé esquerdo ancora; a perna direita fica livre (FK pelas trilhas `*_r`). */
-  z.object({ mode: z.literal('plant'), foot: z.enum(['both', 'l']).optional() }),
+  z.object({ mode: z.literal('plant'), foot: z.enum(['both', 'l']).optional(), heelWedgeDeg: z.number().min(0).max(30).optional() }),
   z.object({
     mode: z.literal('pin'),
     segment: z.string(),
@@ -121,6 +121,11 @@ export const StationId = z.enum([
   'chest_press',
   'shoulder_press',
   'smith_machine',
+  'belt_squat_machine',
+  'ghd_bench',
+  'hip_thrust_machine',
+  'reverse_hyper_machine',
+  'leg_curl_standing',
 ]);
 export type StationId = z.infer<typeof StationId>;
 
