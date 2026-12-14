@@ -10,6 +10,12 @@ import { EquipmentView } from './equipment';
 import { GEAR_LIMIT, gearHits } from './gearContacts';
 
 const GEAR_ENFORCED = new Set<string>([
+  'smith_bench_press', 'smith_incline_press', 'machine_incline_press', 'deficit_push_up', 'seated_cable_fly',
+  'high_to_low_cable_fly', 'dumbbell_fly', 'cable_press_around', 'neutral_grip_pulldown', 'wide_grip_pulldown',
+  'neutral_grip_pull_up', 'wide_grip_cable_row', 'single_arm_cable_row', 't_bar_row', 'meadows_row',
+  'pendlay_row', 'seal_row', 'inverted_row', 'machine_high_row', 'kelso_shrug',
+  'rear_delt_row', 'cable_lateral_raise', 'machine_lateral_raise', 'lean_away_lateral_raise', 'cable_y_raise',
+  'reverse_cable_fly', 'arnold_press', 'landmine_press', 'cable_upright_row', 'cable_internal_rotation',
   'squat', 'front_squat', 'goblet_squat', 'deadlift', 'romanian_deadlift', 'bench_press', 'lat_pulldown', 'barbell_row', 'seated_cable_row',
   'barbell_curl', 'hack_squat', 'pendulum_squat', 'leg_press', 'bulgarian_split_squat', 'reverse_lunge', 'sissy_squat', 'reverse_nordic',
   'leg_extension', 'reclined_leg_extension', 'standing_calf_raise', 'seated_calf_raise', 'leg_press_calf_raise', 'tibialis_raise',
@@ -30,7 +36,14 @@ const GEAR_EXCEPTIONS: Record<string, string> = {
 const SHOULDER_PAD = [/^trunk×pad\d$/, 'ombreira no trapézio: o domo da cápsula do tronco acusa ~5 cm a mais que a pele (`foco=ombro`)'] as const;
 const LEG_PRESS_SEAT = [/^pelvis×block0$/, 'glúteo no assento: com o quadril fletido a cápsula da pelve passa da pele (`foco=quadril`)'] as const;
 const PREACHER = [/^((forearm_[rl]|trunk)×block0|(thigh_[rl]|pelvis)×block1)$/, 'peito no alto do estofado e pelve no assento (apoios do exercício): as cápsulas acusam até 4 cm a mais que a pele (`foco=ombro`)'] as const;
+const SMITH_GUIDE = [/^barbell0×smith_machine$/, 'a barra e o carro se encaixam nas guias'] as const;
+const LANDMINE_PIVOT = [/^barbell0×landmine_base$/, 'a extremidade da barra encaixa no pivô'] as const;
 const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
+  smith_bench_press: SMITH_GUIDE,
+  smith_incline_press: SMITH_GUIDE,
+  inverted_row: SMITH_GUIDE,
+  meadows_row: LANDMINE_PIVOT,
+  landmine_press: LANDMINE_PIVOT,
   preacher_curl: PREACHER,
   hack_squat: SHOULDER_PAD,
   pendulum_squat: SHOULDER_PAD,

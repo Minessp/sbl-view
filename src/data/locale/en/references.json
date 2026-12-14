@@ -146,5 +146,35 @@
  },
   "ghasemi2026_heel_elevation": {
     "note": "Abstract checked. Across 14 studies (177 participants), heel elevation increased average knee range of motion by 4.94° and ankle range by 4.33°. The outcome was range of motion."
+  },
+  "larsen2025_cable_lateral_raise": {
+    "note": "Abstract checked: 24 trained participants, eight weeks, within-participant design with matched ranges of motion. Thickness increased by 3.3% to 4.6%, with no clear advantage for either implement."
+  },
+  "dark2007_shoulder_rotation": {
+    "note": "Abstract checked: pulley internal and external rotations at low, medium, and high intensity. Activity of the muscles capable of producing rotational torque rose with resistance in the concentric and eccentric phases."
+  },
+  "marcosfrutos2025_smith": {
+    "note": "Abstract checked. 37 sports science students trained for 8 weeks. Pectoralis major cross-sectional area gains were comparable between free weights and the Smith machine."
+  },
+  "solstad2020_fly": {
+    "note": "Abstract checked. In 17 trained men at 6RM loads, the bench press produced higher pectoralis major, anterior deltoid and triceps EMG across the repetition. The study measured acute activation."
+  },
+  "buonsenso2025_pulldown_grip": {
+    "note": "Abstract checked. In 40 trained men, seven pulldown variants, including neutral grips, did not differ significantly in latissimus dorsi EMG over the full repetition."
+  },
+  "andersen2014_pulldown_width": {
+    "note": "Abstract checked. In 15 men, latissimus dorsi EMG over the full repetition was similar across three overhand grip widths. Mean six-repetition loads were 77.3 kg for the wide grip and 80.0 kg for the medium grip."
+  },
+  "dickie2017_pullup_grip": {
+    "note": "Abstract checked. In 19 trained men, the neutral grip produced a lower peak middle-trapezius EMG than the overhand grip (37.1% versus 60.1% of maximum voluntary isometric contraction)."
+  },
+  "padovan2026_row_width": {
+    "note": "Abstract checked. In 14 trained men, the wide grip produced greater middle trapezius EMG during the concentric (effect size 1.24) and eccentric (1.44) phases than the narrow grip."
+  },
+  "fenwick2009_rows": {
+    "note": "Abstract checked. In seven men, the inverted row produced lower estimated lumbar loading than the bent-over row or standing one-arm cable row."
+  },
+  "fischer2025_prone_row": {
+    "note": "Abstract checked. In 16 trained men, the upper half showed greater mean latissimus dorsi EMG than the lower half or full range, with effect-size magnitudes of 0.59 and 0.58."
   }
 }

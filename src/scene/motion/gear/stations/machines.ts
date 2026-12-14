@@ -724,6 +724,148 @@ export const chestPress: StationBuilder = ({ frames, kit }, params) => {
   };
 };
 
+export const tbarRow: StationBuilder = ({ frames, kit }, params) => {
+  const g = new Group();
+  const chest = blocks(frames).find((e) => e.role === 'back' || e.role === 'bench');
+  if (!chest) return { group: g };
+  const [x, y, z] = chest.center;
+  const upright = chest.size[1] > chest.size[2];
+  const under = upright ? toWorld(chest, [0, 0, -chest.size[2] / 2 - 0.04]) : [x, y - chest.size[1] / 2 - 0.03, z] as Vec3;
+  const pivot: Vec3 = [x, params.pivotY ?? 0.15, params.pivotZ ?? z - 0.92];
+  const support: Vec3 = [under[0], F, under[2] - 0.22];
+  kit.beam(g, under, support, 0.08);
+  kit.beam(g, support, [x, F, pivot[2]], 0.08);
+  tLeg(kit, g, x, pivot[2], pivot[1], 0.35);
+  cross_(kit, g, x, support[2], 0.28);
+  hub(kit, g, pivot, X);
+  const lever = mover(kit, g, 0.07);
+  const crossbar = mover(kit, g, 0.04);
+  const grips = SIDES.map(() => handle(kit, g));
+  const links = SIDES.map(() => mover(kit, g, 0.03));
+  const plate = horn(kit, g);
+  return {
+    group: g,
+    update(f) {
+      const m = lerp(f.grips.r, f.grips.l, 0.5);
+      const end: Vec3 = [m[0], m[1] - 0.08, m[2] + 0.13];
+      lever(pivot, end);
+      crossbar([f.grips.r[0], end[1], end[2]], [f.grips.l[0], end[1], end[2]]);
+      SIDES.forEach((s, i) => {
+        const ends = grips[i]?.(f.grips[s], handAxis(f, s));
+        if (ends) links[i]?.(mount(ends, s), [f.grips[s][0], end[1], end[2]]);
+      });
+      plate(end, [0, 1, 0]);
+    },
+  };
+};
+
+export const highRow: StationBuilder = ({ frames, kit }, params) => {
+  const g = new Group();
+  const first = frames[0];
+  const all = blocks(frames);
+  const seat = all.find((e) => e.role === 'seat');
+  const back = all.find((e) => e.role === 'back');
+  if (!first || !seat) return { group: g };
+  const base = chair(kit, g, seat, back);
+  const pY = params.pivotY ?? first.grips.r[1] + 0.28;
+  const pZ = params.pivotZ ?? first.grips.r[2] + 0.23;
+  const half = Math.abs(first.grips.r[0]) + 0.17;
+  kit.beam(g, [-half, F, pZ], [half, F, pZ], 0.07);
+  kit.beam(g, [base.x, F, base.front], [base.x, F, pZ], 0.08);
+  kit.beam(g, [-half, pY + 0.07, pZ], [half, pY + 0.07, pZ], 0.07);
+  const levers = SIDES.map((s) => {
+    const p: Vec3 = [sx(s) * half, pY, pZ];
+    tLeg(kit, g, p[0], pZ, pY + 0.07, 0.1);
+    hub(kit, g, p, X);
+    const arm = mover(kit, g, 0.055);
+    const link = mover(kit, g, 0.032);
+    const grip = handle(kit, g);
+    const plate = horn(kit, g);
+    return (f: MotionFrame) => {
+      const m = mount(grip(f.grips[s], handAxis(f, s)), s);
+      const end: Vec3 = [p[0], m[1], m[2]];
+      arm(p, end);
+      link(end, m);
+      plate(lerp(p, end, 0.65), [sx(s), 0, 0]);
+    };
+  });
+  return { group: g, update: (f) => levers.forEach((lever) => lever(f)) };
+};
+
+export const lateralRaiseMachine: StationBuilder = ({ frames, kit }) => {
+  const g = new Group();
+  const first = frames[0];
+  const seat = blocks(frames).find((e) => e.role === 'seat');
+  if (!first || !seat) return { group: g };
+  const base = chair(kit, g, seat);
+  const pZ = seat.center[2] - 0.35;
+  const stack = stackAt(kit, g, [base.x, 0, pZ - 0.28], Math.PI, 1.42);
+  kit.beam(g, [base.x, F, base.rear], [base.x, F, pZ - 0.28], 0.07);
+  const pad = find(first, 'pad');
+  const levers = SIDES.map((s, i) => {
+    const sh = joint(first, `upperarm_${s}`);
+    const p: Vec3 = [sh[0], sh[1], pZ];
+    tLeg(kit, g, p[0], pZ, p[1], 0.11);
+    hub(kit, g, p, [0, 0, 1]);
+    const arm = mover(kit, g, 0.044);
+    const axle = mover(kit, g, 0.026, 'chrome');
+    const grip = pad ? undefined : handle(kit, g);
+    return (f: MotionFrame) => {
+      const c = find(f, 'pad')?.centers[i];
+      const ends = grip?.(f.grips[s], handAxis(f, s));
+      const m = c ? add(c, [sx(s) * 0.09, 0, 0]) : ends && mount(ends, s);
+      if (!m) return 0;
+      const end: Vec3 = [m[0], m[1], pZ];
+      arm(p, end);
+      axle(end, m);
+      const initial = pad?.centers[i] ?? first.grips[s];
+      return Math.abs((c ?? f.grips[s])[1] - initial[1]);
+    };
+  });
+  return {
+    group: g,
+    update(f) {
+      const lift = Math.max(...levers.map((lever) => lever(f)));
+      stack.set(lift * 0.55, [base.x, 1.48, pZ]);
+    },
+  };
+};
+
+export const landmineBase: StationBuilder = ({ frames, kit }) => {
+  const g = new Group();
+  const p = find(frames[0], 'barbell')?.pivot;
+  if (!p) return { group: g };
+  const [x, y, z] = p;
+  const plate = kit.mesh(kit.geo(padGeometry(0.31, 0.035, 0.27, 0.012)), kit.mat('iron'), g);
+  plate.position.set(x, 0.0175, z);
+  kit.beam(g, [x, 0.035, z], p, 0.065);
+  hub(kit, g, p, X, 0.037, 0.11);
+  for (const dx of [-0.125, 0.125]) for (const dz of [-0.1, 0.1]) {
+    orient(kit.mesh(kit.geo(rod(0.01, 0.012, 6)), kit.mat('steel'), g), [x + dx, 0.038, z + dz], [0, 1, 0]);
+  }
+  kit.mesh(kit.geo(ball(0.035)), kit.mat('chrome'), g).position.set(x, y, z);
+  return { group: g };
+};
+
+export const neutralPullup: StationBuilder = ({ frames, kit }) => {
+  const g = new Group();
+  const first = frames[0];
+  if (!first) return { group: g };
+  const y = first.grips.r[1];
+  const z = first.grips.r[2] + 0.24;
+  const width = Math.abs(first.grips.r[0]) + 0.45;
+  kit.beam(g, [-width, y, z], [width, y, z], 0.065);
+  for (const s of SIDES) {
+    const [x, h, depth] = first.grips[s];
+    const post = sx(s) * width;
+    kit.rod(g, [x, h, z], [x, h, depth - 0.12], 0.016);
+    kit.beam(g, [post, F, z], [post, y + 0.05, z], 0.075);
+    kit.beam(g, [post, F, z - 0.54], [post, F, z + 0.44], 0.055);
+    for (const dz of [-0.5, 0.4]) kit.beam(g, [post, y * 0.5, z], [post, F, z + dz], 0.044);
+  }
+  return { group: g };
+};
+
 export const shoulderPress: StationBuilder = ({ frames, kit }, params) => {
   const g = new Group();
   const f0 = frames[0];

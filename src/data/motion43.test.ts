@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MotionClip } from '@/data/schema/motion';
 import { compileClip, evaluateClip } from '@/engine/motion/evaluate';
-import { distance, rotate } from '@/engine/math/vec';
+import { cross, distance, length, rotate, sub } from '@/engine/math/vec';
 import { proofEntries } from '@/features/dev/proof';
 import { expandEntry, motionMasses, motionSkeleton } from '@/features/library/motion';
 
@@ -44,5 +44,17 @@ describe('apoio da Fase 43', () => {
     const f = evaluateClip(cuff, 0.5);
     const shank = f.pose.world.get('shank_r')?.position ?? [0, 0, 0];
     expect(distance(f.load?.point ?? [9, 9, 9], shank)).toBeLessThan(0.5);
+  });
+
+  it('barra com pivô passa pela pegada do único braço ativo', () => {
+    const { clip } = proof('proof_landmine_row');
+    const reach = clip.reach.map((r) => r.limb === 'arm' ? { ...r, side: 'r' as const } : r);
+    const c = compileClip({ ...clip, reach }, motionSkeleton, motionMasses);
+    for (const u of [0, 0.5, 1]) {
+      const f = evaluateClip(c, u);
+      const bar = f.equipment.find((e) => e.kind === 'barbell');
+      if (!bar?.pivot) throw new Error('barra sem pivô');
+      expect(length(cross(bar.axis, sub(f.grips.r, bar.pivot)))).toBeLessThan(0.001);
+    }
   });
 });

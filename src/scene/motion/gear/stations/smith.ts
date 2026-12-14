@@ -1,6 +1,6 @@
 /**
  * Smith: duas colunas guia inclinadas 7° que a barra acompanha, contrapeso no topo, batentes e pés. A barra do clipe dita
- * a posição (colunas passam pelas pontas da barra no ponto médio da repetição).
+ * a posição (colunas passam pelas pontas da barra no início da repetição).
  */
 import { Group } from 'three';
 import type { Vec3 } from '@/engine/math/vec';
@@ -15,15 +15,14 @@ export const smithMachine: StationBuilder = ({ frames, kit }, params) => {
   const g = new Group();
   const bars = barsOf(frames);
   const ys = bars.map((b) => b.center[1]);
-  const mid = ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 1.2;
   const lowest = ys.length ? Math.min(...ys) : 0.9;
   const first = bars[0];
   const x0 = first?.center[0] ?? 0;
   const z0 = first?.center[2] ?? 0;
   const X = params.width ?? 0.72;
   const H = params.height ?? 2.25;
-  // z do eixo da coluna na altura y: passa pela barra em `mid` e cai para trás com a altura.
-  const zAt = (y: number) => z0 - (y - mid) * TILT;
+  const y0 = first?.center[1] ?? 1.2;
+  const zAt = (y: number) => z0 - (y - y0) * TILT;
   for (const s of [-1, 1]) {
     const x = x0 + s * X;
     const a: Vec3 = [x, 0.05, zAt(0.05)];

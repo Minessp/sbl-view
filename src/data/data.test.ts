@@ -276,6 +276,9 @@ describe('clipes de movimento', () => {
   // u = 0 é a ponta alongada dos alvos e u = 1 a encurtada. O comprimento sai do caminho do Atlas; onde o caminho
   // pela linha central falha (limites conhecidos), o exercício fica na lista com o motivo.
   const LENGTH_EXCEPTIONS: Record<string, string> = {
+    smith_incline_press: 'caminho clavicular acima de 50° de flexão, como no supino inclinado com barra',
+    arnold_press: 'linha central do deltoide em elevação alta do braço',
+    landmine_press: 'a parte anterior encurta, mas a curva agrega todas as partes do deltoide',
     overhead_press: 'deltoide acima de 80° de elevação: a linha central cruza o eixo',
     seated_dumbbell_press: 'deltoide acima de 80° de elevação',
     machine_shoulder_press: 'deltoide acima de 80° de elevação',
@@ -304,6 +307,12 @@ describe('clipes de movimento', () => {
   // Atravessamento (corpo × peças, chão, barra; mãos × coxas e tronco) em 9 amostras por clipe. Por ora só RELATA: a
   // lista é o trabalho das auditorias de execução; cada lote passa a falhar de verdade ao fechar (`COLLISION_ENFORCED`).
   const COLLISION_ENFORCED = new Set<string>([
+    'smith_bench_press', 'smith_incline_press', 'machine_incline_press', 'deficit_push_up', 'seated_cable_fly',
+    'high_to_low_cable_fly', 'dumbbell_fly', 'cable_press_around', 'neutral_grip_pulldown', 'wide_grip_pulldown',
+    'neutral_grip_pull_up', 'wide_grip_cable_row', 'single_arm_cable_row', 't_bar_row', 'meadows_row',
+    'pendlay_row', 'seal_row', 'inverted_row', 'machine_high_row', 'kelso_shrug',
+    'rear_delt_row', 'cable_lateral_raise', 'machine_lateral_raise', 'lean_away_lateral_raise', 'cable_y_raise',
+    'reverse_cable_fly', 'arnold_press', 'landmine_press', 'cable_upright_row', 'cable_internal_rotation',
     // Barra e halteres.
     'squat', 'front_squat', 'romanian_deadlift', 'hip_thrust', 'stiff_leg_deadlift', 'deadlift', 'preacher_curl',
     'barbell_curl', 'spider_curl', 'reverse_curl', 'skull_crusher', 'wrist_curl', 'reverse_wrist_curl', 'bench_press',

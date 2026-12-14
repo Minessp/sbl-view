@@ -4331,5 +4331,2050 @@
       ],
       "confidence": "especulativo"
     }
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Elevação lateral na polia",
+    "aliases": [
+      "Elevação lateral no cabo",
+      "Low-cable lateral raise"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "unilateral": true,
+    "status": "consolidado",
+    "summary": "A linha do cabo cria resistência desde o começo da elevação. Em oito semanas com amplitude igualada, o deltoide lateral aumentou entre 3,3% e 4,6% com cabo ou halter, sem vantagem clara.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_lat"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_sup"
+        ]
+      },
+      {
+        "muscle": "supraspinatus",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Deixe a roldana baixa do lado oposto e passe o cabo pela frente das coxas."
+      ],
+      "execution": [
+        {
+          "text": "Comece com a mão junto à coxa, com o cotovelo levemente dobrado.",
+          "u": 0
+        },
+        {
+          "text": "Eleve o braço para o lado, um pouco à frente do tronco.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Mantenha o tronco parado enquanto abaixa o braço."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A tração lateral já cria momento no início, com o deltoide lateral alongado.",
+      "source": [
+        {
+          "refId": "larsen2025_cable_lateral_raise"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "machine_lateral_raise",
+    "name": "Elevação lateral na máquina",
+    "aliases": [
+      "Elevação lateral sentada na máquina",
+      "Seated lateral raise machine"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Comece com os braços baixos, na altura das almofadas. Empurre as almofadas para cima e para os lados com os braços.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_lat"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_sup"
+        ]
+      },
+      {
+        "muscle": "supraspinatus",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Regule o assento para encaixar os braços nas almofadas com os cotovelos dobrados."
+      ],
+      "execution": [
+        {
+          "text": "Comece com os braços baixos, na altura das almofadas.",
+          "u": 0
+        },
+        {
+          "text": "Empurre as almofadas para cima e para os lados com os braços.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Mantenha os quadris firmes no assento."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Hipótese mecânica. A almofada aplica a força diretamente no braço. A distribuição entre as fases depende da alavanca da máquina.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "lean_away_lateral_raise",
+    "name": "Elevação lateral inclinado",
+    "aliases": [
+      "Elevação lateral com tronco inclinado de lado",
+      "Leaning dumbbell lateral raise"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres"
+    ],
+    "unilateral": true,
+    "status": "hipotese",
+    "summary": "Deixe o halter descer ao lado da coxa, com o cotovelo levemente dobrado. Eleve o braço de lado com a inclinação do tronco fixa.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_lat"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_sup"
+        ]
+      },
+      {
+        "muscle": "supraspinatus",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Segure um apoio fixo com a mão livre e incline o corpo para longe dele."
+      ],
+      "execution": [
+        {
+          "text": "Deixe o halter descer ao lado da coxa, com o cotovelo levemente dobrado.",
+          "u": 0
+        },
+        {
+          "text": "Eleve o braço de lado com a inclinação do tronco fixa.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Mantenha o punho neutro e evite balançar para subir."
+      ]
+    },
+    "length": {
+      "emphasis": "encurtado",
+      "text": "Hipótese mecânica. A gravidade puxa o halter para baixo. A inclinação do tronco muda o ângulo do ombro em que a distância horizontal à carga é maior.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_y_raise",
+    "name": "Elevação em Y na polia",
+    "aliases": [
+      "Elevação em Y no cabo",
+      "Standing cable Y raise"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "hipotese",
+    "summary": "Comece com as mãos à frente das coxas e os cotovelos quase estendidos. Eleve os braços para cima e para fora, desenhando um Y.",
+    "targets": [
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_inf"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant",
+          "deltoid_lat"
+        ]
+      },
+      {
+        "muscle": "serratus_anterior",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Pegue dois pegadores nas roldanas baixas e recue até tensionar os cabos."
+      ],
+      "execution": [
+        {
+          "text": "Comece com as mãos à frente das coxas e os cotovelos quase estendidos.",
+          "u": 0
+        },
+        {
+          "text": "Eleve os braços para cima e para fora, desenhando um Y.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Mantenha as costelas baixas enquanto as escápulas giram para cima."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Hipótese mecânica. Os cabos puxam as mãos para baixo e para a frente. A escápula gira para cima à medida que o braço sobe.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "reverse_cable_fly",
+    "name": "Crucifixo inverso na polia",
+    "aliases": [
+      "Crucifixo inverso no cabo",
+      "Cable rear-delt fly"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "hipotese",
+    "summary": "Comece com as mãos à frente e os cotovelos levemente dobrados. Abra os braços para os lados sem mudar muito a flexão dos cotovelos.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "infraspinatus",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Fique de frente para as polias e segure cada pegador com a mão oposta."
+      ],
+      "execution": [
+        {
+          "text": "Comece com as mãos à frente e os cotovelos levemente dobrados.",
+          "u": 0
+        },
+        {
+          "text": "Abra os braços para os lados sem mudar muito a flexão dos cotovelos.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Mantenha as mãos na altura dos ombros e evite puxar com os cotovelos como numa remada."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Hipótese mecânica. Os cabos puxam os braços à frente. O deltoide posterior está mais comprido quando as mãos estão à frente do tronco.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "arnold_press",
+    "name": "Desenvolvimento Arnold",
+    "aliases": [
+      "Desenvolvimento Arnold com halteres",
+      "Seated Arnold dumbbell press"
+    ],
+    "pattern": "empurrar_vertical",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "hipotese",
+    "summary": "Comece com os halteres à frente dos ombros e as palmas voltadas para você. Empurre os halteres para cima enquanto abre os cotovelos e gira as palmas para a frente.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_ant",
+          "deltoid_lat"
+        ]
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_sup"
+        ]
+      },
+      {
+        "muscle": "serratus_anterior",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Sente-se com as costas no encosto e os pés no chão."
+      ],
+      "execution": [
+        {
+          "text": "Comece com os halteres à frente dos ombros e as palmas voltadas para você.",
+          "u": 0
+        },
+        {
+          "text": "Empurre os halteres para cima enquanto abre os cotovelos e gira as palmas para a frente.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite ganhar altura arqueando a lombar."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Hipótese mecânica. Os halteres carregam a elevação e a extensão do cotovelo. A posição inicial traz os cotovelos à frente do tronco.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "landmine_press",
+    "name": "Desenvolvimento landmine",
+    "aliases": [
+      "Desenvolvimento unilateral com barra ancorada",
+      "Single-arm landmine press"
+    ],
+    "pattern": "empurrar_vertical",
+    "equipment": [
+      "barra",
+      "landmine"
+    ],
+    "unilateral": true,
+    "status": "hipotese",
+    "summary": "Comece com a ponta da barra junto ao ombro e o cotovelo dobrado. Empurre a ponta da barra para cima e para a frente seguindo o arco do pivô.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_ant"
+        ]
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "serratus_anterior",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_sup",
+          "trapezius_inf"
+        ]
+      }
+    ],
+    "how": {
+      "setup": [
+        "Fique de frente para o pivô e segure a extremidade livre da barra com uma mão."
+      ],
+      "execution": [
+        {
+          "text": "Comece com a ponta da barra junto ao ombro e o cotovelo dobrado.",
+          "u": 0
+        },
+        {
+          "text": "Empurre a ponta da barra para cima e para a frente seguindo o arco do pivô.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite girar o tronco para completar a repetição."
+      ]
+    },
+    "length": {
+      "emphasis": "alongado",
+      "text": "Hipótese mecânica. A barra fica mais horizontal no início, quando o peso tem um braço de momento maior em relação ao pivô.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_upright_row",
+    "name": "Remada alta na polia",
+    "aliases": [
+      "Remada vertical no cabo",
+      "Low-pulley upright row"
+    ],
+    "pattern": "puxar_vertical",
+    "equipment": [
+      "polia"
+    ],
+    "status": "hipotese",
+    "summary": "Comece com a barra à frente das coxas. Eleve os cotovelos para os lados e leve a barra em direção ao peito.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_lat"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_sup"
+        ]
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Prenda uma barra curta na roldana baixa e segure-a com as mãos afastadas."
+      ],
+      "execution": [
+        {
+          "text": "Comece com a barra à frente das coxas.",
+          "u": 0
+        },
+        {
+          "text": "Eleve os cotovelos para os lados e leve a barra em direção ao peito.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite puxar a barra para cima com um balanço do tronco."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Hipótese mecânica. A polia baixa puxa a barra para baixo e à frente, oferecendo resistência à subida dos braços.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_internal_rotation",
+    "name": "Rotação interna na polia",
+    "aliases": [
+      "Rotação medial do ombro no cabo",
+      "Cable shoulder internal rotation"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "unilateral": true,
+    "status": "consolidado",
+    "summary": "Posicione o cotovelo junto ao corpo e deixe o antebraço apontar para fora. Gire o antebraço para dentro mantendo o braço junto às costelas.",
+    "targets": [
+      {
+        "muscle": "subscapularis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "pectoralis_major",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "teres_major",
+        "role": "sinergista"
+      }
+    ],
+    "how": {
+      "setup": [
+        "Fique de lado para a polia com a roldana na altura do cotovelo do braço mais próximo."
+      ],
+      "execution": [
+        {
+          "text": "Posicione o cotovelo junto ao corpo e deixe o antebraço apontar para fora.",
+          "u": 0
+        },
+        {
+          "text": "Gire o antebraço para dentro mantendo o braço junto às costelas.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Mantenha o cotovelo parado e o tronco de lado para a polia."
+      ]
+    },
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O cabo oferece resistência à rotação interna. Em um estudo com polia, a atividade dos rotadores aumentou com a resistência em três intensidades testadas.",
+      "source": [
+        {
+          "refId": "dark2007_shoulder_rotation"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "smith_bench_press",
+    "name": "Supino no Smith",
+    "aliases": [
+      "supino reto no smith",
+      "supino guiado"
+    ],
+    "pattern": "empurrar_horizontal",
+    "equipment": [
+      "smith",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Deitado no banco reto, empurre a barra guiada. O trilho fixa o caminho da barra durante a repetição.",
+    "how": {
+      "setup": [
+        "Centre o banco no aparelho e regule os batentes.",
+        "Apoie os pés e pegue a barra com as duas mãos à mesma distância do centro."
+      ],
+      "execution": [
+        {
+          "text": "Comece com a barra perto do meio do peito.",
+          "u": 0
+        },
+        {
+          "text": "Empurre a barra acompanhando o trilho.",
+          "u": 0.5
+        },
+        {
+          "text": "Estenda os braços sem levantar os ombros do banco.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Deixar o banco fora do centro.",
+        "Baixar a barra em direção ao pescoço."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O modelo mostra o peitoral mais longo embaixo. Em um estudo de 8 semanas com 37 participantes, o ganho de área do peitoral foi comparável entre o treino no Smith e com barra livre.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "marcosfrutos2025_smith"
+        }
+      ],
+      "confidence": "provavel"
+    }
+  },
+  {
+    "id": "smith_incline_press",
+    "name": "Supino inclinado no Smith",
+    "aliases": [
+      "supino inclinado guiado",
+      "inclinado na barra guiada"
+    ],
+    "pattern": "empurrar_horizontal",
+    "equipment": [
+      "smith",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Empurre a barra guiada com o tronco no encosto inclinado. Posicione o banco para a barra descer até a parte alta do peito.",
+    "how": {
+      "setup": [
+        "Centre o banco inclinado sob a barra e ajuste os batentes.",
+        "Apoie os pés, o quadril e as costas antes de destravar a barra."
+      ],
+      "execution": [
+        {
+          "text": "Comece com a barra perto da parte alta do peito.",
+          "u": 0
+        },
+        {
+          "text": "Empurre pelo trilho, mantendo os antebraços sob a barra.",
+          "u": 0.5
+        },
+        {
+          "text": "Estenda os braços e retorne pelo mesmo caminho.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Colocar o banco onde a barra desce sobre o pescoço.",
+        "Levantar o quadril durante a subida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo",
+        "parts": [
+          "pectoralis_major_clav",
+          "pectoralis_major_stern"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_ant"
+        ]
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Em 8 semanas, o supino inclinado no Smith a 44° aumentou a espessura no segundo espaço intercostal em média 0,62 cm a mais que o reto. A diferença apareceu em um dos três pontos medidos. O caminho do peitoral clavicular no modelo perde precisão com o braço elevado.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "chaves2020_incline"
+        }
+      ],
+      "confidence": "provavel",
+      "note": "Diferença média de 0,62 cm (IC 95%: 0,23–1,0 cm). Participantes eram homens jovens sem treinamento prévio."
+    }
+  },
+  {
+    "id": "machine_incline_press",
+    "name": "Supino inclinado na máquina",
+    "aliases": [
+      "supino inclinado máquina",
+      "supino articulado inclinado"
+    ],
+    "pattern": "empurrar_horizontal",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "consolidado",
+    "summary": "Sentado com o dorso no encosto inclinado, empurre os pegadores para cima e à frente. As alavancas guiam a trajetória.",
+    "how": {
+      "setup": [
+        "Regule o assento para alinhar os pegadores com a parte alta do peito.",
+        "Apoie os pés e mantenha as costas no encosto."
+      ],
+      "execution": [
+        {
+          "text": "Comece com os pegadores perto do peito.",
+          "u": 0
+        },
+        {
+          "text": "Empurre os pegadores para cima e à frente.",
+          "u": 0.5
+        },
+        {
+          "text": "Estenda os braços e volte sem deixar a pilha bater.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Pôr o assento tão baixo que os pegadores começam na altura do rosto.",
+        "Tirar as costas do encosto no fim."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo",
+        "parts": [
+          "pectoralis_major_clav",
+          "pectoralis_major_stern"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_ant"
+        ]
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O modelo mostra o peitoral mais longo no início. Pela geometria da máquina ilustrada, a resistência acompanha o arco dos pegadores durante a subida. A curva varia com o aparelho.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "deficit_push_up",
+    "name": "Flexão com déficit",
+    "aliases": [
+      "flexão profunda",
+      "flexão com mãos elevadas"
+    ],
+    "pattern": "empurrar_horizontal",
+    "equipment": [
+      "peso_corporal"
+    ],
+    "status": "hipotese",
+    "summary": "Apoie as mãos em dois blocos estáveis. O espaço entre eles permite descer o peito abaixo da linha das mãos.",
+    "how": {
+      "setup": [
+        "Use dois apoios firmes da mesma altura.",
+        "Apoie as pontas dos pés e alinhe o tronco com as pernas."
+      ],
+      "execution": [
+        {
+          "text": "Leve o peito entre os blocos até onde mantém o controle.",
+          "u": 0
+        },
+        {
+          "text": "Empurre os apoios mantendo o tronco firme.",
+          "u": 0.5
+        },
+        {
+          "text": "Estenda os braços e desça novamente sob controle.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Usar apoios que deslizam ou tombam.",
+        "Ganhar profundidade deixando o quadril cair."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo"
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      },
+      {
+        "muscle": "serratus_anterior",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "rectus_abdominis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O apoio mais alto abre espaço para aprofundar a flexão. No modelo, o peitoral e o tríceps começam mais longos que no final. A vantagem desse déficit para hipertrofia permanece uma hipótese mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "seated_cable_fly",
+    "name": "Crucifixo sentado na polia",
+    "aliases": [
+      "crossover sentado",
+      "crucifixo na polia com banco"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Sente-se entre duas polias, com as costas apoiadas. Aproxime os pegadores num arco à frente do peito.",
+    "how": {
+      "setup": [
+        "Centre um banco com encosto entre as polias.",
+        "Ajuste as roldanas perto da altura dos ombros enquanto sentado."
+      ],
+      "execution": [
+        {
+          "text": "Comece com os braços abertos e os cotovelos flexionados.",
+          "u": 0
+        },
+        {
+          "text": "Traga as mãos à frente do peito pelo arco.",
+          "u": 0.5
+        },
+        {
+          "text": "Pare antes de os pegadores se tocarem e volte devagar.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Deixar as costas saírem do banco.",
+        "Transformar o arco em um empurrão com os cotovelos."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo",
+        "parts": [
+          "pectoralis_major_stern",
+          "pectoralis_major_clav"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Os cabos puxam para os lados até o fim, com uma componente para trás que cresce ao fechar. Pelo modelo, o peitoral alonga ao abrir. O efeito do apoio para hipertrofia é uma hipótese mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "high_to_low_cable_fly",
+    "name": "Crucifixo de cima para baixo",
+    "aliases": [
+      "crossover alto",
+      "crucifixo com polia alta"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Com um pegador de polia alta em cada mão, feche os braços para baixo e à frente. O fim do arco fica abaixo da linha do peito.",
+    "how": {
+      "setup": [
+        "Ajuste as roldanas acima dos ombros.",
+        "Fique um pouco à frente da linha das polias e firme os pés."
+      ],
+      "execution": [
+        {
+          "text": "Comece com os braços abertos e os cotovelos flexionados.",
+          "u": 0
+        },
+        {
+          "text": "Traga os pegadores para baixo e à frente em arco.",
+          "u": 0.5
+        },
+        {
+          "text": "Pare com as mãos próximas e controle a abertura.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Dobrar o tronco para baixar as mãos.",
+        "Estender demais os cotovelos e transformar o crucifixo em empurrão."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo",
+        "parts": [
+          "pectoralis_major_stern",
+          "pectoralis_major_clav"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A polia alta puxa a mão para cima e para fora, enquanto o peitoral alonga na abertura do arco modelado. Preferir esse ângulo para recrutar uma região específica é uma hipótese mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "dumbbell_fly",
+    "name": "Crucifixo com halteres",
+    "aliases": [
+      "crucifixo deitado",
+      "crucifixo reto"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Deite-se no banco com um halter em cada mão. Abra e feche os braços em arco com os cotovelos flexionados.",
+    "how": {
+      "setup": [
+        "Apoie os pés no chão e o tronco no banco reto.",
+        "Leve os halteres sobre o peito com as palmas voltadas uma para a outra."
+      ],
+      "execution": [
+        {
+          "text": "Abra os braços até onde controla a descida.",
+          "u": 0
+        },
+        {
+          "text": "Eleve os halteres juntos num arco, mantendo os cotovelos flexionados.",
+          "u": 0.5
+        },
+        {
+          "text": "Pare com os halteres sobre o peito e volte sem pressa.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Esticar os cotovelos no início do arco.",
+        "Descer além da amplitude que consegue controlar."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo",
+        "parts": [
+          "pectoralis_major_stern",
+          "pectoralis_major_clav"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O braço de momento da gravidade é maior com os braços abertos, onde o peitoral está mais longo no modelo. Em um estudo com 17 homens treinados e cargas de 6RM, a atividade elétrica do peitoral ao longo da repetição foi maior no supino com barra. A medida foi aguda.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "solstad2020_fly"
+        }
+      ],
+      "confidence": "provavel"
+    }
+  },
+  {
+    "id": "cable_press_around",
+    "name": "Press-around no cabo",
+    "aliases": [
+      "press-around unilateral",
+      "press cruzado no cabo"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "hipotese",
+    "summary": "De lado para uma polia, empurre o pegador à frente e atravesse a linha média do corpo. O cotovelo estende enquanto o braço cruza o peito.",
+    "how": {
+      "setup": [
+        "Ajuste a roldana perto da linha do peito e segure com a mão do lado da polia.",
+        "Firme os pés e mantenha o peito voltado para a frente."
+      ],
+      "execution": [
+        {
+          "text": "Comece com o pegador ao lado do peito e o cotovelo flexionado.",
+          "u": 0
+        },
+        {
+          "text": "Empurre à frente e em direção ao lado oposto.",
+          "u": 0.5
+        },
+        {
+          "text": "Cruze a linha do tronco sem girar o corpo e volte devagar.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Girar o tronco para levar o pegador mais longe.",
+        "Deixar o cabo perder tensão na volta."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo",
+        "parts": [
+          "pectoralis_major_stern",
+          "pectoralis_major_clav"
+        ]
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      },
+      {
+        "muscle": "triceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O cabo lateral oferece resistência enquanto a mão cruza o peito, com o peitoral mais curto no modelo. A vantagem da trajetória cruzada para hipertrofia é uma hipótese mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "unilateral": true
+  },
+  {
+    "id": "neutral_grip_pulldown",
+    "name": "Puxada neutra",
+    "aliases": [
+      "puxador com pegada neutra",
+      "Neutral-grip pulldown"
+    ],
+    "pattern": "puxar_vertical",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Puxe a alça paralela na direção da parte alta do peito. Em 40 homens treinados, o EMG do latíssimo foi semelhante entre sete variantes, incluindo as pegadas neutras.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_inf"
+        ]
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O latíssimo começa mais comprido com os braços elevados. No modelo, ele encurta à medida que os cotovelos descem.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "buonsenso2025_pulldown_grip"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Prenda as coxas sob o rolo e segure a alça com as palmas voltadas entre si."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os cotovelos e deixe os braços subirem sob controle.",
+          "u": 0
+        },
+        {
+          "text": "Traga os cotovelos para baixo e a alça para perto do peito.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite deitar o tronco para terminar a puxada."
+      ]
+    }
+  },
+  {
+    "id": "wide_grip_pulldown",
+    "name": "Puxada aberta",
+    "aliases": [
+      "puxada pronada aberta",
+      "Wide-grip pulldown"
+    ],
+    "pattern": "puxar_vertical",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Segure a barra com as mãos além da largura dos ombros e puxe pela frente. Em 15 homens, o EMG do latíssimo ao longo da repetição foi semelhante em três larguras de pegada pronada.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_inf"
+        ]
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "No modelo, o dorsal começa mais comprido com os braços elevados e encurta quando eles descem.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "andersen2014_pulldown_width"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Apoie os pés, prenda as coxas sob o rolo e pegue a barra com as palmas à frente."
+      ],
+      "execution": [
+        {
+          "text": "Deixe a barra subir à frente da cabeça e estenda os cotovelos.",
+          "u": 0
+        },
+        {
+          "text": "Puxe a barra para perto da parte alta do peito.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite puxar a barra por trás da nuca."
+      ]
+    }
+  },
+  {
+    "id": "neutral_grip_pull_up",
+    "name": "Barra fixa neutra",
+    "aliases": [
+      "barra fixa com pegada paralela",
+      "Neutral-grip pull-up"
+    ],
+    "pattern": "puxar_vertical",
+    "equipment": [
+      "barra_fixa"
+    ],
+    "status": "consolidado",
+    "summary": "Suba entre as duas manoplas paralelas. Em 19 homens treinados, o pico de EMG do trapézio médio foi menor na pegada neutra que na pronada.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "teres_major",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_inf"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O dorsal e o redondo maior ficam mais compridos no início, com os braços acima da cabeça.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "dickie2017_pullup_grip"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Segure as manoplas com as palmas voltadas entre si."
+      ],
+      "execution": [
+        {
+          "text": "Comece pendurado com os braços estendidos.",
+          "u": 0
+        },
+        {
+          "text": "Puxe os cotovelos em direção às costelas e eleve o queixo acima das manoplas.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite balançar as pernas para iniciar a repetição."
+      ]
+    }
+  },
+  {
+    "id": "wide_grip_cable_row",
+    "name": "Remada aberta na polia",
+    "aliases": [
+      "remada sentada de pegada aberta",
+      "Wide-grip cable row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Use uma barra comprida e puxe com os cotovelos abertos. Em 14 homens treinados, a pegada aberta aumentou o EMG do trapézio médio em relação à fechada nas duas fases da repetição.",
+    "targets": [
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "alvo"
+      },
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O cabo puxa para a frente enquanto os cotovelos passam pelos lados do tronco. O modelo estima uma faixa curta de comprimento para trapézio médio e romboides.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "padovan2026_row_width"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Sente no banco, apoie os pés e pegue a barra além da largura dos ombros."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os braços à frente e permita que as escápulas avancem.",
+          "u": 0
+        },
+        {
+          "text": "Puxe a barra para a parte baixa do peito, abrindo os cotovelos.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite embalar o tronco para terminar a puxada."
+      ]
+    }
+  },
+  {
+    "id": "single_arm_cable_row",
+    "name": "Remada unilateral na polia",
+    "aliases": [
+      "remada sentada com um braço",
+      "Single-arm cable row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Puxe um pegador individual na linha da cintura. O cabo permite manter tensão no braço enquanto o tronco fica voltado para a polia.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "teres_major",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "No modelo, o dorsal começa mais comprido com a mão à frente. O cabo puxa em direção à polia durante todo o trajeto.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Sente com os pés apoiados e segure o pegador com uma mão."
+      ],
+      "execution": [
+        {
+          "text": "Estenda o braço na direção do cabo mantendo o peito voltado para a frente.",
+          "u": 0
+        },
+        {
+          "text": "Leve o cotovelo para trás e aproxime o pegador da cintura.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite rodar o tronco para levar a mão mais para trás."
+      ]
+    },
+    "unilateral": true
+  },
+  {
+    "id": "t_bar_row",
+    "name": "Remada cavalinho com apoio",
+    "aliases": [
+      "remada T apoiada",
+      "Chest-supported T-bar row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie o peito e mova uma alavanca carregada com anilhas. A alavanca leva as mãos em arco enquanto o peito fica no estofado.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "teres_major",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "No modelo, o dorsal encurta quando os braços deixam de apontar para baixo e passam junto às costelas.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Ajuste o apoio do peito e fique com os pés firmes na base."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os braços mantendo o peito apoiado.",
+          "u": 0
+        },
+        {
+          "text": "Puxe as manoplas para baixo das costelas com os cotovelos apontados para trás.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite levantar o peito para aumentar o percurso das manoplas."
+      ]
+    }
+  },
+  {
+    "id": "meadows_row",
+    "name": "Remada Meadows",
+    "aliases": [
+      "remada Meadows na landmine",
+      "Meadows row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "barra",
+      "landmine"
+    ],
+    "status": "hipotese",
+    "summary": "Puxe a manga livre da barra com uma mão e o corpo ao lado da base. A hipótese mecânica é que a pegada por cima e o cotovelo aberto favoreçam uma trajetória diferente da remada com halter rente ao corpo.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "teres_major",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O modelo estima que o redondo maior encurte à medida que a manga sobe. A barra gira ao redor de um pivô fixo no chão.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Fique de lado para a manga livre, abra a base e apoie o braço livre na coxa da frente."
+      ],
+      "execution": [
+        {
+          "text": "Incline o tronco e deixe o braço de trabalho se estender na direção da barra.",
+          "u": 0
+        },
+        {
+          "text": "Leve o cotovelo para fora e para trás conforme a manga sobe.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite girar o peito para levantar a manga."
+      ]
+    },
+    "unilateral": true
+  },
+  {
+    "id": "pendlay_row",
+    "name": "Remada Pendlay",
+    "aliases": [
+      "remada curvada com parada no chão",
+      "Pendlay row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "barra"
+    ],
+    "status": "consolidado",
+    "summary": "Comece cada repetição com as anilhas no chão. O tronco fica próximo da horizontal enquanto os braços puxam a barra.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O dorsal começa mais comprido com os braços estendidos. A puxada encurta o dorsal no modelo, e a carga volta ao chão entre repetições.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Apoie os pés no chão, flexione o quadril e pegue a barra com as mãos pronadas."
+      ],
+      "execution": [
+        {
+          "text": "Pare a barra no chão antes de começar cada repetição.",
+          "u": 0
+        },
+        {
+          "text": "Puxe a barra para as costelas inferiores mantendo o tronco firme.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite dar impulso com quadril ou joelhos."
+      ]
+    }
+  },
+  {
+    "id": "seal_row",
+    "name": "Remada seal",
+    "aliases": [
+      "remada de bruços no banco alto",
+      "Seal row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "barra",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Deite de bruços num banco alto, com espaço para a barra ficar suspensa. Em 16 homens treinados, a metade superior aumentou o EMG médio do dorsal em relação à metade inferior e à amplitude completa.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "teres_major",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "No modelo, o dorsal e os romboides ficam mais compridos no início. A barra sobe enquanto os cotovelos passam pelos lados do banco.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "fischer2025_prone_row"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Deite de bruços no banco alto e pegue a barra com as mãos pronadas."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os braços deixando a barra abaixo do banco.",
+          "u": 0
+        },
+        {
+          "text": "Puxe a barra para perto do apoio sem tirar o peito do estofado.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite levantar o pescoço para acompanhar a barra."
+      ]
+    }
+  },
+  {
+    "id": "inverted_row",
+    "name": "Remada invertida",
+    "aliases": [
+      "remada australiana no Smith",
+      "Inverted row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "smith"
+    ],
+    "status": "consolidado",
+    "summary": "Suba o peito em direção à barra travada do Smith. Em sete homens, a remada invertida teve carga lombar estimada menor que a curvada e a unilateral em pé na polia.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O dorsal começa mais comprido com os braços estendidos. A resistência vem do peso do corpo e varia com a inclinação.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "fenwick2009_rows"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Trave a barra, segure-a por baixo com as palmas para a frente e apoie os calcanhares no chão."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os braços e mantenha quadril e tronco alinhados.",
+          "u": 0
+        },
+        {
+          "text": "Traga o peito em direção à barra sem quebrar a linha do corpo.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite erguer a cabeça sozinha para tocar a barra."
+      ]
+    }
+  },
+  {
+    "id": "machine_high_row",
+    "name": "Remada alta na máquina",
+    "aliases": [
+      "high row articulada",
+      "Machine high row"
+    ],
+    "pattern": "puxar_vertical",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "consolidado",
+    "summary": "Puxe as alças altas e à frente em direção às costelas. Os braços da máquina guiam o movimento para baixo e para trás.",
+    "targets": [
+      {
+        "muscle": "latissimus_dorsi",
+        "role": "alvo"
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_inf"
+        ]
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O dorsal se alonga com os braços elevados no início. O modelo mostra o dorsal encurtando durante a puxada curta para baixo.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Ajuste o assento e apoie o peito onde alcance as alças sem sair do encosto."
+      ],
+      "execution": [
+        {
+          "text": "Deixe as alças subirem e avançarem com os braços estendidos.",
+          "u": 0
+        },
+        {
+          "text": "Puxe os cotovelos para baixo e para trás.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite arrancar o peito do apoio quando as alças sobem."
+      ]
+    }
+  },
+  {
+    "id": "kelso_shrug",
+    "name": "Encolhimento Kelso",
+    "aliases": [
+      "retração escapular com apoio",
+      "Kelso shrug"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "hipotese",
+    "summary": "Apoie o peito para aproximar as escápulas com os braços pendurados. A hipótese mecânica é concentrar o movimento na cintura escapular mantendo o ângulo do cotovelo.",
+    "targets": [
+      {
+        "muscle": "trapezius",
+        "role": "alvo",
+        "parts": [
+          "trapezius_mid",
+          "trapezius_inf"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "No modelo, trapézio e romboides começam mais compridos com os ombros à frente. O deslocamento dos halteres é pequeno.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Apoie o peito no banco inclinado e deixe os halteres pendurados."
+      ],
+      "execution": [
+        {
+          "text": "Deixe os ombros se afastarem entre si sem soltar o peito do banco.",
+          "u": 0
+        },
+        {
+          "text": "Aproxime as escápulas mantendo o mesmo ângulo nos cotovelos.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite flexionar os cotovelos como numa remada."
+      ]
+    }
+  },
+  {
+    "id": "rear_delt_row",
+    "name": "Remada para deltoide posterior",
+    "aliases": [
+      "remada alta com halteres no banco",
+      "Rear delt row"
+    ],
+    "pattern": "puxar_horizontal",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Remar com cotovelos abertos leva os braços para os lados em relação ao tronco. Pelo raciocínio mecânico, o deltoide posterior participa da abdução horizontal do ombro.",
+    "targets": [
+      {
+        "muscle": "deltoid",
+        "role": "alvo",
+        "parts": [
+          "deltoid_post"
+        ]
+      },
+      {
+        "muscle": "trapezius",
+        "role": "sinergista",
+        "parts": [
+          "trapezius_mid"
+        ]
+      },
+      {
+        "muscle": "rhomboids",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "infraspinatus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Com a parte superior dos braços à frente no início, os cotovelos percorrem um arco aberto até a linha dos ombros.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    },
+    "how": {
+      "setup": [
+        "Apoie o peito no banco inclinado e deixe os halteres abaixo dos ombros."
+      ],
+      "execution": [
+        {
+          "text": "Estenda os braços permitindo que os cotovelos se aproximem à frente do peito.",
+          "u": 0
+        },
+        {
+          "text": "Puxe os halteres abrindo os cotovelos na direção dos ombros.",
+          "u": 1
+        }
+      ],
+      "mistakes": [
+        "Evite recolher os cotovelos em direção à cintura."
+      ]
+    }
   }
 ]

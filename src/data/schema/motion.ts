@@ -126,6 +126,13 @@ export const StationId = z.enum([
   'hip_thrust_machine',
   'reverse_hyper_machine',
   'leg_curl_standing',
+  'incline_press_machine',
+  'tbar_row_machine',
+  'high_row_machine',
+  'lateral_raise_machine',
+  'seal_row_bench',
+  'landmine_base',
+  'neutral_pullup_station',
 ]);
 export type StationId = z.infer<typeof StationId>;
 
@@ -158,7 +165,7 @@ export const Equipment = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('cable'),
     pulley: Vec3,
-    handle: z.enum(['bar', 'rope', 'v', 'single', 'cuff']),
+    handle: z.enum(['bar', 'rope', 'v', 'parallel', 'single', 'cuff']),
     mirror: z.boolean().optional(),
     /** Tornozeleira ou munhequeira: o cabo sai de um ponto do segmento (pose neutra), não da pegada. */
     attach: z.object({ segment: z.string(), point: Vec3 }).optional(),

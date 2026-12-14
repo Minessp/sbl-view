@@ -9,4 +9,71 @@
 "leaned_hip_abduction":{"evidence.note":"Trunk leaning forward over the flexed hip. Authored pose."},
 "leg_press_calf_raise":{"evidence.note":"Ankle fixed in space; the platform follows the tip of the foot."},
 "one_arm_dumbbell_row":{"evidence.note":"Left knee and left hand on the bench, right foot on the floor: the left shin is fixed in the padding (root), the hand closes by IK."},
-"shrug":{"evidence.note":"Authored pose and path, checked against the model; not motion capture. Hands beside the thighs, arm loose."}}
+"shrug":{"evidence.note":"Authored pose and path, checked against the model; not motion capture. Hands beside the thighs, arm loose."},
+  "cable_lateral_raise": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "machine_lateral_raise": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "lean_away_lateral_raise": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "cable_y_raise": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "reverse_cable_fly": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "arnold_press": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "landmine_press": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "cable_upright_row": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "cable_internal_rotation": {
+    "evidence.note": "Poses and paths authored in the model."
+  },
+  "neutral_grip_pulldown": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "wide_grip_pulldown": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "neutral_grip_pull_up": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "wide_grip_cable_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "single_arm_cable_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "t_bar_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "meadows_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "pendlay_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "seal_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "inverted_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "machine_high_row": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "kelso_shrug": {
+    "evidence.note": "Authored pose and path in the model."
+  },
+  "rear_delt_row": {
+    "evidence.note": "Authored pose and path in the model."
+  }
+}

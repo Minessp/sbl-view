@@ -416,5 +416,175 @@
       ],
       "confidence": "provavel"
     }
+  },
+  {
+    "exercise": "cable_lateral_raise",
+    "id": "pulley",
+    "kind": "pulley",
+    "label": "Polia",
+    "options": [
+      {
+        "id": "low",
+        "label": "baixa",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "hip",
+        "label": "na altura do quadril",
+        "patches": [
+          {
+            "path": "params.pulley.1",
+            "op": "set",
+            "value": 0.82
+          }
+        ]
+      }
+    ],
+    "text": "Subir a roldana muda a direção do cabo. Ele puxa mais de lado no início e menos para baixo no topo.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "cable_internal_rotation",
+    "id": "range",
+    "kind": "range",
+    "label": "Amplitude",
+    "options": [
+      {
+        "id": "normal",
+        "label": "completa do modelo",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "shorter",
+        "label": "menor no início",
+        "patches": [
+          {
+            "path": "tracks.dof=shoulder_rot_r.keys.0.deg",
+            "op": "set",
+            "value": -25
+          }
+        ]
+      }
+    ],
+    "text": "Começar com o antebraço menos aberto encurta a excursão de rotação do ombro.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "seated_cable_fly",
+    "id": "pulley_height",
+    "kind": "pulley",
+    "label": "Altura da polia",
+    "options": [
+      {
+        "id": "shoulder",
+        "label": "Na altura dos ombros",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "high",
+        "label": "Acima dos ombros",
+        "patches": [
+          {
+            "path": "params.pulley.1",
+            "op": "set",
+            "value": 1.45
+          }
+        ]
+      }
+    ],
+    "text": "Elevar as roldanas aumenta a componente vertical da tração sem mudar o arco das mãos nesta comparação do modelo.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "wide_grip_pulldown",
+    "id": "grip_width",
+    "kind": "grip",
+    "label": "Largura da pegada",
+    "options": [
+      {
+        "id": "wide",
+        "base": true,
+        "label": "Aberta",
+        "patches": []
+      },
+      {
+        "id": "medium",
+        "label": "Média",
+        "patches": [
+          {
+            "path": "params.halfWidth",
+            "op": "set",
+            "value": 0.365
+          }
+        ]
+      }
+    ],
+    "text": "Ao estreitar a pegada, os cotovelos passam mais próximos do tronco.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "wide_grip_cable_row",
+    "id": "grip_width",
+    "kind": "grip",
+    "label": "Largura da pegada",
+    "options": [
+      {
+        "id": "wide",
+        "base": true,
+        "label": "Aberta",
+        "patches": []
+      },
+      {
+        "id": "medium",
+        "label": "Média",
+        "patches": [
+          {
+            "path": "params.halfWidth",
+            "op": "set",
+            "value": 0.28
+          }
+        ]
+      }
+    ],
+    "text": "Uma pegada menos aberta reduz a distância lateral entre as mãos.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
   }
 ]

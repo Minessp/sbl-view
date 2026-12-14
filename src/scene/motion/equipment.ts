@@ -20,6 +20,7 @@ const UP = new Vector3(0, 1, 0);
 const Z = new Vector3(0, 0, 1);
 const tA = new Vector3();
 const tB = new Vector3();
+const tC = new Vector3();
 const tQ = new Quaternion();
 const DEG = Math.PI / 180;
 
@@ -119,7 +120,7 @@ export class EquipmentView {
     switch (e.kind) {
       case 'barbell':
         if (e.bar === 'fixed') return this.buildPullupBar(e);
-        return e.bar === 'hex' ? this.buildHexBar(e) : this.buildBarbell(e);
+        return e.bar === 'hex' ? this.buildHexBar(e) : this.buildBarbell(e, frames[0]?.equipment.some((item) => item.kind === 'station' && item.id === 'landmine_base'));
       case 'weight':
         return this.buildWeight(e);
       case 'band':
@@ -152,11 +153,11 @@ export class EquipmentView {
 
   // ---- Barras ----
 
-  private buildBarbell(e: Extract<ResolvedEquipment, { kind: 'barbell' }>) {
+  private buildBarbell(e: Extract<ResolvedEquipment, { kind: 'barbell' }>, anchored = false) {
     const g = new Group();
     this.group.add(g);
     const chrome = this.mat('chrome');
-    if (e.pivot) {
+    if (e.pivot && !anchored) {
       // Landmine: base de borracha no chão e luva do pivô; só a ponta livre leva anilhas.
       const base = this.mesh(this.geo(rod(0.09, 0.03, 28)), this.mat('rubber'));
       base.position.set(e.pivot[0], 0.015, e.pivot[2]);
@@ -503,7 +504,7 @@ export class EquipmentView {
     };
   }
 
-  private buildHandle(kind: 'bar' | 'rope' | 'v' | 'single' | 'cuff'): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
+  private buildHandle(kind: Extract<ResolvedEquipment, { kind: 'cable' }>['handle']): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
     const chrome = this.mat('chrome');
     const rubber = this.mat('rubber');
     if (kind === 'bar') {
@@ -563,7 +564,7 @@ export class EquipmentView {
         },
       };
     }
-    if (kind === 'v') {
+    if (kind === 'v' || kind === 'parallel') {
       const arms = [this.tube('chrome'), this.tube('chrome')];
       const grips = [this.mesh(this.geo(rod(0.016, 0.1, 18)), rubber), this.mesh(this.geo(rod(0.016, 0.1, 18)), rubber)];
       return {
@@ -572,9 +573,18 @@ export class EquipmentView {
           const mid: Vec3 = [(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2, (g0[2] + g1[2]) / 2];
           tA.set(r.pulley[0] - mid[0], r.pulley[1] - mid[1], r.pulley[2] - mid[2]).normalize();
           const knot: Vec3 = [mid[0] + tA.x * 0.09, mid[1] + tA.y * 0.09, mid[2] + tA.z * 0.09];
+          if (kind === 'parallel') {
+            const through = r.through[0] ?? [0, 0, 1];
+            tB.set(...r.axis);
+            tC.set(...through).addScaledVector(tB, -tB.dot(tC));
+            if (tC.lengthSq() < 1e-6) tC.crossVectors(tB, tA);
+            tB.copy(tC.normalize());
+          }
           [g0, g1].forEach((g, i) => {
-            stretch(arms[i] as Mesh, knot, g, 0.011);
-            orient(grips[i] as Mesh, g, [g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]]);
+            const axis: Vec3 = kind === 'parallel' ? [tB.x, tB.y, tB.z] : [g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]];
+            const end: Vec3 = kind === 'parallel' ? [g[0] + tB.x * 0.05, g[1] + tB.y * 0.05, g[2] + tB.z * 0.05] : g;
+            stretch(arms[i] as Mesh, knot, end, 0.011);
+            orient(grips[i] as Mesh, g, axis);
           });
           return knot;
         },

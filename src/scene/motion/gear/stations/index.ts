@@ -13,6 +13,7 @@ import { smithMachine } from './smith';
 import { dipStation, hyperBench, latTower, nordicAnchor, rowStation } from './frames';
 import { calfSeated, calfStanding, chestPress, hackSquat, hipAbductor, legCurlLying, legCurlSeated, legExtension, legPress, pecDeck, pendulum, shoulderPress } from './machines';
 import { beltSquat, ghdBench, hipThrustMachine, legCurlStanding, reverseHyperMachine } from './machines';
+import { highRow, landmineBase, lateralRaiseMachine, neutralPullup, tbarRow } from './machines';
 
 export interface StationContext {
   /** Primeiro quadro e outras amostras do clipe (u crescente). */
@@ -56,6 +57,13 @@ export const STATIONS: Readonly<Record<StationId, StationBuilder>> = {
   hip_thrust_machine: hipThrustMachine,
   reverse_hyper_machine: reverseHyperMachine,
   leg_curl_standing: legCurlStanding,
+  incline_press_machine: chestPress,
+  high_row_machine: highRow,
+  tbar_row_machine: tbarRow,
+  seal_row_bench: flatBench,
+  lateral_raise_machine: lateralRaiseMachine,
+  landmine_base: landmineBase,
+  neutral_pullup_station: neutralPullup,
 };
 
 /** Estações que desenham a estrutura do banco: a peça do clipe fica só com o estofado. */
@@ -78,6 +86,11 @@ export const BENCH_STATIONS: ReadonlySet<StationId> = new Set([
   'ghd_bench',
   'hip_thrust_machine',
   'reverse_hyper_machine',
+  'incline_press_machine',
+  'high_row_machine',
+  'tbar_row_machine',
+  'seal_row_bench',
+  'lateral_raise_machine',
 ]);
 
 /** Máquinas: a estrutura entra inteira na caixa do clipe (enquadramento do player). */
@@ -100,6 +113,13 @@ export const FRAMED_STATIONS: ReadonlySet<StationId> = new Set([
   'hip_thrust_machine',
   'reverse_hyper_machine',
   'leg_curl_standing',
+  'incline_press_machine',
+  'high_row_machine',
+  'tbar_row_machine',
+  'seal_row_bench',
+  'lateral_raise_machine',
+  'landmine_base',
+  'neutral_pullup_station',
 ]);
 
 export function buildStation(id: StationId, ctx: StationContext, params: Readonly<Record<string, number>> = {}, at?: Vec3, yaw = 0): StationView {

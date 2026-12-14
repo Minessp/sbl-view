@@ -35,7 +35,7 @@ const feetOnFloor = (z: number, x = -0.13, pitch: Angle = 0): Reach => ({
 
 // ---- rosca / tríceps ----
 
-type Handle = 'bar' | 'rope' | 'v' | 'single';
+type Handle = Exclude<Extract<Equipment, { kind: 'cable' }>['handle'], 'cuff'>;
 
 /** DOFs do braço só do lado direito (o esquerdo fica no que `hold` disser). */
 const armSide = (hold: Record<string, number>, side: 'both' | 'r'): Record<string, number> =>

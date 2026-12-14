@@ -366,5 +366,84 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41612762/",
     "verified": true,
     "note": "Resumo conferido. Em 14 estudos (177 participantes), a elevação do calcanhar aumentou a amplitude média do joelho em 4,94° e a do tornozelo em 4,33°. O desfecho foi amplitude de movimento."
+  },
+  {
+    "id": "larsen2025_cable_lateral_raise",
+    "citation": "Larsen S, Wolf M, Schoenfeld BJ, et al. Dumbbell versus cable lateral raises for lateral deltoid hypertrophy: an experimental study. Frontiers in Physiology. 2025;16:1611468.",
+    "doi": "10.3389/fphys.2025.1611468",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40692697/",
+    "verified": true,
+    "note": "Resumo conferido: 24 praticantes, oito semanas, desenho intraindividual com amplitude igualada. A espessura aumentou de 3,3% a 4,6%, sem vantagem clara de um implemento."
+  },
+  {
+    "id": "dark2007_shoulder_rotation",
+    "citation": "Dark A, Ginn KA, Halaki M. Shoulder muscle recruitment patterns during commonly used rotator cuff exercises: an electromyographic study. Physical Therapy. 2007;87(8):1039–1046.",
+    "doi": "10.2522/ptj.20060068",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17578940/",
+    "verified": true,
+    "note": "Resumo conferido: rotações interna e externa com polia em intensidade baixa, média e alta. A atividade dos músculos capazes de gerar momento de rotação aumentou com a resistência, nas fases concêntrica e excêntrica."
+  },
+  {
+    "id": "marcosfrutos2025_smith",
+    "citation": "Marcos-Frutos D, Miras-Moreno S, Márquez G, García-Ramos A. Comparative effects of the free weights and Smith machine squat and bench press: the important role of specificity for strength adaptations. Int J Sports Physiol Perform. 2025;20(2):292–300.",
+    "doi": "10.1123/ijspp.2024-0274",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39740659/",
+    "verified": true,
+    "note": "Resumo conferido. 37 estudantes de ciências do esporte, 8 semanas. Os ganhos de área transversal do peitoral maior foram comparáveis entre barra livre e Smith."
+  },
+  {
+    "id": "solstad2020_fly",
+    "citation": "Solstad TE, Andersen V, Shaw M, Hoel EM, Vonheim A, Saeterbakken AH. A comparison of muscle activation between barbell bench press and dumbbell flyes in resistance-trained males. J Sports Sci Med. 2020;19(4):645–651.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33239937/",
+    "verified": true,
+    "note": "Resumo conferido. Em 17 homens treinados com cargas de 6RM, o supino teve EMG maior no peitoral maior, no deltoide anterior e no tríceps ao longo da repetição. O estudo mediu ativação aguda."
+  },
+  {
+    "id": "buonsenso2025_pulldown_grip",
+    "citation": "Buonsenso A, Di Fonza D, Di Claudio G, et al. Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects of Grip Variations and Forearm Orientation. Journal of Functional Morphology and Kinesiology. 2025;10(3):345.",
+    "doi": "10.3390/jfmk10030345",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40981044/",
+    "verified": true,
+    "note": "Resumo conferido. Em 40 homens treinados, sete variantes de puxada, inclusive a neutra, não diferiram significativamente no EMG do latíssimo ao longo da repetição."
+  },
+  {
+    "id": "andersen2014_pulldown_width",
+    "citation": "Andersen V, Fimland MS, Wiik E, Skoglund A, Saeterbakken AH. Effects of grip width on muscle strength and activation in the lat pull-down. Journal of Strength and Conditioning Research. 2014;28(4):1135–1142.",
+    "doi": "10.1097/JSC.0000000000000232",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24662157/",
+    "verified": true,
+    "note": "Resumo conferido. Em 15 homens, o EMG do latíssimo ao longo da repetição foi semelhante nas três pegadas pronadas. A carga média para seis repetições foi 77,3 kg na pegada aberta e 80,0 kg na média."
+  },
+  {
+    "id": "dickie2017_pullup_grip",
+    "citation": "Dickie JA, Faulkner JA, Barnes MJ, Lark SD. Electromyographic analysis of muscle activation during pull-up variations. Journal of Electromyography and Kinesiology. 2017;32:30–36.",
+    "doi": "10.1016/j.jelekin.2016.11.004",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28011412/",
+    "verified": true,
+    "note": "Resumo conferido. Em 19 homens treinados, a pegada neutra apresentou menor pico de EMG do trapézio médio que a pronada (37,1% contra 60,1% da contração isométrica voluntária máxima)."
+  },
+  {
+    "id": "padovan2026_row_width",
+    "citation": "Padovan R, Cè E, Longo S, et al. High-Density Surface Electromyography Excitation of Prime Movers in the Narrow vs. Wide Grip Seated Row Exercise. Journal of Human Kinetics. 2026;104:71–86.",
+    "doi": "10.5114/jhk/209550",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43081124/",
+    "verified": true,
+    "note": "Resumo conferido. Em 14 homens treinados, a pegada aberta teve maior EMG no trapézio médio nas fases concêntrica (tamanho de efeito 1,24) e excêntrica (1,44) que a fechada."
+  },
+  {
+    "id": "fenwick2009_rows",
+    "citation": "Fenwick CMJ, Brown SHM, McGill SM. Comparison of different rowing exercises: trunk muscle activation and lumbar spine motion, load, and stiffness. Journal of Strength and Conditioning Research. 2009;23(2):350–358.",
+    "doi": "10.1519/JSC.0b013e3181942019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/",
+    "verified": true,
+    "note": "Resumo conferido. Em sete homens, a remada invertida teve menor carga lombar estimada que a curvada ou a remada unilateral em pé na polia."
+  },
+  {
+    "id": "fischer2025_prone_row",
+    "citation": "Fischer J, Burger C, Manieu Seguel J, et al. Impact of different ranges of motion in the prone barbell row on muscle excitation. Journal of Electromyography and Kinesiology. 2025;83:103025.",
+    "doi": "10.1016/j.jelekin.2025.103025",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40513198/",
+    "verified": true,
+    "note": "Resumo conferido. Em 16 homens treinados, a metade superior teve EMG médio do dorsal maior que a metade inferior e a amplitude completa, com magnitudes de efeito de 0,59 e 0,58."
   }
 ]

@@ -171,7 +171,7 @@ export function compileClip(clip: MotionClip, sk: EngineSkeleton, masses: readon
     };
   };
   const g = clip.grip ?? defaultGrip(sk);
-  const hasBar = clip.equipment.some((e) => (e.kind === 'barbell' && !e.on) || (e.kind === 'cable' && e.handle === 'bar' && !e.mirror));
+  const hasBar = clip.equipment.some((e) => (e.kind === 'barbell' && !e.on && !e.pivot) || (e.kind === 'cable' && e.handle === 'bar' && !e.mirror));
   const supinated = (s: 'r' | 'l') => (hold[`forearm_pro_${s}`] ?? 0) < 80;
   return {
     clip,
@@ -299,7 +299,7 @@ export type ResolvedEquipment =
       readonly kind: 'cable';
       readonly grips: readonly Vec3[];
       readonly pulley: Vec3;
-      readonly handle: 'bar' | 'rope' | 'v' | 'single' | 'cuff';
+      readonly handle: Extract<Equipment, { kind: 'cable' }>['handle'];
       readonly axis: Vec3;
       /** Eixo da pegada de cada mão (atravessa o punho fechado), na ordem de `grips`. */
       readonly through: readonly Vec3[];
@@ -690,8 +690,10 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
     case 'barbell': {
       const on = eq.on && localOf(sk, 'trunk', eq.on, 'r').local;
       if (eq.pivot) {
-        const mid = lerp(grips.r, grips.l, 0.5);
-        const dir = normalize(sub(mid, eq.pivot));
+        const right = c.arms.some((a) => a.sides.includes('r'));
+        const left = c.arms.some((a) => a.sides.includes('l'));
+        const grip = right === left ? lerp(grips.r, grips.l, 0.5) : grips[right ? 'r' : 'l'];
+        const dir = normalize(sub(grip, eq.pivot));
         return [
           {
             kind: 'barbell',
@@ -771,7 +773,7 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
       return [
         {
           kind: 'cable',
-          // Barra, corda e V nas duas mãos (com ou sem alvo de braço); pegador simples só na direita.
+          // Pegador simples só na direita. Os demais pegadores usam as duas mãos, mesmo sem alvo de braço.
           grips: eq.handle === 'single' ? [grips.r] : [grips.r, grips.l],
           pulley: eq.pulley,
           handle: eq.handle,
