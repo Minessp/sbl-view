@@ -114,7 +114,8 @@ function fingersOf(clip: MotionClip): Record<'r' | 'l', number> {
       if (e.kind === 'barbell') return FINGERS.grip;
       if (e.kind === 'dumbbell' && (s === 'r' || e.hands !== 'r')) return FINGERS.grip;
       // Pegador simples: só a direita, salvo cabo espelhado ou a esquerda com alvo no mesmo pegador (pallof, lenhador).
-      if (e.kind === 'cable' && (s === 'r' || e.handle !== 'single' || e.mirror || leftReaches)) return e.handle === 'rope' ? FINGERS.rope : FINGERS.grip;
+      if (e.kind === 'cable' && !e.wristCuff && (s === 'r' || e.handle !== 'single' || e.mirror || leftReaches))
+        return e.handle === 'rope' ? FINGERS.rope : FINGERS.grip;
     }
     return null;
   };
@@ -754,8 +755,9 @@ function resolveEquipment(c: CompiledClip, pose: Pose, grips: Readonly<Record<'r
     case 'wheel':
       return [{ kind: 'wheel', center: lerp(grips.r, grips.l, 0.5), axis: normalize(sub(grips.l, grips.r)), radius: eq.radius }];
     case 'cable': {
-      if (eq.attach) {
-        const a = localOf(sk, eq.attach.segment, eq.attach.point, 'r');
+      const attachment = eq.wristCuff ? { segment: 'forearm_r', point: [-0.276, 0.881, 0.061] as Vec3 } : eq.attach;
+      if (attachment) {
+        const a = localOf(sk, attachment.segment, attachment.point, 'r');
         const at = pointToWorld(pose, a.segment, a.local);
         return [{ kind: 'cable', grips: [at], pulley: eq.pulley, handle: 'cuff', axis: rotate(must(pose.world, a.segment, 'segmento').rotation, [0, 1, 0]), through: [], mirror: false }];
       }

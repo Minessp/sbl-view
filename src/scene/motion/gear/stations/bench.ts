@@ -56,6 +56,31 @@ export const flatBench: StationBuilder = ({ frames, kit }) => {
   return { group: g };
 };
 
+export const declineBench: StationBuilder = ({ frames, kit }) => {
+  const group = new Group();
+  const all = blocks(frames);
+  const bench = all.find((part) => part.role === 'bench');
+  const footrest = all.find((part) => part.role === 'platform');
+  if (!bench || !footrest) return { group };
+  const bottom = -bench.size[1] / 2 - 0.025;
+  const span = bench.size[2] * 0.36;
+  const rear = toWorld(bench, [0, bottom, -span]);
+  const front = toWorld(bench, [0, bottom, span]);
+  const support: Vec3 = [footrest.center[0], footrest.center[1] - footrest.size[1] / 2, footrest.center[2]];
+  kit.beam(group, rear, front, 0.06);
+  kit.beam(group, front, support, 0.05);
+  const roller = frames[0]?.equipment.find((part) => part.kind === 'pad');
+  const contact = roller?.centers[0];
+  if (contact && roller) {
+    const [x, y, z] = contact;
+    kit.beam(group, support, [0, y, z], 0.048);
+    kit.rod(group, [-Math.abs(x), y, z], [Math.abs(x), y, z], 0.014, 'chrome');
+  }
+  tLeg(kit, group, rear[0], rear[2], rear[1]);
+  tLeg(kit, group, support[0], support[2], support[1]);
+  return { group };
+};
+
 export const adjustableBench: StationBuilder = ({ frames, kit }) => {
   const g = new Group();
   const all = blocks(frames);

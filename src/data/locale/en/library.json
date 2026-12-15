@@ -1906,5 +1906,305 @@
     "how.execution.0.text": "Straighten your arms and let your elbows come in front of your chest.",
     "how.execution.1.text": "Pull the dumbbells up while driving your elbows outward toward shoulder height.",
     "how.mistakes.0": "Avoid tucking your elbows toward your waist."
+  },
+  "dumbbell_curl": {
+    "name": "Dumbbell curl",
+    "aliases.0": "alternating dumbbell curl",
+    "summary": "With a dumbbell in each hand, keep your upper arms by your sides. Bend one elbow and turn your palm up.",
+    "how.setup.0": "With a dumbbell in each hand, keep your upper arms by your sides.",
+    "how.execution.0.text": "With a dumbbell in each hand, keep your upper arms by your sides.",
+    "how.execution.1.text": "Bend one elbow and turn your palm up. Lower it before switching sides.",
+    "how.mistakes.0": "Reduce the load if your torso sways.",
+    "length.text": "The dumbbell creates more torque as the forearm crosses horizontal. Mechanical estimate."
+  },
+  "dumbbell_preacher_curl": {
+    "name": "Single-arm preacher curl",
+    "aliases.0": "one-arm Scott curl",
+    "summary": "Rest your upper arm on the preacher pad with your palm up. Bend the elbow.",
+    "how.setup.0": "Rest your upper arm on the preacher pad with your palm up.",
+    "how.execution.0.text": "Rest your upper arm on the preacher pad with your palm up.",
+    "how.execution.1.text": "Bend the elbow. Lower until the arm is nearly straight.",
+    "how.mistakes.0": "Keep the upper arm against the pad.",
+    "length.text": "Gravity provides resistance early in the lift. After eight weeks, distal elbow flexor thickness increased 0.10 cm more with preacher curls than with incline curls."
+  },
+  "machine_preacher_curl": {
+    "name": "Machine preacher curl",
+    "aliases.0": "preacher curl machine",
+    "summary": "Adjust the seat and rest your upper arms on the pad. Pull the lever by bending your elbows.",
+    "how.setup.0": "Adjust the seat and rest your upper arms on the pad.",
+    "how.execution.0.text": "Adjust the seat and rest your upper arms on the pad.",
+    "how.execution.1.text": "Pull the lever by bending your elbows. Return slowly.",
+    "how.mistakes.0": "Align your elbows with the machine pivot.",
+    "length.text": "The pad limits shoulder motion and the lever supplies resistance through the arc. Mechanical estimate."
+  },
+  "hammer_preacher_curl": {
+    "name": "Hammer preacher curl",
+    "aliases.0": "neutral-grip preacher curl",
+    "summary": "Rest your upper arm on the preacher pad with your thumb up. Bend your elbow with a neutral grip.",
+    "how.setup.0": "Rest your upper arm on the preacher pad with your thumb up.",
+    "how.execution.0.text": "Rest your upper arm on the preacher pad with your thumb up.",
+    "how.execution.1.text": "Bend your elbow with a neutral grip. Lower under control.",
+    "how.mistakes.0": "Avoid flexing your wrist to finish the lift.",
+    "length.text": "The angled pad shifts peak dumbbell resistance toward the start of the lift. Mechanical estimate."
+  },
+  "cable_hammer_curl": {
+    "name": "Rope hammer curl",
+    "aliases.0": "cable hammer curl",
+    "summary": "Face the low pulley and hold the rope with your thumbs pointing up. Bend your elbows.",
+    "how.setup.0": "Face the low pulley and hold the rope with your thumbs pointing up.",
+    "how.execution.0.text": "Face the low pulley and hold the rope with your thumbs pointing up.",
+    "how.execution.1.text": "Bend your elbows. Lower the rope without resting the stack.",
+    "how.mistakes.0": "Keep your elbows close to your torso.",
+    "length.text": "The cable angle shifts the point of peak torque through the repetition. Mechanical estimate."
+  },
+  "high_cable_curl": {
+    "name": "High cable curl",
+    "aliases.0": "high pulley biceps curl",
+    "summary": "Stand sideways to the pulley with your arm raised and palm up. Bring the handle toward your head by bending the elbow.",
+    "how.setup.0": "Stand sideways to the pulley with your arm raised and palm up.",
+    "how.execution.0.text": "Stand sideways to the pulley with your arm raised and palm up.",
+    "how.execution.1.text": "Bring the handle toward your head by bending the elbow. Slowly straighten the arm.",
+    "how.mistakes.0": "Keep the elbow from dropping during the curl.",
+    "length.text": "Resistance pulls outward and keeps torque near the shortened position. Mechanical estimate."
+  },
+  "concentration_curl": {
+    "name": "Concentration curl",
+    "aliases.0": "seated concentration curl",
+    "summary": "Sit with your feet apart and brace your upper arm against your inner thigh. Curl the dumbbell by bending the elbow.",
+    "how.setup.0": "Sit with your feet apart and brace your upper arm against your inner thigh.",
+    "how.execution.0.text": "Sit with your feet apart and brace your upper arm against your inner thigh.",
+    "how.execution.1.text": "Curl the dumbbell by bending the elbow. Lower until your arm is nearly straight.",
+    "how.mistakes.0": "Keep the elbow against your thigh.",
+    "length.text": "The brace limits sway and the dumbbell produces more torque with a horizontal forearm. Mechanical estimate."
+  },
+  "lying_dumbbell_curl": {
+    "name": "Lying dumbbell curl",
+    "aliases.0": "supine dumbbell curl",
+    "summary": "Lie face up and let your arms hang alongside the bench. Bend your elbows with your palms up.",
+    "how.setup.0": "Lie face up and let your arms hang alongside the bench.",
+    "how.execution.0.text": "Lie face up and let your arms hang alongside the bench.",
+    "how.execution.1.text": "Bend your elbows with your palms up. Lower without moving your shoulders.",
+    "how.mistakes.0": "Keep the dumbbells clear of the pad.",
+    "length.text": "Shoulder extension lengthens the biceps, and dumbbell torque rises as the forearm nears horizontal. Mechanical estimate."
+  },
+  "katana_extension": {
+    "name": "Katana triceps extension",
+    "aliases.0": "single-arm overhead cable extension",
+    "summary": "Face away from the pulley and bring the handle behind your head with one arm. Straighten the elbow up and forward.",
+    "how.setup.0": "Face away from the pulley and bring the handle behind your head with one arm.",
+    "how.execution.0.text": "Face away from the pulley and bring the handle behind your head with one arm.",
+    "how.execution.1.text": "Straighten the elbow up and forward. Return under control.",
+    "how.mistakes.0": "Keep your lower back from arching as you raise the arm.",
+    "length.text": "The raised upper arm lengthens the long head of the triceps, with cable resistance during lowering. Mechanical estimate."
+  },
+  "cross_body_cable_extension": {
+    "name": "Cross-body cable extension",
+    "aliases.0": "crossbody triceps pushdown",
+    "summary": "Use the opposite-side high pulley and start with your hand in front of your chest. Extend your elbow diagonally toward your hip.",
+    "how.setup.0": "Use the opposite-side high pulley and start with your hand in front of your chest.",
+    "how.execution.0.text": "Use the opposite-side high pulley and start with your hand in front of your chest.",
+    "how.execution.1.text": "Extend your elbow diagonally toward your hip. Return without twisting.",
+    "how.mistakes.0": "Hold your upper arm steady and move through the forearm.",
+    "length.text": "The diagonal cable changes the moment arm as the forearm crosses the body. Mechanical estimate."
+  },
+  "single_arm_pushdown": {
+    "name": "Single-arm pushdown",
+    "aliases.0": "one-arm cable pushdown",
+    "summary": "Use a single handle on the high pulley with your elbow by your side. Press the handle down until your elbow straightens.",
+    "how.setup.0": "Use a single handle on the high pulley with your elbow by your side.",
+    "how.execution.0.text": "Use a single handle on the high pulley with your elbow by your side.",
+    "how.execution.1.text": "Press the handle down until your elbow straightens. Return under control.",
+    "how.mistakes.0": "Keep your shoulder from rolling forward on the way down.",
+    "length.text": "Keeping the upper arm by your side puts the long head at a shorter length than an overhead extension. After 12 weeks of cable extensions, long-head volume increased 19.6% with the arm by the side and 28.5% overhead."
+  },
+  "jm_press": {
+    "name": "Smith JM press",
+    "aliases.0": "Smith machine JM press",
+    "summary": "Lie under the guided bar with your hands about shoulder-width apart. Bend your elbows and lower the bar toward the upper chest.",
+    "how.setup.0": "Lie under the guided bar with your hands about shoulder-width apart.",
+    "how.execution.0.text": "Lie under the guided bar with your hands about shoulder-width apart.",
+    "how.execution.1.text": "Bend your elbows and lower the bar toward the upper chest. Press until your arms straighten.",
+    "how.mistakes.0": "Keep your wrists aligned and control the bottom of the descent.",
+    "length.text": "The guided path combines elbow flexion and shoulder motion. Elbow flexion lengthens the triceps during lowering. Mechanical estimate."
+  },
+  "triceps_dip": {
+    "name": "Triceps dip",
+    "aliases.0": "upright parallel-bar dip",
+    "summary": "Support yourself on the parallel bars with your torso upright and feet hanging. Lower by bending your elbows and press the bars to rise.",
+    "how.setup.0": "Support yourself on the parallel bars with your torso upright and feet hanging.",
+    "how.execution.0.text": "Support yourself on the parallel bars with your torso upright and feet hanging.",
+    "how.execution.1.text": "Lower by bending your elbows and press the bars to rise.",
+    "how.mistakes.0": "Avoid swinging your legs for momentum.",
+    "length.text": "Body weight resists elbow extension as the torso rises. Mechanical estimate."
+  },
+  "dumbbell_skull_crusher": {
+    "name": "Dumbbell skull crusher",
+    "aliases.0": "lying dumbbell triceps extension",
+    "summary": "Lie on the bench with a dumbbell in each hand and your upper arms angled slightly back. Bend the elbows and lower the dumbbells beside your head.",
+    "how.setup.0": "Lie on the bench with a dumbbell in each hand and your upper arms angled slightly back.",
+    "how.execution.0.text": "Lie on the bench with a dumbbell in each hand and your upper arms angled slightly back.",
+    "how.execution.1.text": "Bend the elbows and lower the dumbbells beside your head. Straighten your elbows to return.",
+    "how.mistakes.0": "Keep your upper arms steady as your forearms move.",
+    "length.text": "The upper-arm angle lengthens the long head and maintains torque near the bottom. Mechanical estimate."
+  },
+  "cable_wrist_curl": {
+    "name": "Cable wrist curl",
+    "aliases.0": "wrist flexion on cable",
+    "summary": "Sit facing the low pulley with your forearms supported and palms up. Curl your wrists and return slowly into extension.",
+    "how.setup.0": "Sit facing the low pulley with your forearms supported and palms up.",
+    "how.execution.0.text": "Sit facing the low pulley with your forearms supported and palms up.",
+    "how.execution.1.text": "Curl your wrists and return slowly into extension.",
+    "how.mistakes.0": "Keep your forearms on the support.",
+    "length.text": "The cable maintains resistance with the wrist extended. Mechanical estimate."
+  },
+  "ab_wheel_rollout": {
+    "name": "Ab wheel rollout",
+    "aliases.0": "kneeling ab rollout",
+    "summary": "Kneel with the wheel in front and both hands on the handles. Roll the wheel forward and pull it back while controlling your torso.",
+    "how.setup.0": "Kneel with the wheel in front and both hands on the handles.",
+    "how.execution.0.text": "Kneel with the wheel in front and both hands on the handles.",
+    "how.execution.1.text": "Roll the wheel forward and pull it back while controlling your torso.",
+    "how.mistakes.0": "Shorten the rollout if your lower back arches.",
+    "length.text": "The farther the wheel rolls, the longer the lever tending to extend the torso. In a comparison with 21 participants, the rollout was among the exercises producing the highest rectus abdominis electrical activity. The measurement was immediate."
+  },
+  "decline_crunch": {
+    "name": "Decline crunch",
+    "aliases.0": "weighted decline crunch",
+    "summary": "Secure your legs on the bench and hold the plate against your chest. Curl your ribs toward your pelvis.",
+    "how.setup.0": "Secure your legs on the bench and hold the plate against your chest.",
+    "how.execution.0.text": "Secure your legs on the bench and hold the plate against your chest.",
+    "how.execution.1.text": "Curl your ribs toward your pelvis. Lower slowly back onto the pad.",
+    "how.mistakes.0": "Limit the rise to trunk flexion.",
+    "length.text": "The weight of the torso and plate creates torque early in the curl. Mechanical estimate."
+  },
+  "reverse_crunch": {
+    "name": "Reverse crunch",
+    "aliases.0": "reverse abdominal curl",
+    "summary": "Lie on the floor with your hips and knees bent. Curl your pelvis until your tailbone lifts.",
+    "how.setup.0": "Lie on the floor with your hips and knees bent.",
+    "how.execution.0.text": "Lie on the floor with your hips and knees bent.",
+    "how.execution.1.text": "Curl your pelvis until your tailbone lifts. Uncurl slowly.",
+    "how.mistakes.0": "Avoid swinging your legs to gain height.",
+    "length.text": "The abdominals shorten as the pelvis rotates toward the ribs. Mechanical estimate."
+  },
+  "hanging_knee_raise": {
+    "name": "Hanging knee raise",
+    "aliases.0": "captain’s chair knee raise",
+    "summary": "Rest your forearms on the captain’s chair and let your legs hang. Raise your knees and curl your pelvis at the top.",
+    "how.setup.0": "Rest your forearms on the captain’s chair and let your legs hang.",
+    "how.execution.0.text": "Rest your forearms on the captain’s chair and let your legs hang.",
+    "how.execution.1.text": "Raise your knees and curl your pelvis at the top. Lower slowly.",
+    "how.mistakes.0": "Avoid using leg swing to start the movement.",
+    "length.text": "The hip flexors raise the thighs and the abdominals contribute as the pelvis curls. Mechanical estimate."
+  },
+  "lying_leg_raise": {
+    "name": "Lying leg raise",
+    "aliases.0": "supine leg raise",
+    "summary": "Lie on your back with ankle weights and your legs extended. Raise both legs together and lower under control.",
+    "how.setup.0": "Lie on your back with ankle weights and your legs extended.",
+    "how.execution.0.text": "Lie on your back with ankle weights and your legs extended.",
+    "how.execution.1.text": "Raise both legs together and lower under control.",
+    "how.mistakes.0": "Limit lowering to the range where you can control your pelvis.",
+    "length.text": "The load is farther from the hip’s vertical line as the legs approach the floor. Mechanical estimate."
+  },
+  "side_back_extension": {
+    "name": "45° side bend",
+    "aliases.0": "side bend on hyperextension bench",
+    "summary": "Support one hip sideways on the bench and secure your feet. Lower your ribs and return by bending through the side of your torso.",
+    "how.setup.0": "Support one hip sideways on the bench and secure your feet.",
+    "how.execution.0.text": "Support one hip sideways on the bench and secure your feet.",
+    "how.execution.1.text": "Lower your ribs and return by bending through the side of your torso.",
+    "how.mistakes.0": "Keep your chest facing the same direction.",
+    "length.text": "Gravity creates a lateral torque on the torso that peaks near horizontal. Mechanical estimate."
+  },
+  "neck_flexion": {
+    "name": "Neck flexion",
+    "aliases.0": "supine neck curl",
+    "summary": "Lie with your head beyond the end of the bench and steady the plate with your hands. Bring your chin toward your chest and return slowly.",
+    "how.setup.0": "Lie with your head beyond the end of the bench and steady the plate with your hands.",
+    "how.execution.0.text": "Lie with your head beyond the end of the bench and steady the plate with your hands.",
+    "how.execution.1.text": "Bring your chin toward your chest and return slowly.",
+    "how.mistakes.0": "Keep your torso supported and control the arc.",
+    "length.text": "Gravity creates more torque with the head near horizontal. Mechanical estimate."
+  },
+  "neck_extension": {
+    "name": "Neck extension",
+    "aliases.0": "prone neck extension",
+    "summary": "Lie face down with your head beyond the end and steady the plate with your hands. Raise your head until it aligns with your torso.",
+    "how.setup.0": "Lie face down with your head beyond the end and steady the plate with your hands.",
+    "how.execution.0.text": "Lie face down with your head beyond the end and steady the plate with your hands.",
+    "how.execution.1.text": "Raise your head until it aligns with your torso. Lower slowly.",
+    "how.mistakes.0": "Avoid extending beyond alignment with the torso at the top.",
+    "length.text": "Gravity torque increases as the head approaches horizontal. The group that added neck extension increased total cervical muscle area from 19.5 to 22.0 cm² over 12 weeks, as measured by MRI."
+  },
+  "single_leg_calf_raise": {
+    "name": "Single-leg calf raise",
+    "aliases.0": "one-leg heel raise",
+    "summary": "Place the ball of one foot on the step and hold a dumbbell. Lower your heel, then rise onto the ball of your foot.",
+    "how.setup.0": "Place the ball of one foot on the step and hold a dumbbell.",
+    "how.execution.0.text": "Place the ball of one foot on the step and hold a dumbbell.",
+    "how.execution.1.text": "Lower your heel, then rise onto the ball of your foot. Lower slowly.",
+    "how.mistakes.0": "Keep the supporting knee nearly straight.",
+    "length.text": "The step lets the heel drop and loads the calf at a longer length. Over 12 weeks, single-leg standing calf training increased lateral gastrocnemius volume 12.4% versus 1.7% seated. The study used a standing machine."
+  },
+  "donkey_calf_raise": {
+    "name": "Donkey calf raise",
+    "aliases.0": "donkey calf machine",
+    "summary": "Lean forward, place the balls of your feet on the step, and adjust the pad over the pelvis. Rise onto the balls of your feet and lower your heels under control.",
+    "how.setup.0": "Lean forward, place the balls of your feet on the step, and adjust the pad over the pelvis.",
+    "how.execution.0.text": "Lean forward, place the balls of your feet on the step, and adjust the pad over the pelvis.",
+    "how.execution.1.text": "Rise onto the balls of your feet and lower your heels under control.",
+    "how.mistakes.0": "Keep your knees nearly straight as you move through the ankles.",
+    "length.text": "Dorsiflexion below the step lengthens the gastrocnemius with straight knees. Mechanical estimate."
+  },
+  "donkey_kick": {
+    "name": "Donkey kick",
+    "aliases.0": "quadruped hip extension",
+    "summary": "Start on hands and knees with an ankle weight on the working leg. Lift your thigh behind you with the knee bent.",
+    "how.setup.0": "Start on hands and knees with an ankle weight on the working leg.",
+    "how.execution.0.text": "Start on hands and knees with an ankle weight on the working leg.",
+    "how.execution.1.text": "Lift your thigh behind you with the knee bent. Return slowly.",
+    "how.mistakes.0": "Avoid using lower-back extension to lift the thigh.",
+    "length.text": "The ankle weight increases torque as the thigh rises and the glute shortens. Mechanical estimate."
+  },
+  "fire_hydrant": {
+    "name": "Fire hydrant",
+    "aliases.0": "weighted fire hydrant",
+    "summary": "Start on hands and knees with an ankle weight on the working leg. Raise the knee out to the side without straightening it.",
+    "how.setup.0": "Start on hands and knees with an ankle weight on the working leg.",
+    "how.execution.0.text": "Start on hands and knees with an ankle weight on the working leg.",
+    "how.execution.1.text": "Raise the knee out to the side without straightening it. Lower slowly.",
+    "how.mistakes.0": "Keep your pelvis level as the leg opens.",
+    "length.text": "Gravity creates more torque as the leg moves away from the floor. Mechanical estimate."
+  },
+  "side_lying_hip_abduction": {
+    "name": "Side-lying hip abduction",
+    "aliases.0": "weighted side leg raise",
+    "summary": "Lie on your side with the top leg straight and an ankle weight near the ankle. Lift your top leg to the side and lower under control.",
+    "how.setup.0": "Lie on your side with the top leg straight and an ankle weight near the ankle.",
+    "how.execution.0.text": "Lie on your side with the top leg straight and an ankle weight near the ankle.",
+    "how.execution.1.text": "Lift your top leg to the side and lower under control.",
+    "how.mistakes.0": "Keep your hips stacked and your toes pointing forward.",
+    "length.text": "Gravity creates more torque when the leg is close to horizontal. Mechanical estimate."
+  },
+  "ankle_weight_leg_curl": {
+    "name": "Standing ankle-weight leg curl",
+    "aliases.0": "ankle-weight hamstring curl",
+    "summary": "Stand beside a support with an ankle weight on the working leg. Bend the knee to bring your heel back.",
+    "how.setup.0": "Stand beside a support with an ankle weight on the working leg.",
+    "how.execution.0.text": "Stand beside a support with an ankle weight on the working leg.",
+    "how.execution.1.text": "Bend the knee to bring your heel back. Straighten it slowly.",
+    "how.mistakes.0": "Keep your thigh still beside the supporting leg.",
+    "length.text": "The ankle weight creates more torque as the shin approaches horizontal. With different equipment, seated and prone curls increased hamstring volume by 14% and 9% over 12 weeks. The comparison did not include ankle weights."
+  },
+  "copenhagen_adduction": {
+    "name": "Copenhagen adduction",
+    "aliases.0": "dynamic Copenhagen plank",
+    "summary": "Support yourself on your forearm and place your top leg on the bench. Raise your hips and bring the bottom leg toward the supported leg.",
+    "how.setup.0": "Support yourself on your forearm and place your top leg on the bench.",
+    "how.execution.0.text": "Support yourself on your forearm and place your top leg on the bench.",
+    "how.execution.1.text": "Raise your hips and bring the bottom leg toward the supported leg. Lower under control.",
+    "how.mistakes.0": "Keep your shoulders and hips facing sideways.",
+    "length.text": "Body weight creates a lever against the adductors of the supported leg. Over eight weeks, football players who performed Copenhagen adduction gained 35.7% in eccentric adduction strength. The outcome was strength."
   }
 }

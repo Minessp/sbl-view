@@ -6376,5 +6376,1675 @@
         "Evite recolher os cotovelos em direção à cintura."
       ]
     }
+  },
+  {
+    "id": "dumbbell_curl",
+    "unilateral": true,
+    "name": "Rosca alternada",
+    "aliases": [
+      "Rosca com halteres alternada"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "consolidado",
+    "summary": "Com um halter em cada mão, deixe o braço junto ao corpo. Dobre um cotovelo e vire a palma para cima.",
+    "how": {
+      "setup": [
+        "Com um halter em cada mão, deixe o braço junto ao corpo."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Com um halter em cada mão, deixe o braço junto ao corpo."
+        },
+        {
+          "u": 1,
+          "text": "Dobre um cotovelo e vire a palma para cima. Baixe antes de trocar de lado."
+        }
+      ],
+      "mistakes": [
+        "Se o tronco balançar, reduza a carga."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "biceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O halter exige mais torque quando o antebraço cruza a horizontal. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "dumbbell_preacher_curl",
+    "unilateral": true,
+    "name": "Rosca Scott unilateral",
+    "aliases": [
+      "Scott com halter"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie o braço no banco Scott com a palma voltada para cima. Feche o cotovelo.",
+    "how": {
+      "setup": [
+        "Apoie o braço no banco Scott com a palma voltada para cima."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie o braço no banco Scott com a palma voltada para cima."
+        },
+        {
+          "u": 1,
+          "text": "Feche o cotovelo. Baixe até o braço quase estender."
+        }
+      ],
+      "mistakes": [
+        "Mantenha o braço em contato com o estofado."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "biceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A gravidade oferece resistência já no início da subida. Após oito semanas, o aumento da espessura distal dos flexores do cotovelo foi 0,10 cm maior na Scott que na inclinada.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "kassiano2025_preacher_incline"
+        }
+      ],
+      "confidence": "provavel"
+    }
+  },
+  {
+    "id": "machine_preacher_curl",
+    "name": "Rosca Scott na máquina",
+    "aliases": [
+      "Scott articulada"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "hipotese",
+    "summary": "Ajuste o assento e apoie os braços no estofado. Puxe a alavanca dobrando os cotovelos.",
+    "how": {
+      "setup": [
+        "Ajuste o assento e apoie os braços no estofado."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Ajuste o assento e apoie os braços no estofado."
+        },
+        {
+          "u": 1,
+          "text": "Puxe a alavanca dobrando os cotovelos. Volte devagar."
+        }
+      ],
+      "mistakes": [
+        "Alinhe os cotovelos com o eixo da máquina."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "biceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O braço apoiado limita o movimento do ombro e a alavanca mantém resistência ao longo do arco. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "hammer_preacher_curl",
+    "unilateral": true,
+    "name": "Rosca Scott martelo",
+    "aliases": [
+      "Scott neutra"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie o braço no banco Scott com o polegar para cima. Dobre o cotovelo mantendo a pegada neutra.",
+    "how": {
+      "setup": [
+        "Apoie o braço no banco Scott com o polegar para cima."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie o braço no banco Scott com o polegar para cima."
+        },
+        {
+          "u": 1,
+          "text": "Dobre o cotovelo mantendo a pegada neutra. Desça sob controle."
+        }
+      ],
+      "mistakes": [
+        "Evite dobrar o punho para completar a subida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A inclinação do apoio desloca a maior resistência do halter para o começo da subida. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_hammer_curl",
+    "name": "Rosca martelo na polia",
+    "aliases": [
+      "Martelo com corda"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Fique de frente para a polia baixa e segure a corda com os polegares para cima. Dobre os cotovelos.",
+    "how": {
+      "setup": [
+        "Fique de frente para a polia baixa e segure a corda com os polegares para cima."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Fique de frente para a polia baixa e segure a corda com os polegares para cima."
+        },
+        {
+          "u": 1,
+          "text": "Dobre os cotovelos. Baixe a corda sem deixar a pilha repousar."
+        }
+      ],
+      "mistakes": [
+        "Mantenha os cotovelos perto do tronco."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_brachii",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A direção oblíqua do cabo muda o ponto de maior torque ao longo da repetição. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "high_cable_curl",
+    "unilateral": true,
+    "name": "Rosca na polia alta",
+    "aliases": [
+      "Rosca de bíceps na polia alta"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Fique de lado para a polia com o braço levantado e a palma para cima. Traga o pegador em direção à cabeça dobrando o cotovelo.",
+    "how": {
+      "setup": [
+        "Fique de lado para a polia com o braço levantado e a palma para cima."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Fique de lado para a polia com o braço levantado e a palma para cima."
+        },
+        {
+          "u": 1,
+          "text": "Traga o pegador em direção à cabeça dobrando o cotovelo. Abra o braço devagar."
+        }
+      ],
+      "mistakes": [
+        "Evite deixar o cotovelo cair durante a rosca."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "biceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "A resistência vem de fora e mantém torque perto da posição encurtada. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "concentration_curl",
+    "unilateral": true,
+    "name": "Rosca concentrada",
+    "aliases": [
+      "Rosca concentrada sentada"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Sente-se com os pés afastados e apoie o braço na parte interna da coxa. Suba o halter dobrando o cotovelo.",
+    "how": {
+      "setup": [
+        "Sente-se com os pés afastados e apoie o braço na parte interna da coxa."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Sente-se com os pés afastados e apoie o braço na parte interna da coxa."
+        },
+        {
+          "u": 1,
+          "text": "Suba o halter dobrando o cotovelo. Desça até quase estender o braço."
+        }
+      ],
+      "mistakes": [
+        "Mantenha o cotovelo junto à coxa."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "biceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachioradialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O apoio limita o balanço e o halter pesa mais com o antebraço na horizontal. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "lying_dumbbell_curl",
+    "name": "Rosca deitado",
+    "aliases": [
+      "Rosca supina com halteres"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "hipotese",
+    "summary": "Deite de costas e deixe os braços pendentes ao lado do banco. Dobre os cotovelos com as palmas para cima.",
+    "how": {
+      "setup": [
+        "Deite de costas e deixe os braços pendentes ao lado do banco."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite de costas e deixe os braços pendentes ao lado do banco."
+        },
+        {
+          "u": 1,
+          "text": "Dobre os cotovelos com as palmas para cima. Baixe sem mover os ombros."
+        }
+      ],
+      "mistakes": [
+        "Deixe os halteres livres ao lado do estofado."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "biceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "brachialis",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O ombro fica estendido e alonga o bíceps; o torque do halter cresce quando o antebraço se aproxima da horizontal. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "katana_extension",
+    "unilateral": true,
+    "name": "Extensão katana",
+    "aliases": [
+      "Tríceps katana"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "hipotese",
+    "summary": "De costas para a polia, leve o pegador por trás da cabeça com um braço. Estenda o cotovelo para cima e à frente.",
+    "how": {
+      "setup": [
+        "De costas para a polia, leve o pegador por trás da cabeça com um braço."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "De costas para a polia, leve o pegador por trás da cabeça com um braço."
+        },
+        {
+          "u": 1,
+          "text": "Estenda o cotovelo para cima e à frente. Volte com controle."
+        }
+      ],
+      "mistakes": [
+        "Evite arquear a lombar quando levantar o braço."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A elevação do braço mantém a cabeça longa do tríceps alongada, com resistência do cabo na descida. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cross_body_cable_extension",
+    "unilateral": true,
+    "name": "Extensão de tríceps cruzada",
+    "aliases": [
+      "Tríceps cruzado na polia"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Use a polia alta do lado oposto e comece com a mão em frente ao peito. Estenda o cotovelo na diagonal em direção ao quadril.",
+    "how": {
+      "setup": [
+        "Use a polia alta do lado oposto e comece com a mão em frente ao peito."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Use a polia alta do lado oposto e comece com a mão em frente ao peito."
+        },
+        {
+          "u": 1,
+          "text": "Estenda o cotovelo na diagonal em direção ao quadril. Retorne sem girar."
+        }
+      ],
+      "mistakes": [
+        "Segure o braço parado e deixe o antebraço fazer o percurso."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O cabo oblíquo muda o braço de momento conforme o antebraço cruza o corpo. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "single_arm_pushdown",
+    "unilateral": true,
+    "name": "Tríceps unilateral na polia",
+    "aliases": [
+      "Pushdown unilateral"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Use uma alça na polia alta com o cotovelo junto ao tronco. Empurre a alça para baixo até estender o cotovelo.",
+    "how": {
+      "setup": [
+        "Use uma alça na polia alta com o cotovelo junto ao tronco."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Use uma alça na polia alta com o cotovelo junto ao tronco."
+        },
+        {
+          "u": 1,
+          "text": "Empurre a alça para baixo até estender o cotovelo. Volte com controle."
+        }
+      ],
+      "mistakes": [
+        "Evite avançar o ombro na descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "O braço ao lado do tronco deixa a cabeça longa mais curta do que na extensão acima da cabeça. Após 12 semanas de extensões no cabo, a cabeça longa cresceu 19,6% com o braço ao lado do corpo e 28,5% acima da cabeça.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "maeo2023_triceps"
+        }
+      ],
+      "confidence": "provavel"
+    }
+  },
+  {
+    "id": "jm_press",
+    "name": "JM press no Smith",
+    "aliases": [
+      "JM no Smith"
+    ],
+    "pattern": "empurrar_horizontal",
+    "equipment": [
+      "smith",
+      "banco"
+    ],
+    "status": "hipotese",
+    "summary": "Deite sob a barra guiada com pegada próxima à largura dos ombros. Dobre os cotovelos trazendo a barra na direção do peito alto.",
+    "how": {
+      "setup": [
+        "Deite sob a barra guiada com pegada próxima à largura dos ombros."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite sob a barra guiada com pegada próxima à largura dos ombros."
+        },
+        {
+          "u": 1,
+          "text": "Dobre os cotovelos trazendo a barra na direção do peito alto. Empurre até estender os braços."
+        }
+      ],
+      "mistakes": [
+        "Mantenha os punhos alinhados e controle o fim da descida."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "pectoralis_major",
+        "role": "alvo"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista",
+        "parts": [
+          "deltoid_ant"
+        ]
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O caminho guiado combina flexão do cotovelo e movimento do ombro. A flexão do cotovelo alonga o tríceps na descida. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "triceps_dip",
+    "name": "Paralelas para tríceps",
+    "aliases": [
+      "Mergulho para tríceps"
+    ],
+    "pattern": "empurrar_vertical",
+    "equipment": [
+      "paralelas"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie-se nas paralelas com o tronco ereto e os pés suspensos. Desça dobrando os cotovelos e empurre as barras para subir.",
+    "how": {
+      "setup": [
+        "Apoie-se nas paralelas com o tronco ereto e os pés suspensos."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie-se nas paralelas com o tronco ereto e os pés suspensos."
+        },
+        {
+          "u": 1,
+          "text": "Desça dobrando os cotovelos e empurre as barras para subir."
+        }
+      ],
+      "mistakes": [
+        "Evite ganhar impulso balançando as pernas."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      },
+      {
+        "muscle": "pectoralis_major",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "deltoid",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O peso do corpo cria resistência à extensão do cotovelo enquanto o tronco sobe. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "dumbbell_skull_crusher",
+    "name": "Tríceps testa com halteres",
+    "aliases": [
+      "Testa com halteres"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Deite no banco com um halter em cada mão e o braço apontando ligeiramente para trás. Dobre os cotovelos e leve os halteres ao lado da cabeça.",
+    "how": {
+      "setup": [
+        "Deite no banco com um halter em cada mão e o braço apontando ligeiramente para trás."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite no banco com um halter em cada mão e o braço apontando ligeiramente para trás."
+        },
+        {
+          "u": 1,
+          "text": "Dobre os cotovelos e leve os halteres ao lado da cabeça. Estenda os cotovelos para voltar."
+        }
+      ],
+      "mistakes": [
+        "Mantenha os braços estáveis enquanto os antebraços se movem."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "triceps_brachii",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A inclinação do braço mantém a cabeça longa alongada e preserva torque perto do fundo. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "cable_wrist_curl",
+    "name": "Flexão de punho na polia",
+    "aliases": [
+      "Rosca de punho no cabo"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "polia"
+    ],
+    "status": "consolidado",
+    "summary": "Sente-se diante da polia baixa com os antebraços apoiados e as palmas para cima. Dobre os punhos e retorne devagar até estendê-los.",
+    "how": {
+      "setup": [
+        "Sente-se diante da polia baixa com os antebraços apoiados e as palmas para cima."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Sente-se diante da polia baixa com os antebraços apoiados e as palmas para cima."
+        },
+        {
+          "u": 1,
+          "text": "Dobre os punhos e retorne devagar até estendê-los."
+        }
+      ],
+      "mistakes": [
+        "Mantenha os antebraços no apoio."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "forearm_flexors",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O cabo mantém a resistência quando o punho está estendido. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "ab_wheel_rollout",
+    "name": "Roda abdominal",
+    "aliases": [
+      "Abdominal com roda"
+    ],
+    "pattern": "core",
+    "equipment": [
+      "roda_abdominal"
+    ],
+    "status": "consolidado",
+    "summary": "Ajoelhe-se com a roda à frente e as duas mãos no eixo. Role a roda para a frente e puxe-a de volta sem perder o controle do tronco.",
+    "how": {
+      "setup": [
+        "Ajoelhe-se com a roda à frente e as duas mãos no eixo."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Ajoelhe-se com a roda à frente e as duas mãos no eixo."
+        },
+        {
+          "u": 1,
+          "text": "Role a roda para a frente e puxe-a de volta sem perder o controle do tronco."
+        }
+      ],
+      "mistakes": [
+        "Encurte a saída se a lombar arquear."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "rectus_abdominis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "external_oblique",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "internal_oblique",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "Quanto mais longe a roda, maior a alavanca que tenta estender o tronco. Numa comparação com 21 participantes, a roda ficou entre os exercícios com maior atividade elétrica do reto abdominal. A medição foi imediata.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "escamilla2006_ab_wheel"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "decline_crunch",
+    "name": "Abdominal declinado",
+    "aliases": [
+      "Crunch declinado"
+    ],
+    "pattern": "core",
+    "equipment": [
+      "banco",
+      "anilha"
+    ],
+    "status": "consolidado",
+    "summary": "Prenda as pernas no banco e segure a anilha contra o peito. Enrole as costelas em direção à pelve.",
+    "how": {
+      "setup": [
+        "Prenda as pernas no banco e segure a anilha contra o peito."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Prenda as pernas no banco e segure a anilha contra o peito."
+        },
+        {
+          "u": 1,
+          "text": "Enrole as costelas em direção à pelve. Desça devagar até apoiar de novo."
+        }
+      ],
+      "mistakes": [
+        "Limite a subida à flexão do tronco."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "rectus_abdominis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "external_oblique",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "internal_oblique",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O peso do tronco e da anilha cria torque desde o início da flexão. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "reverse_crunch",
+    "name": "Abdominal reverso",
+    "aliases": [
+      "Crunch inverso"
+    ],
+    "pattern": "core",
+    "equipment": [
+      "peso_corporal"
+    ],
+    "status": "consolidado",
+    "summary": "Deite no chão com os quadris e joelhos fletidos. Enrole a pelve até o cóccix sair do chão.",
+    "how": {
+      "setup": [
+        "Deite no chão com os quadris e joelhos fletidos."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite no chão com os quadris e joelhos fletidos."
+        },
+        {
+          "u": 1,
+          "text": "Enrole a pelve até o cóccix sair do chão. Desenrole devagar."
+        }
+      ],
+      "mistakes": [
+        "Evite embalar as pernas para ganhar altura."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "rectus_abdominis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "external_oblique",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "internal_oblique",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "O abdome encurta quando a pelve gira em direção às costelas. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "hanging_knee_raise",
+    "name": "Elevação de joelhos",
+    "aliases": [
+      "Elevação de joelhos na cadeira romana"
+    ],
+    "pattern": "core",
+    "equipment": [
+      "paralelas"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie os antebraços na cadeira romana e deixe as pernas suspensas. Levante os joelhos e enrole a pelve no fim.",
+    "how": {
+      "setup": [
+        "Apoie os antebraços na cadeira romana e deixe as pernas suspensas."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie os antebraços na cadeira romana e deixe as pernas suspensas."
+        },
+        {
+          "u": 1,
+          "text": "Levante os joelhos e enrole a pelve no fim. Abaixe devagar."
+        }
+      ],
+      "mistakes": [
+        "Evite impulsionar o movimento com o balanço das pernas."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "iliopsoas",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_abdominis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "external_oblique",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "Os flexores elevam as coxas e o abdome contribui ao enrolar a pelve. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "lying_leg_raise",
+    "name": "Elevação de pernas deitado",
+    "aliases": [
+      "Elevação de pernas com caneleira"
+    ],
+    "pattern": "core",
+    "equipment": [
+      "caneleira"
+    ],
+    "status": "consolidado",
+    "summary": "Deite de costas com caneleiras e as pernas estendidas. Eleve as pernas juntas e abaixe sob controle.",
+    "how": {
+      "setup": [
+        "Deite de costas com caneleiras e as pernas estendidas."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite de costas com caneleiras e as pernas estendidas."
+        },
+        {
+          "u": 1,
+          "text": "Eleve as pernas juntas e abaixe sob controle."
+        }
+      ],
+      "mistakes": [
+        "Limite a descida ao ponto em que consegue controlar a pelve."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "iliopsoas",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_abdominis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "rectus_femoris",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "external_oblique",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O peso fica mais longe da vertical do quadril quando as pernas se aproximam do chão. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "side_back_extension",
+    "unilateral": true,
+    "name": "Inclinação lateral no banco 45°",
+    "aliases": [
+      "Flexão lateral no banco 45 graus"
+    ],
+    "pattern": "core",
+    "equipment": [
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie o quadril de lado no banco e firme os pés. Incline as costelas para baixo e volte pela lateral do tronco.",
+    "how": {
+      "setup": [
+        "Apoie o quadril de lado no banco e firme os pés."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie o quadril de lado no banco e firme os pés."
+        },
+        {
+          "u": 1,
+          "text": "Incline as costelas para baixo e volte pela lateral do tronco."
+        }
+      ],
+      "mistakes": [
+        "Mantenha o peito voltado na mesma direção."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "external_oblique",
+        "role": "alvo"
+      },
+      {
+        "muscle": "internal_oblique",
+        "role": "alvo"
+      },
+      {
+        "muscle": "erector_spinae",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A gravidade cria torque lateral sobre o tronco, maior perto da horizontal. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "neck_flexion",
+    "name": "Flexão de pescoço",
+    "aliases": [
+      "Flexão cervical"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "anilha",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Deite com a cabeça além da borda do banco e estabilize a anilha com as mãos. Traga o queixo em direção ao peito e retorne lentamente.",
+    "how": {
+      "setup": [
+        "Deite com a cabeça além da borda do banco e estabilize a anilha com as mãos."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite com a cabeça além da borda do banco e estabilize a anilha com as mãos."
+        },
+        {
+          "u": 1,
+          "text": "Traga o queixo em direção ao peito e retorne lentamente."
+        }
+      ],
+      "mistakes": [
+        "Mantenha o tronco apoiado e faça o arco de forma controlada."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "longus_colli",
+        "role": "alvo"
+      },
+      {
+        "muscle": "longus_capitis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "sternocleidomastoid",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A gravidade cria mais torque com a cabeça perto da horizontal. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "neck_extension",
+    "name": "Extensão de pescoço",
+    "aliases": [
+      "Extensão cervical"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "anilha",
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Deite de bruços com a cabeça além da borda e estabilize a anilha com as mãos. Eleve a cabeça até alinhar com o tronco.",
+    "how": {
+      "setup": [
+        "Deite de bruços com a cabeça além da borda e estabilize a anilha com as mãos."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite de bruços com a cabeça além da borda e estabilize a anilha com as mãos."
+        },
+        {
+          "u": 1,
+          "text": "Eleve a cabeça até alinhar com o tronco. Desça devagar."
+        }
+      ],
+      "mistakes": [
+        "Evite passar do alinhamento do tronco no alto."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "splenius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semispinalis",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "O torque da gravidade aumenta à medida que a cabeça se aproxima da horizontal. No grupo que adicionou extensão cervical ao treino, a área muscular cervical total medida por ressonância passou de 19,5 para 22,0 cm² em 12 semanas.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "conley1997_neck"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "single_leg_calf_raise",
+    "unilateral": true,
+    "name": "Panturrilha unilateral",
+    "aliases": [
+      "Elevação de panturrilha em uma perna"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "halteres"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie o antepé no degrau e segure um halter. Baixe o calcanhar e fique na ponta do pé.",
+    "how": {
+      "setup": [
+        "Apoie o antepé no degrau e segure um halter."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie o antepé no degrau e segure um halter."
+        },
+        {
+          "u": 1,
+          "text": "Baixe o calcanhar e fique na ponta do pé. Faça a descida devagar."
+        }
+      ],
+      "mistakes": [
+        "Mantenha o joelho da perna de apoio quase estendido."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gastrocnemius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "soleus",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "O degrau permite descer o calcanhar e carregar a panturrilha alongada. Em 12 semanas, a panturrilha unilateral em pé aumentou o gastrocnêmio lateral em 12,4%, contra 1,7% sentada. O estudo usou máquina em pé.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "kinoshita2023_calf"
+        }
+      ],
+      "confidence": "provavel"
+    }
+  },
+  {
+    "id": "donkey_calf_raise",
+    "name": "Panturrilha burrinho",
+    "aliases": [
+      "Panturrilha inclinada na máquina"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "maquina"
+    ],
+    "status": "consolidado",
+    "summary": "Incline o tronco, apoie os antepés no degrau e ajuste a almofada sobre a pelve. Suba na ponta dos pés e deixe os calcanhares descerem sob controle.",
+    "how": {
+      "setup": [
+        "Incline o tronco, apoie os antepés no degrau e ajuste a almofada sobre a pelve."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Incline o tronco, apoie os antepés no degrau e ajuste a almofada sobre a pelve."
+        },
+        {
+          "u": 1,
+          "text": "Suba na ponta dos pés e deixe os calcanhares descerem sob controle."
+        }
+      ],
+      "mistakes": [
+        "Mantenha os joelhos quase estendidos enquanto move os tornozelos."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gastrocnemius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "soleus",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A dorsiflexão abaixo do degrau alonga o gastrocnêmio com os joelhos estendidos. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "donkey_kick",
+    "unilateral": true,
+    "name": "Coice em quatro apoios",
+    "aliases": [
+      "Extensão de quadril em quatro apoios"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "caneleira"
+    ],
+    "status": "hipotese",
+    "summary": "Apoie mãos e joelhos no chão e coloque a caneleira na perna que vai trabalhar. Eleve a coxa para trás com o joelho dobrado.",
+    "how": {
+      "setup": [
+        "Apoie mãos e joelhos no chão e coloque a caneleira na perna que vai trabalhar."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie mãos e joelhos no chão e coloque a caneleira na perna que vai trabalhar."
+        },
+        {
+          "u": 1,
+          "text": "Eleve a coxa para trás com o joelho dobrado. Traga a perna de volta devagar."
+        }
+      ],
+      "mistakes": [
+        "Evite usar a extensão da lombar para elevar a coxa."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_maximus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semimembranosus",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "A caneleira aumenta o torque quando a coxa sobe e o glúteo encurta. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "fire_hydrant",
+    "unilateral": true,
+    "name": "Abdução em quatro apoios",
+    "aliases": [
+      "Hidrante com caneleira"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "caneleira"
+    ],
+    "status": "hipotese",
+    "summary": "Apoie mãos e joelhos no chão com uma caneleira na perna de trabalho. Abra o joelho para o lado sem estendê-lo.",
+    "how": {
+      "setup": [
+        "Apoie mãos e joelhos no chão com uma caneleira na perna de trabalho."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie mãos e joelhos no chão com uma caneleira na perna de trabalho."
+        },
+        {
+          "u": 1,
+          "text": "Abra o joelho para o lado sem estendê-lo. Abaixe devagar."
+        }
+      ],
+      "mistakes": [
+        "Mantenha a pelve nivelada enquanto a perna abre."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_medius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_minimus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "tensor_fasciae_latae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "encurtado",
+      "text": "A gravidade oferece mais torque conforme a perna se afasta do chão. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "side_lying_hip_abduction",
+    "unilateral": true,
+    "name": "Abdução deitado de lado",
+    "aliases": [
+      "Abdução lateral com caneleira"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "caneleira"
+    ],
+    "status": "consolidado",
+    "summary": "Deite de lado com a perna de cima estendida e a caneleira perto do tornozelo. Eleve a perna de cima para o lado e abaixe sob controle.",
+    "how": {
+      "setup": [
+        "Deite de lado com a perna de cima estendida e a caneleira perto do tornozelo."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Deite de lado com a perna de cima estendida e a caneleira perto do tornozelo."
+        },
+        {
+          "u": 1,
+          "text": "Eleve a perna de cima para o lado e abaixe sob controle."
+        }
+      ],
+      "mistakes": [
+        "Mantenha a pelve empilhada e a ponta do pé para a frente."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "gluteus_medius",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gluteus_minimus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "tensor_fasciae_latae",
+        "role": "sinergista"
+      },
+      {
+        "muscle": "gluteus_maximus",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "alongado",
+      "text": "A gravidade cobra mais torque quando a perna está próxima da horizontal. Estimativa mecânica.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "ankle_weight_leg_curl",
+    "unilateral": true,
+    "name": "Flexão de joelho em pé com caneleira",
+    "aliases": [
+      "Rosca de perna com caneleira"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "caneleira"
+    ],
+    "status": "consolidado",
+    "summary": "Fique em pé ao lado de um apoio com uma caneleira na perna de trabalho. Dobre o joelho para levar o calcanhar para trás.",
+    "how": {
+      "setup": [
+        "Fique em pé ao lado de um apoio com uma caneleira na perna de trabalho."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Fique em pé ao lado de um apoio com uma caneleira na perna de trabalho."
+        },
+        {
+          "u": 1,
+          "text": "Dobre o joelho para levar o calcanhar para trás. Estenda-o lentamente."
+        }
+      ],
+      "mistakes": [
+        "Mantenha a coxa parada ao lado da perna de apoio."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "semimembranosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "semitendinosus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "biceps_femoris",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gastrocnemius",
+        "role": "sinergista"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "A caneleira oferece mais torque quando a canela se aproxima da horizontal. Em outro implemento, flexão sentada e deitada aumentaram o volume dos isquiotibiais em 14% e 9% em 12 semanas. Essa comparação não incluiu a caneleira.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "maeo2021_hamstrings"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "id": "copenhagen_adduction",
+    "unilateral": true,
+    "name": "Adução Copenhagen",
+    "aliases": [
+      "Prancha Copenhagen dinâmica"
+    ],
+    "pattern": "isolado",
+    "equipment": [
+      "banco"
+    ],
+    "status": "consolidado",
+    "summary": "Apoie o antebraço no chão e a perna de cima no banco. Eleve a pelve e aproxime a perna de baixo da perna apoiada.",
+    "how": {
+      "setup": [
+        "Apoie o antebraço no chão e a perna de cima no banco."
+      ],
+      "execution": [
+        {
+          "u": 0,
+          "text": "Apoie o antebraço no chão e a perna de cima no banco."
+        },
+        {
+          "u": 1,
+          "text": "Eleve a pelve e aproxime a perna de baixo da perna apoiada. Abaixe com controle."
+        }
+      ],
+      "mistakes": [
+        "Mantenha os ombros e o quadril orientados de lado."
+      ]
+    },
+    "targets": [
+      {
+        "muscle": "adductor_longus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_brevis",
+        "role": "alvo"
+      },
+      {
+        "muscle": "adductor_magnus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "pectineus",
+        "role": "alvo"
+      },
+      {
+        "muscle": "gracilis",
+        "role": "alvo"
+      }
+    ],
+    "length": {
+      "emphasis": "intermediario",
+      "text": "O peso do corpo cria uma alavanca contra os adutores da perna apoiada. Em oito semanas, jogadores que fizeram a adução Copenhagen ganharam 35,7% de força excêntrica de adução. O desfecho foi força.",
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        },
+        {
+          "refId": "ishoi2016_copenhagen"
+        }
+      ],
+      "confidence": "especulativo"
+    }
   }
 ]

@@ -115,6 +115,8 @@ export interface RaiseParams {
   readonly side?: 'both' | 'r';
   readonly implement: 'dumbbell' | 'cable';
   readonly pulley?: Vec3;
+  /** Cuff em vez do pegador, ancorado ao antebraço da direita. */
+  readonly wristCuff?: 0 | 1;
   /** Plano do movimento, em graus a partir do sagital: 0 = à frente, 90 = lateral; escapular ~ 60, Y ~ 135. */
   readonly plane: number;
   /** Elevação do braço (graus) em u = 0 e u = 1, contada da vertical do mundo. */
@@ -161,6 +163,7 @@ export function raiseClip(p: RaiseParams): Base {
   });
   return {
     ...b,
+    equipment: b.equipment.map((part) => (part.kind === 'cable' && p.wristCuff ? { ...part, wristCuff: p.wristCuff } : part)),
     tracks: [
       ...b.tracks.filter((t) => !t.dof.startsWith('shoulder_')),
       track('shoulder_abd', (th) => th * sin),
@@ -231,6 +234,7 @@ export interface LegSwingParams {
   readonly hold?: Readonly<Record<string, number>>;
   /** Mão no apoio (em pé): ponto do mundo (lado direito, espelhado na esquerda). */
   readonly handHold?: Vec3;
+  readonly supportGear?: readonly Equipment[];
   readonly tempo: Tempo;
   readonly view: View;
 }
@@ -244,7 +248,7 @@ export function legSwingClip(p: LegSwingParams): Base {
     p.implement === 'cuff'
       ? [{ kind: 'cable', pulley: p.pulley ?? [-0.1, 0.25, -0.9], handle: 'cuff', attach: { segment: 'shank_r', point: ANKLE_STRAP } }]
       : p.implement === 'weight'
-        ? [{ kind: 'weight', shape: 'ankle', segment: 'shank_r', point: ANKLE_STRAP }]
+        ? [{ kind: 'weight', shape: 'ankle', segment: 'shank_r', point: [-0.078, 0.17, -0.032] }]
         : [];
   const track = [{ dof: `${p.dof}_r`, keys: [{ u: 0, deg: p.deg[0] }, { u: 1, deg: p.deg[1] }] }];
   const arms = (point: Vec3, pole: Pole): Reach => ({ limb: 'arm', side: 'both', target: { kind: 'path', keys: [{ u: 0, p: point }] }, pole });
@@ -256,7 +260,7 @@ export function legSwingClip(p: LegSwingParams): Base {
       tracks: track,
       reach: [arms(p.handHold ?? [-0.22, 1.02, 0.4], [-0.3, 0, -1])],
       fingers: { r: 0.85, l: 0.85 },
-      equipment: gear,
+      equipment: [...gear, ...(p.supportGear ?? [])],
       load,
       tempo: p.tempo,
       view: p.view,

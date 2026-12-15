@@ -133,6 +133,10 @@ export const StationId = z.enum([
   'seal_row_bench',
   'landmine_base',
   'neutral_pullup_station',
+  'preacher_machine',
+  'captain_chair',
+  'decline_bench',
+  'donkey_calf_machine',
 ]);
 export type StationId = z.infer<typeof StationId>;
 
@@ -167,6 +171,8 @@ export const Equipment = z.discriminatedUnion('kind', [
     pulley: Vec3,
     handle: z.enum(['bar', 'rope', 'v', 'parallel', 'single', 'cuff']),
     mirror: z.boolean().optional(),
+    /** Alterna o pegador pela munhequeira direita nas variações da elevação lateral. */
+    wristCuff: z.union([z.literal(0), z.literal(1)]).optional(),
     /** Tornozeleira ou munhequeira: o cabo sai de um ponto do segmento (pose neutra), não da pegada. */
     attach: z.object({ segment: z.string(), point: Vec3 }).optional(),
   }),

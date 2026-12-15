@@ -51,8 +51,11 @@ export interface CurlParams {
   readonly support: 'standing' | 'incline' | 'seated';
   /** Só o braço direito (o esquerdo fica solto ao lado). */
   readonly side?: 'both' | 'r';
+  /** Mantém um halter na mão em repouso em uma rosca alternada. */
+  readonly bothDumbbells?: boolean;
   /** Sentado: altura do assento (m). */
   readonly seatY?: number;
+  readonly footSpread?: number;
   /** Graus que o tronco deita para trás (banco inclinado). */
   readonly recline?: number;
   /** Graus que o tronco inclina à frente (em pé, pelo quadril). */
@@ -88,7 +91,7 @@ export function curlClip(p: CurlParams): Base {
   const pitch = p.support === 'incline' ? -(p.recline ?? 45) : (p.lean ?? 0);
   const implement: Equipment =
     p.implement.kind === 'dumbbell'
-      ? side === 'r'
+      ? side === 'r' && !p.bothDumbbells
         ? { kind: 'dumbbell', hands: 'r' }
         : { kind: 'dumbbell' }
       : p.implement.kind === 'barbell'
@@ -136,10 +139,12 @@ export function curlClip(p: CurlParams): Base {
       root: { mode: 'pin', segment: 'pelvis', point: SEAT_POINT, at: [0, seatY, 0], pitch },
       hold: { ...hold, hip_flex: thighLevel(pitch) - 5, hip_abd: 8, ...extra },
       tracks,
-      reach: [feetOnFloor(0.5, -0.16)],
+      reach: [feetOnFloor(0.5, -(p.footSpread ?? 0.16))],
       equipment: [
         ...equipment,
-        { kind: 'block', role: 'seat', center: [0, seatY - 0.04, 0.04], size: [0.34, 0.08, 0.36] },
+        ...(p.blocks?.some((part) => part.kind === 'block' && part.role === 'bench' && !part.pitch)
+          ? []
+          : [{ kind: 'block' as const, role: 'seat' as const, center: [0, seatY - 0.04, 0.04] as Vec3, size: [0.34, 0.08, 0.36] as Vec3 }]),
       ],
       load,
       tempo: p.tempo,

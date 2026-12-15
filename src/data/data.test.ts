@@ -307,6 +307,12 @@ describe('clipes de movimento', () => {
   // Atravessamento (corpo × peças, chão, barra; mãos × coxas e tronco) em 9 amostras por clipe. Por ora só RELATA: a
   // lista é o trabalho das auditorias de execução; cada lote passa a falhar de verdade ao fechar (`COLLISION_ENFORCED`).
   const COLLISION_ENFORCED = new Set<string>([
+    'dumbbell_curl', 'dumbbell_preacher_curl', 'machine_preacher_curl', 'hammer_preacher_curl', 'cable_hammer_curl',
+    'high_cable_curl', 'concentration_curl', 'lying_dumbbell_curl', 'katana_extension', 'cross_body_cable_extension',
+    'single_arm_pushdown', 'jm_press', 'triceps_dip', 'dumbbell_skull_crusher', 'cable_wrist_curl',
+    'ab_wheel_rollout', 'decline_crunch', 'reverse_crunch', 'hanging_knee_raise', 'lying_leg_raise',
+    'side_back_extension', 'neck_flexion', 'neck_extension', 'single_leg_calf_raise', 'donkey_calf_raise',
+    'donkey_kick', 'fire_hydrant', 'side_lying_hip_abduction', 'ankle_weight_leg_curl', 'copenhagen_adduction',
     'smith_bench_press', 'smith_incline_press', 'machine_incline_press', 'deficit_push_up', 'seated_cable_fly',
     'high_to_low_cable_fly', 'dumbbell_fly', 'cable_press_around', 'neutral_grip_pulldown', 'wide_grip_pulldown',
     'neutral_grip_pull_up', 'wide_grip_cable_row', 'single_arm_cable_row', 't_bar_row', 'meadows_row',
@@ -334,6 +340,14 @@ describe('clipes de movimento', () => {
   const COLLISION_EXCEPTIONS: Record<string, string> = {
     preacher_curl: 'peito encostado no alto da almofada, como deve; a cápsula do tronco é centrada na coluna e acusa ~12 cm',
   };
+  const scottPad = /^upperarm_[rl]×peça:bench$/;
+  const SUPPORT_CONTACTS: Record<string, RegExp> = {
+    dumbbell_preacher_curl: scottPad,
+    machine_preacher_curl: scottPad,
+    hammer_preacher_curl: scottPad,
+    side_back_extension: /^(foot_l|shank_l)×peça:platform$/,
+    copenhagen_adduction: /^(forearm_l|upperarm_l)×chão$/,
+  };
 
   it('atravessamento: nada passa do limite fora dos contatos declarados (relato)', () => {
     expect(() => BodyVolumes.parse(bodyVolumesJson)).not.toThrow();
@@ -347,6 +361,7 @@ describe('clipes de movimento', () => {
         for (const h of penetrations(evaluateClip(c, u), c)) {
           if (h.depthM <= PENETRATION_LIMIT[h.kind]) continue;
           const k = `${h.a}×${h.b}`;
+          if (SUPPORT_CONTACTS[ex.id]?.test(k)) continue;
           if ((worst.get(k)?.depth ?? 0) < h.depthM) worst.set(k, { depth: h.depthM, u, kind: h.kind });
         }
       }
@@ -525,6 +540,7 @@ describe('clipes de movimento', () => {
     for (const ex of lib.filter((e) => e.unilateral)) {
       const { clip } = compiled(ex.id);
       const hasSide = (clip.root.mode === 'plant' && clip.root.foot === 'l') ||
+        (clip.support === 'side_lying' && clip.root.mode === 'pin' && clip.root.roll !== undefined) ||
         clip.reach.some((r) => r.side !== 'both') ||
         clip.tracks.some((t) => /_[rl]$/.test(t.dof));
       expect(hasSide, ex.id).toBe(true);

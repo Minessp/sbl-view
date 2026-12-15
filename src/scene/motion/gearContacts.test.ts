@@ -10,6 +10,12 @@ import { EquipmentView } from './equipment';
 import { GEAR_LIMIT, gearHits } from './gearContacts';
 
 const GEAR_ENFORCED = new Set<string>([
+  'dumbbell_curl', 'dumbbell_preacher_curl', 'machine_preacher_curl', 'hammer_preacher_curl', 'cable_hammer_curl',
+  'high_cable_curl', 'concentration_curl', 'lying_dumbbell_curl', 'katana_extension', 'cross_body_cable_extension',
+  'single_arm_pushdown', 'jm_press', 'triceps_dip', 'dumbbell_skull_crusher', 'cable_wrist_curl',
+  'ab_wheel_rollout', 'decline_crunch', 'reverse_crunch', 'hanging_knee_raise', 'lying_leg_raise',
+  'side_back_extension', 'neck_flexion', 'neck_extension', 'single_leg_calf_raise', 'donkey_calf_raise',
+  'donkey_kick', 'fire_hydrant', 'side_lying_hip_abduction', 'ankle_weight_leg_curl', 'copenhagen_adduction',
   'smith_bench_press', 'smith_incline_press', 'machine_incline_press', 'deficit_push_up', 'seated_cable_fly',
   'high_to_low_cable_fly', 'dumbbell_fly', 'cable_press_around', 'neutral_grip_pulldown', 'wide_grip_pulldown',
   'neutral_grip_pull_up', 'wide_grip_cable_row', 'single_arm_cable_row', 't_bar_row', 'meadows_row',
@@ -38,7 +44,23 @@ const LEG_PRESS_SEAT = [/^pelvis×block0$/, 'glúteo no assento: com o quadril f
 const PREACHER = [/^((forearm_[rl]|trunk)×block0|(thigh_[rl]|pelvis)×block1)$/, 'peito no alto do estofado e pelve no assento (apoios do exercício): as cápsulas acusam até 4 cm a mais que a pele (`foco=ombro`)'] as const;
 const SMITH_GUIDE = [/^barbell0×smith_machine$/, 'a barra e o carro se encaixam nas guias'] as const;
 const LANDMINE_PIVOT = [/^barbell0×landmine_base$/, 'a extremidade da barra encaixa no pivô'] as const;
+const SCOTT_PAD = [/^(upperarm_[rl]×block0|pelvis×block1)$/, 'braço na almofada Scott e pelve no assento'] as const;
+const RIGHT_ANKLE_WEIGHT = [/^shank_r×weight0$/, 'a caixa da caneleira inclui a própria canela'] as const;
+const SINGLE_HANDLE = [/^forearm_r×cable0$/, 'a caixa do pegador alcança a parte distal do antebraço junto à pegada'] as const;
 const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
+  dumbbell_preacher_curl: SCOTT_PAD,
+  machine_preacher_curl: SCOTT_PAD,
+  hammer_preacher_curl: SCOTT_PAD,
+  concentration_curl: [/^pelvis×block0$/, 'pelve apoiada no estofado do banco'],
+  katana_extension: SINGLE_HANDLE,
+  single_arm_pushdown: SINGLE_HANDLE,
+  jm_press: SMITH_GUIDE,
+  lying_leg_raise: [/^shank_[rl]×weight0$/, 'as caixas das caneleiras incluem as próprias canelas'],
+  donkey_kick: RIGHT_ANKLE_WEIGHT,
+  fire_hydrant: RIGHT_ANKLE_WEIGHT,
+  side_lying_hip_abduction: RIGHT_ANKLE_WEIGHT,
+  ankle_weight_leg_curl: RIGHT_ANKLE_WEIGHT,
+  side_back_extension: [/^(thigh_l×(block0|decline_bench)|(foot_l|shank_l)×(block1|decline_bench))$/, 'coxa no estofado e perna inferior no apoio inclinado'],
   smith_bench_press: SMITH_GUIDE,
   smith_incline_press: SMITH_GUIDE,
   inverted_row: SMITH_GUIDE,

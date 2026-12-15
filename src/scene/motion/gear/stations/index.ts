@@ -7,13 +7,14 @@ import type { StationId } from '@/data/schema/motion';
 import type { MotionFrame } from '@/engine/motion/evaluate';
 import type { Vec3 } from '@/engine/math/vec';
 import type { GearKit } from '../kit';
-import { adjustableBench, flatBench, preacherBench } from './bench';
+import { adjustableBench, declineBench, flatBench, preacherBench } from './bench';
 import { benchRack, powerRack } from './rack';
 import { smithMachine } from './smith';
-import { dipStation, hyperBench, latTower, nordicAnchor, rowStation } from './frames';
+import { captainChair, dipStation, hyperBench, latTower, nordicAnchor, rowStation } from './frames';
 import { calfSeated, calfStanding, chestPress, hackSquat, hipAbductor, legCurlLying, legCurlSeated, legExtension, legPress, pecDeck, pendulum, shoulderPress } from './machines';
 import { beltSquat, ghdBench, hipThrustMachine, legCurlStanding, reverseHyperMachine } from './machines';
 import { highRow, landmineBase, lateralRaiseMachine, neutralPullup, tbarRow } from './machines';
+import { donkeyCalf, preacherMachine } from './machines';
 
 export interface StationContext {
   /** Primeiro quadro e outras amostras do clipe (u crescente). */
@@ -64,6 +65,10 @@ export const STATIONS: Readonly<Record<StationId, StationBuilder>> = {
   lateral_raise_machine: lateralRaiseMachine,
   landmine_base: landmineBase,
   neutral_pullup_station: neutralPullup,
+  preacher_machine: preacherMachine,
+  captain_chair: captainChair,
+  decline_bench: declineBench,
+  donkey_calf_machine: donkeyCalf,
 };
 
 /** Estações que desenham a estrutura do banco: a peça do clipe fica só com o estofado. */
@@ -91,6 +96,8 @@ export const BENCH_STATIONS: ReadonlySet<StationId> = new Set([
   'tbar_row_machine',
   'seal_row_bench',
   'lateral_raise_machine',
+  'preacher_machine',
+  'decline_bench',
 ]);
 
 /** Máquinas: a estrutura entra inteira na caixa do clipe (enquadramento do player). */
@@ -120,6 +127,10 @@ export const FRAMED_STATIONS: ReadonlySet<StationId> = new Set([
   'lateral_raise_machine',
   'landmine_base',
   'neutral_pullup_station',
+  'preacher_machine',
+  'captain_chair',
+  'decline_bench',
+  'donkey_calf_machine',
 ]);
 
 export function buildStation(id: StationId, ctx: StationContext, params: Readonly<Record<string, number>> = {}, at?: Vec3, yaw = 0): StationView {

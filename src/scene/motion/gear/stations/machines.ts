@@ -16,7 +16,7 @@ import { add, cross, dot, length, lerp, normalize, rotate, scale, sub, type Vec3
 import { orient, placeBeam, stretch, type GearKit } from '../kit';
 import { ball, padGeometry, plateGeometry, rod, sheaveGeometry } from '../parts';
 import { weightStack } from '../stack';
-import { blocks, flatBench, foot, tLeg, toWorld } from './bench';
+import { blocks, flatBench, foot, preacherBench, tLeg, toWorld } from './bench';
 import type { StationBuilder, StationView } from './index';
 
 type Eq = MotionFrame['equipment'][number];
@@ -399,6 +399,67 @@ export const hipThrustMachine: StationBuilder = (ctx, params) => {
       const contact: Vec3 = [pivot[0], pad[1], pad[2]];
       lever(pivot, contact);
       hornAt(lerp(pivot, contact, 0.7), [-1, 0, 0]);
+    },
+  };
+};
+
+export const preacherMachine: StationBuilder = ({ frames, kit }, params) => {
+  const group = new Group();
+  const frame = frames[0];
+  if (!frame) return { group };
+  group.add(preacherBench({ frames, kit }, params).group);
+  const elbow = joint(frame, 'forearm_r');
+  const width = Math.abs(elbow[0]) + 0.17;
+  tLeg(kit, group, 0, elbow[2], 0.16, width);
+  const arms = SIDES.map((side) => {
+    const p = joint(frame, `forearm_${side}`);
+    const x = sx(side) * width;
+    const pivot: Vec3 = [x, p[1], p[2]];
+    kit.beam(group, [x, F, p[2]], pivot, 0.06);
+    hub(kit, group, pivot, X);
+    const lever = mover(kit, group, 0.042);
+    const crossbar = mover(kit, group, 0.035);
+    const grip = handle(kit, group);
+    const hornAt = horn(kit, group);
+    return (current: MotionFrame) => {
+      const ends = grip(current.grips[side], handAxis(current, side));
+      const end = mount(ends, side);
+      const outer: Vec3 = [x, end[1], end[2]];
+      lever(pivot, outer);
+      crossbar(outer, end);
+      hornAt(lerp(pivot, outer, 0.65), [sx(side), 0, 0]);
+    };
+  });
+  return { group, update: (current) => arms.forEach((update) => update(current)) };
+};
+
+export const donkeyCalf: StationBuilder = ({ frames, kit }) => {
+  const group = new Group();
+  const first = frames[0];
+  const pad = find(first, 'pad')?.centers[0];
+  if (!first || !pad) return { group };
+  const x = 0.49;
+  const pivot: Vec3 = [x, pad[1] - 0.04, first.grips.r[2] + 0.18];
+  tLeg(kit, group, 0, pivot[2], 0.13, x);
+  kit.beam(group, [x, F, pivot[2]], pivot, 0.075);
+  hub(kit, group, pivot, X);
+  fixedHandles(kit, group, first, (side, end) => {
+    const top: Vec3 = [sx(side) * 0.37, end[1], end[2]];
+    kit.beam(group, top, [top[0], F, pivot[2]], 0.055);
+    return top;
+  });
+  const lever = mover(kit, group, 0.058);
+  const crossbar = mover(kit, group, 0.043);
+  const hornAt = horn(kit, group);
+  return {
+    group,
+    update(frame) {
+      const p = find(frame, 'pad')?.centers[0];
+      if (!p) return;
+      const end: Vec3 = [x, p[1], p[2]];
+      lever(pivot, end);
+      crossbar(end, p);
+      hornAt(lerp(pivot, end, 0.76), X);
     },
   };
 };

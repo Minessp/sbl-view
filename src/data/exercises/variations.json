@@ -586,5 +586,162 @@
       ],
       "confidence": "especulativo"
     }
+  },
+  {
+    "exercise": "cable_lateral_raise",
+    "id": "attachment",
+    "kind": "grip",
+    "label": "Conexão do cabo",
+    "options": [
+      {
+        "id": "handle",
+        "label": "Pegador",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "cuff",
+        "label": "Munhequeira",
+        "patches": [
+          {
+            "path": "params.wristCuff",
+            "value": 1,
+            "op": "set"
+          }
+        ]
+      }
+    ],
+    "text": "A munhequeira transfere a tração da mão para o antebraço e libera a pegada.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "behind_back_cable_lateral_raise",
+    "id": "attachment",
+    "kind": "grip",
+    "label": "Conexão do cabo",
+    "options": [
+      {
+        "id": "handle",
+        "label": "Pegador",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "cuff",
+        "label": "Munhequeira",
+        "patches": [
+          {
+            "path": "equipment.kind=cable.wristCuff",
+            "value": 1,
+            "op": "set"
+          }
+        ]
+      }
+    ],
+    "text": "A munhequeira transfere a tração da mão para o antebraço e libera a pegada.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "cable_glute_kickback",
+    "id": "pulley_height",
+    "kind": "pulley",
+    "label": "Altura da polia",
+    "options": [
+      {
+        "id": "low",
+        "label": "Baixa",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "higher",
+        "label": "Mais alta",
+        "patches": [
+          {
+            "path": "params.pulley.1",
+            "value": 0.64,
+            "op": "set"
+          }
+        ]
+      }
+    ],
+    "text": "A posição mais alta muda o ângulo do cabo sem mudar a trajetória da perna apresentada no modelo.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
+  },
+  {
+    "exercise": "single_leg_press",
+    "id": "feet",
+    "kind": "feet",
+    "label": "Altura do pé",
+    "options": [
+      {
+        "id": "low",
+        "label": "Baixo",
+        "patches": [
+          {
+            "path": "reach.limb=leg.target.point.*.p.1",
+            "op": "add",
+            "value": -0.022
+          },
+          {
+            "path": "reach.limb=leg.target.point.*.p.2",
+            "op": "add",
+            "value": 0.022
+          }
+        ]
+      },
+      {
+        "id": "mid",
+        "label": "Central",
+        "base": true,
+        "patches": []
+      },
+      {
+        "id": "high",
+        "label": "Alto",
+        "patches": [
+          {
+            "path": "reach.limb=leg.target.point.*.p.1",
+            "op": "add",
+            "value": 0.032
+          },
+          {
+            "path": "reach.limb=leg.target.point.*.p.2",
+            "op": "add",
+            "value": -0.032
+          }
+        ]
+      }
+    ],
+    "text": "Mover o pé ao longo da plataforma muda a flexão inicial do quadril e do joelho.",
+    "evidence": {
+      "source": [
+        {
+          "refId": "sbl_reasoning"
+        }
+      ],
+      "confidence": "especulativo"
+    }
   }
 ]

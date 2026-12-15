@@ -22,6 +22,36 @@ type Pad = Extract<MotionFrame['equipment'][number], { kind: 'pad' }>;
 const cableOf = (frames: readonly MotionFrame[]) => frames[0]?.equipment.find((e): e is Cable => e.kind === 'cable');
 const padOf = (frames: readonly MotionFrame[]) => frames[0]?.equipment.find((e): e is Pad => e.kind === 'pad');
 
+export const captainChair: StationBuilder = ({ frames, kit }) => {
+  const group = new Group();
+  const frame = frames[0];
+  if (!frame) return { group };
+  const back = jointPosition(frame.pose, 'trunk');
+  const rear = back[2] - 0.34;
+  const pad = kit.mesh(kit.geo(padGeometry(0.36, 0.36, 0.08, 0.022)), kit.mat('pad'), group);
+  pad.position.set(0, back[1] + 0.12, rear + 0.05);
+  const hand = frame.grips.r;
+  const elbow = jointPosition(frame.pose, 'forearm_r');
+  const railY = elbow[1] - 0.095;
+  const half = Math.abs(hand[0]);
+  const armPad: Vec3 = [0.12, 0.046, 0.25];
+  const uprights = half + 0.09;
+  for (const side of [-1, 1]) {
+    const x = side * half;
+    const railX = side * uprights;
+    kit.beam(group, [railX, 0.045, rear - 0.12], [railX, 0.045, hand[2]], 0.065);
+    kit.beam(group, [railX, 0.045, rear], [railX, pad.position.y + 0.09, rear], 0.065);
+    kit.beam(group, [railX, railY, rear], [railX, railY, hand[2]], 0.045);
+    kit.beam(group, [railX, railY, hand[2]], [x, railY, hand[2]], 0.04);
+    kit.rod(group, [x, railY, hand[2]], [x, hand[1] + 0.054, hand[2]], 0.016, 'rubber');
+    const cushion = kit.mesh(kit.geo(padGeometry(...armPad, 0.016)), kit.mat('pad'), group);
+    cushion.position.set(x, railY + 0.04, elbow[2] + 0.06);
+    kit.beam(group, [railX, railY, cushion.position.z], [x, railY, cushion.position.z], 0.04);
+  }
+  kit.beam(group, [-uprights, pad.position.y, rear], [uprights, pad.position.y, rear], 0.045);
+  return { group };
+};
+
 /** Rolo estofado no eixo X com o eixo de aço passando. */
 function roller(kit: GearKit, g: Group, c: Vec3, len: number, r = 0.05) {
   const m = kit.mesh(kit.geo(rollerGeometry(r, len)), kit.mat('pad'), g);
@@ -90,13 +120,13 @@ export const rowStation: StationBuilder = ({ frames, kit }) => {
   return { group: g };
 };
 
-export const dipStation: StationBuilder = ({ frames, kit }) => {
+export const dipStation: StationBuilder = ({ frames, kit }, params) => {
   const g = new Group();
   const f = frames[0];
   if (!f) return { group: g };
   const ends: Vec3[][] = [];
   for (const p of [f.grips.r, f.grips.l]) {
-    const back: Vec3 = [p[0], p[1], p[2] - 0.32];
+    const back: Vec3 = [p[0], p[1], p[2] - (params.rear ?? 0.32)];
     const fwd: Vec3 = [p[0], p[1], p[2] + 0.22];
     kit.rod(g, back, fwd, 0.022, 'chrome');
     // Manopla de borracha onde a mão fecha.

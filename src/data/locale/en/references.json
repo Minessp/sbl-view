@@ -176,5 +176,17 @@
   },
   "fischer2025_prone_row": {
     "note": "Abstract checked. In 16 trained men, the upper half showed greater mean latissimus dorsi EMG than the lower half or full range, with effect-size magnitudes of 0.59 and 0.58."
+  },
+  "conley1997_neck": {
+    "note": "Abstract checked. The group adding neck extension increased total cervical muscle area measured by MRI."
+  },
+  "kassiano2025_preacher_incline": {
+    "note": "Abstract checked. Preacher curls favored distal elbow flexor thickness, while incline curls favored proximal thickness."
+  },
+  "ishoi2016_copenhagen": {
+    "note": "Abstract checked. The study measured eccentric adductor strength in football players after a progressive program."
+  },
+  "escamilla2006_ab_wheel": {
+    "note": "Abstract checked. The study compared immediate muscle electrical activity during abdominal exercises."
   }
 }

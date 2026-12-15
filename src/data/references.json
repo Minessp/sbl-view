@@ -445,5 +445,36 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40513198/",
     "verified": true,
     "note": "Resumo conferido. Em 16 homens treinados, a metade superior teve EMG médio do dorsal maior que a metade inferior e a amplitude completa, com magnitudes de efeito de 0,59 e 0,58."
+  },
+  {
+    "id": "conley1997_neck",
+    "citation": "Conley MS, Stone MH, Nimmons M, Dudley GA. Specificity of resistance training responses in neck muscle size and strength. Eur J Appl Physiol Occup Physiol. 1997;75:443–448.",
+    "doi": "10.1007/s004210050186",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9189733/",
+    "verified": true,
+    "note": "Resumo conferido. O grupo que adicionou extensão cervical teve aumento da área muscular cervical total medido por ressonância."
+  },
+  {
+    "id": "kassiano2025_preacher_incline",
+    "citation": "Kassiano W, Costa B, Kunevaliki G, et al. Distinct muscle growth and strength adaptations after preacher and incline biceps curls. Int J Sports Med. 2025;46:334–343.",
+    "doi": "10.1055/a-2517-0509",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39809454/",
+    "verified": true,
+    "note": "Resumo conferido. A diferença favoreceu a rosca Scott na espessura distal dos flexores de cotovelo e a rosca inclinada na espessura proximal."
+  },
+  {
+    "id": "ishoi2016_copenhagen",
+    "citation": "Ishøi L, Sørensen CN, Kaae NM, et al. Large eccentric strength increase using the Copenhagen Adduction exercise in football: A randomized controlled trial. Scand J Med Sci Sports. 2016;26:1334–1342.",
+    "doi": "10.1111/sms.12585",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26589483/",
+    "verified": true,
+    "note": "Resumo conferido. O estudo mediu a força excêntrica dos adutores em jogadores de futebol após um programa progressivo."
+  },
+  {
+    "id": "escamilla2006_ab_wheel",
+    "citation": "Escamilla RF, Babb E, DeWitt R, et al. Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training. J Orthop Sports Phys Ther. 2006;36:45–57.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/",
+    "verified": true,
+    "note": "Resumo conferido. Comparação imediata da atividade elétrica muscular durante exercícios abdominais."
   }
 ]
