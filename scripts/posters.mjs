@@ -16,6 +16,10 @@ const ids = only.length ? only : library.map((e) => e.id);
 const slug = (id) => id.replaceAll('_', '-');
 // O canvas comprime o alfa sem perda: o corpo detalhado dá 15–30 KB; acima disso, aviso.
 const MAX = 32 * 1024;
+// Ajustes de câmera só para a miniatura quando a vista padrão esconde parte do movimento ou da pegada.
+const POSTER_ORBIT = {
+  cable_hip_adduction: { yaw: 0.65, pitch: 0.14 },
+};
 
 const channel = process.env.PW_CHANNEL ?? (process.platform === 'win32' ? 'msedge' : undefined);
 const browser = await chromium.launch({ ...(channel && { channel }), args: ['--enable-unsafe-swiftshader', '--use-angle=d3d11'] });
@@ -27,7 +31,9 @@ await page.addInitScript(() => {
 
 let first = true;
 for (const id of ids) {
-  const url = `${base}/exercicios/${slug(id)}?cartaz=1`;
+  const orbit = POSTER_ORBIT[id];
+  const qs = orbit ? `&yaw=${orbit.yaw}&pitch=${orbit.pitch}` : '';
+  const url = `${base}/exercicios/${slug(id)}?cartaz=1${qs}`;
   if (first) await page.goto(url);
   // Depois da primeira, navegação no próprio app: o corpo e o nível alto já estão na GPU.
   else

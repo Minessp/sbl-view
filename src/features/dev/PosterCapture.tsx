@@ -22,6 +22,10 @@ export default function PosterCapture({ name, clip, targets }: { name: string; c
     st.setShowLoad(false);
     st.setPlaying(false);
     st.setTime(timeAtU(clip.clip.tempo, 0.35));
+    const q = new URLSearchParams(location.search);
+    const yaw = Number(q.get('yaw') ?? 0);
+    const pitch = Number(q.get('pitch') ?? 0);
+    if (yaw || pitch) st.dragBy(yaw, pitch);
     st.setSlot(ref.current);
     useStage.getState().setScene('motion');
     return () => {

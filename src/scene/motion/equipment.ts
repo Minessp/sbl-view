@@ -5,7 +5,7 @@
  * com quadro de aço e pés no chão, plataformas de chapa xadrez, trilhos e braço pendular das máquinas, rolos e alavancas.
  * Montado uma vez por clipe; cada quadro só move as peças. Medidas de catálogo (barra de 2,2 m, anilha de 45 cm).
  */
-import { BoxGeometry, type BufferGeometry, type Camera, CylinderGeometry, Group, TorusGeometry, type Material, Mesh, MeshBasicMaterial, type Object3D, Quaternion, SRGBColorSpace, Vector3, type WebGLRenderer } from 'three';
+import { BoxGeometry, type BufferGeometry, type Camera, CylinderGeometry, Group, Matrix4, TorusGeometry, type Material, Mesh, MeshBasicMaterial, type Object3D, Quaternion, SRGBColorSpace, Vector3, type WebGLRenderer } from 'three';
 import type { MotionFrame, ResolvedEquipment } from '@/engine/motion/evaluate';
 import type { Vec3 } from '@/engine/math/vec';
 import { palette } from '../body/rig';
@@ -22,6 +22,7 @@ const tA = new Vector3();
 const tB = new Vector3();
 const tC = new Vector3();
 const tQ = new Quaternion();
+const tM = new Matrix4();
 const DEG = Math.PI / 180;
 
 const v3 = (p: Vec3) => new Vector3(p[0], p[1], p[2]);
@@ -70,7 +71,7 @@ export class EquipmentView {
       const n = this.group.children.length;
       this.build(e, i, frames);
       // Dono de cada malha (teste de atravessamento e folha): tipo e índice, ou o id da estação.
-      for (const o of this.group.children.slice(n)) o.userData.item = e.kind === 'station' ? e.id : `${e.kind}${i}`;
+      for (const o of this.group.children.slice(n)) if (!o.userData.item) o.userData.item = e.kind === 'station' ? e.id : `${e.kind}${i}`;
     }
   }
 
@@ -120,7 +121,7 @@ export class EquipmentView {
     switch (e.kind) {
       case 'barbell':
         if (e.bar === 'fixed') return this.buildPullupBar(e);
-        return e.bar === 'hex' ? this.buildHexBar(e) : this.buildBarbell(e, frames[0]?.equipment.some((item) => item.kind === 'station' && item.id === 'landmine_base'));
+        return e.bar === 'hex' ? this.buildHexBar(e, frames) : this.buildBarbell(e, frames[0]?.equipment.some((item) => item.kind === 'station' && item.id === 'landmine_base'));
       case 'weight':
         return this.buildWeight(e);
       case 'band':
@@ -234,35 +235,57 @@ export class EquipmentView {
     });
   }
 
-  /** Barra hexagonal: quadro em seis lados com duas manoplas paralelas (neutras) e mangas dos dois lados. */
-  private buildHexBar(e: Extract<ResolvedEquipment, { kind: 'barbell' }>) {
+  /** Barra hexagonal: quadro amplo em seis lados, manoplas elevadas paralelas e mangas olímpicas saindo pelos lados. */
+  private buildHexBar(e: Extract<ResolvedEquipment, { kind: 'barbell' }>, frames: readonly MotionFrame[]) {
     const g = new Group();
     this.group.add(g);
-    // Eixo local Y = linha entre as mãos; manoplas ao longo de Z, a 28 cm do centro.
-    const H = 0.28,
-      Z0 = 0.2,
-      Z1 = 0.33;
+    const f0 = frames[0];
+    const span = f0 ? Math.hypot(f0.grips.l[0] - f0.grips.r[0], f0.grips.l[2] - f0.grips.r[2]) / 2 : 0.305;
+    const H = Math.min(0.36, Math.max(0.27, span));
+    const DROP = 0.125;
+    const X1 = 0.23,
+      X2 = H + 0.04,
+      Z0 = 0.14,
+      Z1 = 0.38;
+    const y0 = -DROP;
     for (const s of [-1, 1]) {
-      const grip = this.mesh(this.geo(rod(0.016, 0.13, 18)), this.mat('rubber'), g);
+      const grip = this.mesh(this.geo(rod(0.016, 0.18, 20)), this.mat('chrome', 1, 0.016), g);
       grip.rotation.x = Math.PI / 2;
-      grip.position.set(0, s * H, 0);
-      for (const z of [-1, 1]) this.kit.beam(g, [0, s * H, z * Z0 * 0.5], [0, s * H * 0.55, z * Z1], 0.028, 'steel');
-    }
-    for (const z of [-1, 1]) this.kit.beam(g, [0, -H * 0.55, z * Z1], [0, H * 0.55, z * Z1], 0.032, 'steel');
-    // Mangas de carga saem dos cantos da frente e de trás, ao longo de Z.
-    for (const z of [-1, 1]) {
-      const sleeve = this.mesh(this.geo(rod(0.025, 0.2, 24)), this.mat('chrome'), g);
-      sleeve.rotation.x = Math.PI / 2;
-      sleeve.position.set(0, 0, z * (Z1 + 0.1));
+      grip.position.set(s * H, 0, 0);
+      // Alças elevadas descendo até as longarinas laterais do quadro.
+      for (const z of [-1, 1]) {
+        this.kit.rod(g, [s * H, 0, z * 0.088], [s * H, y0, z * 0.135], 0.015, 'steel');
+        this.kit.beam(g, [s * X1, y0, z * Z1], [s * X2, y0, z * Z0], 0.032, 'steel');
+      }
+      this.kit.beam(g, [s * H, y0, -Z0], [s * H, y0, Z0], 0.032, 'steel');
+      this.kit.beam(g, [s * X2, y0, -Z0], [s * X2, y0, Z0], 0.034, 'steel');
+      // Mangas olímpicas e anilhas saindo pelas laterais (eixo local X = linha entre as mãos).
+      const collar = this.mesh(this.geo(rod(0.038, 0.025, 24)), this.mat('chrome'), g);
+      collar.rotation.z = Math.PI / 2;
+      collar.position.set(s * (X2 + 0.025), y0, 0);
+      const sleeve = this.mesh(this.geo(rod(0.025, 0.28, 24)), this.mat('chrome'), g);
+      sleeve.rotation.z = Math.PI / 2;
+      sleeve.position.set(s * (X2 + 0.175), y0, 0);
       for (let i = 0; i < e.plates; i++) {
         const p = this.mesh(this.geo(plateGeometry(0.45 - i * 0.05, 0.035)), this.mat('iron'), g);
-        p.rotation.x = Math.PI / 2;
-        p.position.set(0, 0, z * (Z1 + 0.03 + i * 0.037));
+        p.rotation.z = Math.PI / 2;
+        p.position.set(s * (X2 + 0.06 + i * 0.038), y0, 0);
+      }
+      if (e.plates > 0) {
+        const lock = this.mesh(this.geo(rod(0.031, 0.02, 20)), this.mat('chrome'), g);
+        lock.rotation.z = Math.PI / 2;
+        lock.position.set(s * (X2 + 0.055 + e.plates * 0.038), y0, 0);
       }
     }
+    for (const z of [-1, 1]) this.kit.beam(g, [-X1, y0, z * Z1], [X1, y0, z * Z1], 0.034, 'steel');
     this.updaters.push((r) => {
       if (r.kind !== 'barbell') return;
-      orient(g, r.center, r.axis);
+      g.position.set(r.center[0], r.center[1], r.center[2]);
+      tA.set(r.axis[0], r.axis[1], r.axis[2]).normalize();
+      tB.copy(UP).addScaledVector(tA, -UP.dot(tA)).normalize();
+      tC.crossVectors(tA, tB).normalize();
+      tM.makeBasis(tA, tB, tC);
+      g.quaternion.setFromRotationMatrix(tM);
     });
   }
 
@@ -420,6 +443,15 @@ export class EquipmentView {
     for (const p of holeParts) p.dispose();
     // Furação é enfeite rente à chapa: fora do teste de atravessamento (a caixa da geometria fundida cobriria a coluna).
     if (holesGeo) this.mesh(this.geo(holesGeo), this.mat('rubber'), tower).userData.decor = true;
+    if (e.handle === 'cuff' && !near) {
+      // Pegadores verticais laterais na coluna da polia (apoio para as mãos nos exercícios de tornozeleira em pé).
+      for (const s of [-1, 1]) {
+        const gx = s * 0.15;
+        for (const gy of [0.9, 1.38]) this.kit.rod(tower, [s * 0.05, gy, -0.02], [gx, gy, -0.05], 0.012, 'steel');
+        const gbar = this.mesh(this.geo(rod(0.016, 0.5, 18)), this.mat('rubber'), tower);
+        gbar.position.set(gx, 1.14, -0.05);
+      }
+    }
     // Pilha atrás da coluna; o cabo que sai da roldana sobe a parte presa no pino.
     const guideTop = H - 0.25;
     const arm = this.mesh(this.geo(padGeometry(0.04, 0.04, 0.3, 0.008)), this.mat('steel'), tower);
@@ -445,7 +477,7 @@ export class EquipmentView {
     const legDown = this.tube(cableMat);
     const legBoom = this.tube(cableMat);
     legBoom.visible = near;
-    const handle = this.buildHandle(e.handle);
+    const handle = this.buildHandle(e.handle, index);
     const link = this.buildConnector();
     // Curso da pilha: o cabo que sai da roldana sobe a pilha na mesma medida.
     const lengths = frames.flatMap((f) => f.equipment.filter((q) => q.kind === 'cable').map((q) => (q.kind === 'cable' ? cableLength(q) : 0)));
@@ -461,9 +493,10 @@ export class EquipmentView {
       if (this.crossTop) this.beam(this.crossTop, t, 0.08);
       else this.crossTop = t;
     }
+    const maxLift = Math.max(0.5, guideTop - stackTop - 0.12);
     this.updaters.push((r, i) => {
       if (r.kind !== 'cable' || i !== index) return;
-      const lift = Math.min(0.5, Math.max(0, cableLength(r) - Lmin));
+      const lift = Math.min(maxLift, Math.max(0, cableLength(r) - Lmin));
       stack.lift(lift);
       const knot = link(handle.update(r), P);
       // Roda no plano que o cabo faz com a vertical, tangente ao cabo que sobe pela coluna.
@@ -510,7 +543,7 @@ export class EquipmentView {
     };
   }
 
-  private buildHandle(kind: Extract<ResolvedEquipment, { kind: 'cable' }>['handle']): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
+  private buildHandle(kind: Extract<ResolvedEquipment, { kind: 'cable' }>['handle'], index: number): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
     const chrome = this.mat('chrome');
     const rubber = this.mat('rubber');
     if (kind === 'bar') {
@@ -597,16 +630,21 @@ export class EquipmentView {
       };
     }
     if (kind === 'cuff') {
-      // Tornozeleira: tira acolchoada em volta do segmento, com argola onde o cabo prende.
-      const strap = this.mesh(this.geo(rod(0.06, 0.07, 28)), this.mat('pad'));
-      const ring = this.mesh(this.geo(ball(0.016)), chrome);
+      // Tornozeleira: neoprene acolchoado e cinta de nylon em volta da canela, com argola D apontando para a polia.
+      const cuff = new Group();
+      cuff.userData.item = `cuff${index}`;
+      this.group.add(cuff);
+      this.mesh(this.geo(new CylinderGeometry(0.053, 0.053, 0.078, 28, 1, true)), this.mat('pad'), cuff);
+      this.mesh(this.geo(new CylinderGeometry(0.057, 0.057, 0.036, 28, 1, true)), this.mat('rubber'), cuff);
+      const ring = this.mesh(this.geo(new TorusGeometry(0.015, 0.0035, 8, 20)), chrome);
       return {
         update: (r) => {
           const g = r.grips[0] ?? r.pulley;
-          orient(strap, g, r.axis);
+          orient(cuff, g, r.axis);
           tA.set(r.pulley[0] - g[0], r.pulley[1] - g[1], r.pulley[2] - g[2]).normalize();
-          const knot: Vec3 = [g[0] + tA.x * 0.07, g[1] + tA.y * 0.07, g[2] + tA.z * 0.07];
+          const knot: Vec3 = [g[0] + tA.x * 0.068, g[1] + tA.y * 0.068, g[2] + tA.z * 0.068];
           ring.position.set(knot[0], knot[1], knot[2]);
+          ring.quaternion.setFromUnitVectors(UP, tA);
           return knot;
         },
       };

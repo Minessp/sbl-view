@@ -579,7 +579,8 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
   // ponta fechava ao agachar ----
   if (c.clip.root.mode === 'plant') {
     const wedge = (c.clip.root.heelWedgeDeg ?? 0) * DEG;
-    const free = (['r', 'l'] as const).filter((s) => !feet.some((f) => f.side === s) && !(s === 'r' && c.clip.root.mode === 'plant' && c.clip.root.foot === 'l'));
+    const plantFoot = c.clip.root.foot;
+    const free = (['r', 'l'] as const).filter((s) => !feet.some((f) => f.side === s) && !((s === 'r' && plantFoot === 'l') || (s === 'l' && plantFoot === 'r')));
     const pinned = pinFeet ? plantedFeet(c) : {};
     // Pé parado no chão: a perna vai por IK até a ponta e a abertura do quadro de referência, o joelho no plano do pé
     // (com abdução e rotação fixas, o FK arrastava o pé pelo chão ao fletir o quadril).

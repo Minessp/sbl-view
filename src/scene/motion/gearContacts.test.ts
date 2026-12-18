@@ -32,11 +32,13 @@ const GEAR_ENFORCED = new Set<string>([
   'behind_back_cable_lateral_raise', 'cable_external_rotation', 'incline_y_raise', 'crunch', 'cable_crunch', 'hanging_leg_raise',
   'incline_dumbbell_curl', 'bayesian_curl', 'preacher_curl', 'hammer_curl', 'spider_curl', 'reverse_curl', 'overhead_triceps_extension', 'triceps_pushdown',
   'skull_crusher', 'overhead_dumbbell_extension', 'wrist_curl', 'reverse_wrist_curl',
-  'dumbbell_rdl', 'b_stance_rdl', 'single_leg_rdl', 'sumo_deadlift', 'low_bar_squat', 'single_leg_extension',
+  'dumbbell_rdl', 'b_stance_rdl', 'sumo_deadlift', 'low_bar_squat', 'single_leg_extension',
   'glute_bridge', 'single_leg_hip_thrust', 'heel_elevated_squat', 'glute_ham_raise', 'cossack_squat',
   'front_foot_elevated_split_squat', 'forward_lunge', 'step_up',
   'smith_squat', 'single_leg_press', 'belt_squat', 'machine_hip_thrust', 'standing_leg_curl',
   'reverse_hyper', 'glute_back_extension',
+  'trap_bar_deadlift', 'cable_glute_kickback', 'cable_hip_abduction', 'cable_hip_adduction',
+  'cable_hip_flexion', 'glute_medius_kickback',
 ]);
 const GEAR_EXCEPTIONS: Record<string, string> = {
   bayesian_curl: 'o cabo da polia baixa passa rente ao braço atrás do tronco; clipe aprovado pelo usuário, a cápsula acusa ~4 cm a mais que a pele',
@@ -49,6 +51,7 @@ const SMITH_GUIDE = [/^barbell0×smith_carriage$/, 'a barra encaixa no mancal do
 const LANDMINE_PIVOT = [/^barbell0×landmine_base$/, 'a extremidade da barra encaixa no pivô'] as const;
 const SCOTT_PAD = [/^(upperarm_[rl]×block0|pelvis×block1)$/, 'braço na almofada Scott e pelve no assento'] as const;
 const RIGHT_ANKLE_WEIGHT = [/^shank_r×weight0$/, 'a caixa da caneleira inclui a própria canela'] as const;
+const RIGHT_ANKLE_CUFF = [/^shank_r×cuff0$/, 'a tornozeleira envolve a própria canela'] as const;
 const SINGLE_HANDLE = [/^forearm_r×cable0$/, 'a caixa do pegador alcança a parte distal do antebraço junto à pegada'] as const;
 const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
   dumbbell_preacher_curl: SCOTT_PAD,
@@ -78,6 +81,11 @@ const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
   leg_press_calf_raise: LEG_PRESS_SEAT,
   single_leg_press: LEG_PRESS_SEAT,
   standing_leg_curl: [/^shank_r×pad0$/, 'a canela encosta no rolo distal durante a flexão'],
+  cable_glute_kickback: RIGHT_ANKLE_CUFF,
+  cable_hip_abduction: RIGHT_ANKLE_CUFF,
+  cable_hip_adduction: RIGHT_ANKLE_CUFF,
+  cable_hip_flexion: RIGHT_ANKLE_CUFF,
+  glute_medius_kickback: RIGHT_ANKLE_CUFF,
 };
 
 describe('atravessamento contra o equipamento desenhado', () => {

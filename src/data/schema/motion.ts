@@ -38,8 +38,8 @@ export type Support = z.infer<typeof Support>;
  *   Segmento com lado explícito (`shank_l`: joelho esquerdo no banco) recebe o ponto do próprio lado, sem espelho.
  */
 export const RootSpec = z.discriminatedUnion('mode', [
-  /** `foot: 'l'`: só o pé esquerdo ancora; a perna direita fica livre (FK pelas trilhas `*_r`). */
-  z.object({ mode: z.literal('plant'), foot: z.enum(['both', 'l']).optional(), heelWedgeDeg: z.number().min(0).max(30).optional() }),
+  /** `foot: 'l' | 'r'`: só esse pé ancora; a outra perna fica livre (FK pelas trilhas do lado oposto). */
+  z.object({ mode: z.literal('plant'), foot: z.enum(['both', 'l', 'r']).optional(), heelWedgeDeg: z.number().min(0).max(30).optional() }),
   z.object({
     mode: z.literal('pin'),
     segment: z.string(),

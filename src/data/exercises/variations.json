@@ -672,7 +672,7 @@
         "label": "Mais alta",
         "patches": [
           {
-            "path": "params.pulley.1",
+            "path": "equipment.0.pulley.1",
             "value": 0.64,
             "op": "set"
           }

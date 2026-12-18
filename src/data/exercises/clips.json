@@ -7767,21 +7767,22 @@
       "plates": 2,
       "loadKg": 100,
       "hip": [
-        100,
+        110,
         0
       ],
       "knee": [
-        75,
+        100,
         5
       ],
       "lumbar": [
-        8,
+        6,
         0
       ],
       "thorax": [
-        10,
+        8,
         0
       ],
+      "dumbbellOut": 0.11,
       "tempo": {
         "eccentric": 2.4,
         "stretched": 0.3,
@@ -7957,16 +7958,16 @@
     "support": "standing",
     "root": {
       "mode": "plant",
-      "foot": "l"
+      "foot": "r"
     },
     "hold": {
-      "hip_abd": 5,
-      "forearm_pro": 90,
+      "hip_abd_r": 5,
+      "forearm_pro": 68,
       "neck_flex": 5
     },
     "tracks": [
       {
-        "dof": "hip_flex_l",
+        "dof": "hip_flex_r",
         "keys": [
           {
             "u": 0,
@@ -7979,7 +7980,7 @@
         ]
       },
       {
-        "dof": "knee_flex_l",
+        "dof": "knee_flex_r",
         "keys": [
           {
             "u": 0,
@@ -7998,7 +7999,7 @@
         "side": "both",
         "target": {
           "kind": "hang",
-          "out": 0.12
+          "out": 0.105
         },
         "pole": [
           -0.4,
@@ -8008,15 +8009,16 @@
       },
       {
         "limb": "leg",
-        "side": "r",
+        "side": "l",
         "target": {
           "kind": "ball",
           "point": [
             -0.09,
-            0.012,
-            -0.22
+            0.02,
+            -0.2
           ],
-          "pitch": 29
+          "pitch": 32,
+          "flat": 0
         },
         "pole": [
           0,
@@ -8050,118 +8052,116 @@
       ],
       "confidence": "especulativo",
       "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
-    }
-  },
-  {
-    "id": "single_leg_rdl",
-    "mold": "hinge",
-    "params": {
-      "variant": "unilateral",
-      "implement": "dumbbell",
-      "plates": 0,
-      "loadKg": 20,
-      "hip": [
-        75,
-        0
-      ],
-      "knee": [
-        18,
-        6
-      ],
-      "free": [
-        0,
-        0
-      ],
-      "tempo": {
-        "eccentric": 2.4,
-        "stretched": 0.3,
-        "concentric": 1.3,
-        "shortened": 0.6,
-        "start": "shortened"
-      },
-      "view": "side"
     },
-    "evidence": {
-      "source": [
-        {
-          "refId": "sbl_authored"
-        }
-      ],
-      "confidence": "especulativo",
-      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
-    }
-  },
-  {
-    "id": "cable_leg_curl",
-    "mold": "legswing",
-    "params": {
-      "support": "standing",
-      "dof": "knee_flex",
-      "deg": [
-        3,
-        115
-      ],
-      "implement": "cuff",
-      "pulley": [
-        0,
-        0.25,
-        0.9
-      ],
-      "hold": {
-        "hip_flex_r": -8
-      },
-      "tempo": {
-        "eccentric": 2,
-        "stretched": 0.4,
-        "concentric": 1.2,
-        "shortened": 0.5,
-        "start": "shortened"
-      },
-      "view": "side"
-    },
-    "evidence": {
-      "source": [
-        {
-          "refId": "sbl_authored"
-        }
-      ],
-      "confidence": "especulativo",
-      "note": "Pose e caminho autorais, conferidos no modelo; não é captura de movimento."
+    "balance": {
+      "massKg": 40,
+      "rangeDeg": [
+        -20,
+        30
+      ]
     }
   },
   {
     "id": "cable_glute_kickback",
-    "mold": "legswing",
-    "params": {
-      "support": "standing",
-      "dof": "hip_flex",
-      "deg": [
-        35,
-        -22
-      ],
-      "implement": "cuff",
-      "pulley": [
-        0,
-        0.25,
-        0.9
-      ],
-      "hold": {
-        "knee_flex_r": 5
-      },
-      "handHold": [
-        -0.22,
-        1.02,
-        0.4
-      ],
-      "tempo": {
-        "eccentric": 2,
-        "stretched": 0.4,
-        "concentric": 1.2,
-        "shortened": 0.5,
-        "start": "shortened"
-      },
-      "view": "side"
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
     },
+    "hold": {
+      "hip_abd_l": 2,
+      "hip_flex_l": 22,
+      "knee_flex_l": 4,
+      "ankle_dorsi_r": 12,
+      "forearm_pro": 90,
+      "neck_flex": 4
+    },
+    "tracks": [
+      {
+        "dof": "hip_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 40
+          },
+          {
+            "u": 1,
+            "deg": -16
+          }
+        ]
+      },
+      {
+        "dof": "knee_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 26
+          },
+          {
+            "u": 1,
+            "deg": 18
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.15,
+                1.18,
+                0.62
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.35,
+          -0.3,
+          -1
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0.85,
+      "l": 0.85
+    },
+    "equipment": [
+      {
+        "kind": "cable",
+        "pulley": [
+          0,
+          0.14,
+          0.56
+        ],
+        "handle": "cuff",
+        "attach": {
+          "segment": "shank_r",
+          "point": [
+            -0.078,
+            0.14,
+            -0.032
+          ]
+        }
+      }
+    ],
+    "load": {
+      "kind": "cable"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "shortened"
+    },
+    "view": "side",
     "evidence": {
       "source": [
         {
@@ -8174,34 +8174,94 @@
   },
   {
     "id": "cable_hip_abduction",
-    "mold": "legswing",
-    "params": {
-      "support": "standing",
-      "dof": "hip_abd",
-      "deg": [
-        2,
-        38
-      ],
-      "implement": "cuff",
-      "pulley": [
-        0.45,
-        0.25,
-        0
-      ],
-      "handHold": [
-        -0.22,
-        1.02,
-        0.0
-      ],
-      "tempo": {
-        "eccentric": 2,
-        "stretched": 0.4,
-        "concentric": 1.2,
-        "shortened": 0.5,
-        "start": "shortened"
-      },
-      "view": "side"
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
     },
+    "hold": {
+      "hip_abd_l": 2,
+      "hip_flex_r": 10,
+      "knee_flex_r": 5,
+      "forearm_pro_l": 90,
+      "shoulder_abd_r": 10,
+      "shoulder_flex_r": -2,
+      "elbow_flex_r": 14,
+      "forearm_pro_r": 75
+    },
+    "tracks": [
+      {
+        "dof": "hip_abd_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": -4
+          },
+          {
+            "u": 1,
+            "deg": 36
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "l",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.663,
+                1.22,
+                0.0556
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.2,
+          -0.4,
+          -1
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0.15,
+      "l": 0.85
+    },
+    "equipment": [
+      {
+        "kind": "cable",
+        "pulley": [
+          0.56,
+          0.14,
+          0.18
+        ],
+        "handle": "cuff",
+        "attach": {
+          "segment": "shank_r",
+          "point": [
+            -0.078,
+            0.14,
+            -0.032
+          ]
+        }
+      }
+    ],
+    "load": {
+      "kind": "cable"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "shortened"
+    },
+    "view": "front",
     "evidence": {
       "source": [
         {
@@ -8214,34 +8274,94 @@
   },
   {
     "id": "cable_hip_adduction",
-    "mold": "legswing",
-    "params": {
-      "support": "standing",
-      "dof": "hip_abd",
-      "deg": [
-        32,
-        -4
-      ],
-      "implement": "cuff",
-      "pulley": [
-        -0.45,
-        0.25,
-        0
-      ],
-      "handHold": [
-        -0.22,
-        1.02,
-        0.0
-      ],
-      "tempo": {
-        "eccentric": 2,
-        "stretched": 0.4,
-        "concentric": 1.2,
-        "shortened": 0.5,
-        "start": "shortened"
-      },
-      "view": "side"
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
     },
+    "hold": {
+      "hip_abd_l": 2,
+      "hip_flex_r": 12,
+      "knee_flex_r": 5,
+      "forearm_pro_r": 90,
+      "shoulder_abd_l": 10,
+      "shoulder_flex_l": -2,
+      "elbow_flex_l": 14,
+      "forearm_pro_l": 75
+    },
+    "tracks": [
+      {
+        "dof": "hip_abd_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 26
+          },
+          {
+            "u": 1,
+            "deg": -8
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "r",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.7574,
+                1.26,
+                0.0511
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.2,
+          -0.4,
+          -1
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0.85,
+      "l": 0.15
+    },
+    "equipment": [
+      {
+        "kind": "cable",
+        "pulley": [
+          -0.66,
+          0.14,
+          0.18
+        ],
+        "handle": "cuff",
+        "attach": {
+          "segment": "shank_r",
+          "point": [
+            -0.078,
+            0.14,
+            -0.032
+          ]
+        }
+      }
+    ],
+    "load": {
+      "kind": "cable"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "shortened"
+    },
+    "view": "front",
     "evidence": {
       "source": [
         {
@@ -8254,32 +8374,99 @@
   },
   {
     "id": "cable_hip_flexion",
-    "mold": "legswing",
-    "params": {
-      "support": "standing",
-      "dof": "hip_flex",
-      "deg": [
-        -12,
-        85
-      ],
-      "implement": "cuff",
-      "pulley": [
-        0,
-        0.25,
-        -0.9
-      ],
-      "hold": {
-        "knee_flex_r": 60
-      },
-      "tempo": {
-        "eccentric": 2,
-        "stretched": 0.4,
-        "concentric": 1.2,
-        "shortened": 0.5,
-        "start": "shortened"
-      },
-      "view": "side"
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
     },
+    "hold": {
+      "hip_abd_l": 2,
+      "ankle_dorsi_r": 12,
+      "forearm_pro": 100,
+      "wrist_flex": -20
+    },
+    "tracks": [
+      {
+        "dof": "hip_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": -10
+          },
+          {
+            "u": 1,
+            "deg": 82
+          }
+        ]
+      },
+      {
+        "dof": "knee_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 24
+          },
+          {
+            "u": 1,
+            "deg": 60
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "both",
+        "target": {
+          "kind": "attach",
+          "segment": "pelvis",
+          "point": [
+            -0.185,
+            0.96,
+            0.01
+          ]
+        },
+        "pole": [
+          -1,
+          -0.15,
+          -0.45
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0,
+      "l": 0
+    },
+    "equipment": [
+      {
+        "kind": "cable",
+        "pulley": [
+          -0.08,
+          0.14,
+          -0.96
+        ],
+        "handle": "cuff",
+        "attach": {
+          "segment": "shank_r",
+          "point": [
+            -0.078,
+            0.14,
+            -0.032
+          ]
+        }
+      }
+    ],
+    "load": {
+      "kind": "cable"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "shortened"
+    },
+    "view": "side",
     "evidence": {
       "source": [
         {
@@ -8292,37 +8479,140 @@
   },
   {
     "id": "glute_medius_kickback",
-    "mold": "legswing",
-    "params": {
-      "support": "standing",
-      "dof": "hip_abd",
-      "deg": [
-        2,
-        35
-      ],
-      "implement": "cuff",
-      "pulley": [
-        0.35,
-        0.25,
-        0.7
-      ],
-      "hold": {
-        "hip_flex_r": -10
-      },
-      "handHold": [
-        -0.22,
-        1.02,
-        0.2
-      ],
-      "tempo": {
-        "eccentric": 2,
-        "stretched": 0.4,
-        "concentric": 1.2,
-        "shortened": 0.5,
-        "start": "shortened"
-      },
-      "view": "side"
+    "support": "standing",
+    "root": {
+      "mode": "plant",
+      "foot": "l"
     },
+    "hold": {
+      "hip_abd_l": 2,
+      "hip_flex_l": 22,
+      "knee_flex_l": 4,
+      "ankle_dorsi_r": 12,
+      "forearm_pro": 90,
+      "neck_flex": 4
+    },
+    "tracks": [
+      {
+        "dof": "hip_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 24
+          },
+          {
+            "u": 1,
+            "deg": -14
+          }
+        ]
+      },
+      {
+        "dof": "hip_abd_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": -4
+          },
+          {
+            "u": 1,
+            "deg": 30
+          }
+        ]
+      },
+      {
+        "dof": "knee_flex_r",
+        "keys": [
+          {
+            "u": 0,
+            "deg": 26
+          },
+          {
+            "u": 1,
+            "deg": 16
+          }
+        ]
+      }
+    ],
+    "reach": [
+      {
+        "limb": "arm",
+        "side": "r",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                0.0332,
+                1.18,
+                0.6401
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.35,
+          -0.3,
+          -1
+        ]
+      },
+      {
+        "limb": "arm",
+        "side": "l",
+        "target": {
+          "kind": "path",
+          "keys": [
+            {
+              "u": 0,
+              "p": [
+                -0.3209,
+                1.18,
+                0.5549
+              ]
+            }
+          ]
+        },
+        "pole": [
+          -0.35,
+          -0.3,
+          -1
+        ]
+      }
+    ],
+    "fingers": {
+      "r": 0.85,
+      "l": 0.85
+    },
+    "equipment": [
+      {
+        "kind": "cable",
+        "pulley": [
+          0.16,
+          0.14,
+          0.54
+        ],
+        "handle": "cuff",
+        "attach": {
+          "segment": "shank_r",
+          "point": [
+            -0.078,
+            0.14,
+            -0.032
+          ]
+        }
+      }
+    ],
+    "load": {
+      "kind": "cable"
+    },
+    "tempo": {
+      "eccentric": 2,
+      "stretched": 0.4,
+      "concentric": 1.2,
+      "shortened": 0.5,
+      "start": "shortened"
+    },
+    "view": "side",
     "evidence": {
       "source": [
         {

@@ -155,7 +155,7 @@ export function penetrations(frame: MotionFrame, clip: CompiledClip, volumes: Bo
   }
   const byId = new Map(caps.map((c) => [c.id, c]));
   for (const e of frame.equipment) {
-    if (e.kind !== 'barbell') continue;
+    if (e.kind !== 'barbell' || e.bar === 'hex') continue;
     const h = BAR_HALF[e.bar];
     const p = add(e.center, scale(e.axis, -h));
     const q = add(e.center, scale(e.axis, h));

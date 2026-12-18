@@ -336,6 +336,9 @@ describe('clipes de movimento', () => {
     'hack_squat', 'pendulum_squat', 'leg_press', 'leg_extension', 'reclined_leg_extension', 'seated_leg_curl', 'lying_leg_curl',
     'standing_calf_raise', 'seated_calf_raise', 'seated_hip_abduction', 'leaned_hip_abduction', 'seated_hip_adduction',
     'leg_press_calf_raise', 'pec_deck', 'reverse_pec_deck', 'machine_chest_press', 'machine_shoulder_press',
+    // Catálogo I — lote 3 (terras e cabos).
+    'trap_bar_deadlift', 'b_stance_rdl', 'cable_glute_kickback',
+    'cable_hip_abduction', 'cable_hip_adduction', 'cable_hip_flexion', 'glute_medius_kickback',
   ]);
   const COLLISION_EXCEPTIONS: Record<string, string> = {
     preacher_curl: 'peito encostado no alto da almofada, como deve; a cápsula do tronco é centrada na coluna e acusa ~12 cm',
@@ -387,7 +390,7 @@ describe('clipes de movimento', () => {
       const c = compiled(ex.id);
       const frames = Array.from({ length: 49 }, (_, i) => evaluateClip(c, i / 48));
       const bad: string[] = [];
-      const freeLeg = c.clip.root.mode === 'plant' && c.clip.root.foot === 'l' ? 'r' : null;
+      const freeLeg = c.clip.root.mode === 'plant' ? (c.clip.root.foot === 'l' ? 'r' : c.clip.root.foot === 'r' ? 'l' : null) : null;
       const planted = c.clip.root.mode === 'plant' ? (['r', 'l'] as const).filter((s) => s !== freeLeg && !c.legs.some((r) => r.sides.includes(s))) : [];
       for (const s of ['r', 'l'] as const) {
         const foot = must(sk.byId, `foot_${s}`, 'segmento');
@@ -509,7 +512,7 @@ describe('clipes de movimento', () => {
       if (clip.root.mode === 'plant')
         for (const s of ['r', 'l'] as const) {
           if (clip.reach.some((r) => r.limb === 'leg' && (r.side === 'both' || r.side === s))) continue;
-          if (s === 'r' && clip.root.foot === 'l') continue;
+          if ((s === 'r' && clip.root.foot === 'l') || (s === 'l' && clip.root.foot === 'r')) continue;
           const up = rotate(must(f.pose.world, `foot_${s}`, 'segmento').rotation, [0, 1, 0]);
           const slope = (clip.root.heelWedgeDeg ?? 0) * DEG;
           expect(angleBetween(up, [0, Math.cos(slope), Math.sin(slope)]) / DEG, `pé ${s} fora do apoio em u=${f.u.toFixed(2)}`).toBeLessThan(1);
@@ -539,7 +542,7 @@ describe('clipes de movimento', () => {
   it('clipes de exercícios unilaterais definem um lado', () => {
     for (const ex of lib.filter((e) => e.unilateral)) {
       const { clip } = compiled(ex.id);
-      const hasSide = (clip.root.mode === 'plant' && clip.root.foot === 'l') ||
+      const hasSide = (clip.root.mode === 'plant' && (clip.root.foot === 'l' || clip.root.foot === 'r')) ||
         (clip.support === 'side_lying' && clip.root.mode === 'pin' && clip.root.roll !== undefined) ||
         clip.reach.some((r) => r.side !== 'both') ||
         clip.tracks.some((t) => /_[rl]$/.test(t.dof));
@@ -637,6 +640,18 @@ describe('clipes de movimento', () => {
         expect(Math.abs(frame.deg[`clav_elev_${side}`] ?? 0)).toBeLessThanOrEqual(5);
       }
     }
+  });
+
+  it('a barra hexagonal parte com as anilhas no chão e o RDL B-stance ancora no pé direito', () => {
+    const hex = evaluateClip(compiled('trap_bar_deadlift'), 0);
+    const bar = hex.equipment.find((item) => item.kind === 'barbell');
+    if (bar?.kind !== 'barbell') throw new Error('Barra hexagonal ausente');
+    // Manopla elevada 12,5 cm acima do eixo das anilhas (raio 22,5 cm → fundo da anilha rente ao solo).
+    expect(bar.center[1] - 0.125 - 0.225).toBeCloseTo(0.005, 2);
+    const clip = compiled('b_stance_rdl');
+    const tip0 = pointToWorld(evaluateClip(clip, 0).pose, 'foot_r', must(sk.byId, 'foot_r', 'pé').tip);
+    const tip1 = pointToWorld(evaluateClip(clip, 1).pose, 'foot_r', must(sk.byId, 'foot_r', 'pé').tip);
+    expect(Math.hypot(tip1[0] - tip0[0], tip1[2] - tip0[2])).toBeLessThan(0.003);
   });
 
   const variations = LabVariationFile.parse(variationsJson);
