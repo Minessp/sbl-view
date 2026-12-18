@@ -314,7 +314,7 @@ describe('clipes de movimento', () => {
     'side_back_extension', 'neck_flexion', 'neck_extension', 'single_leg_calf_raise', 'donkey_calf_raise',
     'donkey_kick', 'fire_hydrant', 'side_lying_hip_abduction', 'ankle_weight_leg_curl', 'copenhagen_adduction',
     'smith_bench_press', 'smith_incline_press', 'machine_incline_press', 'deficit_push_up', 'seated_cable_fly',
-    'high_to_low_cable_fly', 'dumbbell_fly', 'cable_press_around', 'neutral_grip_pulldown', 'wide_grip_pulldown',
+    'high_to_low_cable_fly', 'dumbbell_fly', 'neutral_grip_pulldown', 'wide_grip_pulldown',
     'neutral_grip_pull_up', 'wide_grip_cable_row', 'single_arm_cable_row', 't_bar_row', 'meadows_row',
     'pendlay_row', 'seal_row', 'inverted_row', 'machine_high_row', 'kelso_shrug',
     'rear_delt_row', 'cable_lateral_raise', 'machine_lateral_raise', 'lean_away_lateral_raise', 'cable_y_raise',

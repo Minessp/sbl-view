@@ -1698,20 +1698,6 @@
     "how.mistakes.0": "Straightening your elbows at the start of the arc.",
     "how.mistakes.1": "Lowering further than you can control."
   },
-  "cable_press_around": {
-    "name": "Cable press-around",
-    "summary": "Stand side-on to a pulley, then press the handle forward and across your midline. The elbow extends as the arm crosses the chest.",
-    "length.text": "The lateral cable provides resistance as the hand crosses the chest, where the model shows a shorter pectoralis. A hypertrophy benefit from the cross-body path is a mechanical hypothesis.",
-    "aliases.0": "one-arm cable press-around",
-    "aliases.1": "cross-body cable press-around",
-    "how.setup.0": "Set the pulley near chest height and hold it with the hand nearest the pulley.",
-    "how.setup.1": "Plant your feet and keep your chest facing forward.",
-    "how.execution.0.text": "Start with the handle beside your chest and your elbow bent.",
-    "how.execution.1.text": "Press forward and towards your opposite side.",
-    "how.execution.2.text": "Cross the middle of your torso without rotating and return slowly.",
-    "how.mistakes.0": "Rotating your torso to move the handle further.",
-    "how.mistakes.1": "Letting the cable go slack on the return."
-  },
   "neutral_grip_pulldown": {
     "name": "Neutral-grip pulldown",
     "aliases.0": "parallel-grip lat pulldown",
