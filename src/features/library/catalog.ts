@@ -55,12 +55,14 @@ export function exerciseRegion(e: LibraryExercise): ExerciseRegion {
   return r === 'upper' ? 'upper' : r === 'trunk' || r === 'head' ? 'trunk' : 'lower';
 }
 
-/** Texto para busca: minúsculo e sem acento. */
-export const fold = (s: string): string =>
+/** Texto para busca: minúsculo, sem acento e com separadores equivalentes. */
+const fold = (s: string): string =>
   s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[\s_\p{Dash_Punctuation}]+/gu, ' ')
+    .trim();
 
 export interface ExerciseFilters {
   /** Busca por nome ou por músculo-alvo. */
@@ -83,7 +85,7 @@ export const NO_FILTERS: ExerciseFilters = { query: '', region: null, group: nul
  * só o que usa os dois. Grupo considera só músculos-alvo, não sinergistas.
  */
 export function filterExercises(list: readonly LibraryExercise[], f: ExerciseFilters): LibraryExercise[] {
-  const q = fold(f.query.trim());
+  const q = fold(f.query);
   return list.filter((e) => {
     if (f.region && exerciseRegion(e) !== f.region) return false;
     if (q && !fold(e.name).includes(q) && !(e.aliases ?? []).some((a) => fold(a).includes(q)) && !e.targets.some((t) => t.role === 'alvo' && fold(muIndex.get(t.muscle)?.name ?? '').includes(q))) return false;

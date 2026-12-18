@@ -60,7 +60,7 @@ export type RootSpec = z.infer<typeof RootSpec>;
  * - attach: ponto de outro segmento (barra nas costas, barra no quadril).
  * - hang: braço solto na vertical, abaixo do ombro; `out` (m) afasta a mão para fora (halter que passaria pela coxa).
  * - plumb: barra no prumo do meio do pé (+ `ahead`, m), rente às pernas: a pegada desce na vertical sobre o meio do pé
- *   e, onde a coxa ou a canela estão mais à frente, encosta nelas por fora (terra, terra romeno, stiff).
+ *   e, onde a coxa ou a canela estão mais à frente, encosta nelas por fora. `lineZ` fixa a linha em Z no mundo.
  * - ball: perna com a cabeça dos metatarsos presa num ponto (ou num caminho: plataforma do leg press) e o pé com inclinação
  *   dada (0 = apoiado, + = calcanhar sobe) e abertura `yaw` (graus, + = ponta para fora; o joelho acompanha a ponta).
  */
@@ -71,7 +71,7 @@ export const ReachTarget = z.discriminatedUnion('kind', [
   }),
   z.object({ kind: z.literal('attach'), segment: z.string(), point: Vec3 }),
   z.object({ kind: z.literal('hang'), out: z.number().min(0).max(0.3).optional() }),
-  z.object({ kind: z.literal('plumb'), ahead: z.number().optional() }),
+  z.object({ kind: z.literal('plumb'), ahead: z.number().optional(), lineZ: z.number().optional() }),
   /** `flat`: inclinação do pé (graus) em que a sola assenta no apoio; fora dela os dedos dobram e ficam nele. */
   z.object({ kind: z.literal('ball'), point: Place, pitch: Angle.optional(), yaw: Angle.optional(), flat: z.number().optional() }),
 ]);

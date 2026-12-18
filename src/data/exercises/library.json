@@ -3689,7 +3689,7 @@
       "glute-ham raise",
       "flexão no GHD"
     ],
-    "pattern": "dobradica",
+    "pattern": "isolado",
     "equipment": [
       "maquina"
     ],
@@ -4131,71 +4131,6 @@
     }
   },
   {
-    "id": "step_down",
-    "name": "Descida controlada do degrau",
-    "aliases": [
-      "step-down",
-      "descida do degrau"
-    ],
-    "unilateral": true,
-    "pattern": "agachamento",
-    "equipment": [
-      "peso_corporal"
-    ],
-    "status": "hipotese",
-    "summary": "Flexione o joelho de apoio até o calcanhar livre chegar perto do chão. Estenda o joelho de apoio para retornar ao alto.",
-    "how": {
-      "setup": [
-        "Fique sobre um degrau com a perna livre junto à borda."
-      ],
-      "execution": [
-        {
-          "text": "Flexione o joelho de apoio até o calcanhar livre chegar perto do chão.",
-          "u": 0
-        },
-        {
-          "text": "Estenda o joelho de apoio para retornar ao alto.",
-          "u": 1
-        }
-      ],
-      "mistakes": [
-        "Evite perder o controle na descida."
-      ]
-    },
-    "targets": [
-      {
-        "muscle": "vastus_lateralis",
-        "role": "alvo"
-      },
-      {
-        "muscle": "vastus_medialis",
-        "role": "alvo"
-      },
-      {
-        "muscle": "vastus_intermedius",
-        "role": "alvo"
-      },
-      {
-        "muscle": "rectus_femoris",
-        "role": "alvo"
-      },
-      {
-        "muscle": "gluteus_maximus",
-        "role": "sinergista"
-      }
-    ],
-    "length": {
-      "emphasis": "alongado",
-      "text": "Hipótese mecânica. A perna sobre o degrau controla a descida do peso corporal.",
-      "source": [
-        {
-          "refId": "sbl_reasoning"
-        }
-      ],
-      "confidence": "especulativo"
-    }
-  },
-  {
     "id": "cossack_squat",
     "name": "Agachamento cossaco",
     "aliases": [
@@ -4264,66 +4199,6 @@
     "length": {
       "emphasis": "alongado",
       "text": "Hipótese mecânica. O deslocamento lateral concentra a flexão de quadril e joelho em uma perna.",
-      "source": [
-        {
-          "refId": "sbl_reasoning"
-        }
-      ],
-      "confidence": "especulativo"
-    }
-  },
-  {
-    "id": "spanish_squat",
-    "name": "Agachamento espanhol",
-    "aliases": [
-      "spanish squat",
-      "agachamento com faixa atrás dos joelhos"
-    ],
-    "pattern": "agachamento",
-    "equipment": [
-      "elastico"
-    ],
-    "status": "hipotese",
-    "summary": "Desça mantendo a faixa tensionada e os pés apoiados. Estenda os joelhos para retornar à posição em pé.",
-    "how": {
-      "setup": [
-        "Prenda uma faixa a um ponto firme à frente e passe-a por trás dos joelhos."
-      ],
-      "execution": [
-        {
-          "text": "Desça mantendo a faixa tensionada e os pés apoiados.",
-          "u": 0
-        },
-        {
-          "text": "Estenda os joelhos para retornar à posição em pé.",
-          "u": 1
-        }
-      ],
-      "mistakes": [
-        "Evite perder o controle na descida."
-      ]
-    },
-    "targets": [
-      {
-        "muscle": "rectus_femoris",
-        "role": "alvo"
-      },
-      {
-        "muscle": "vastus_lateralis",
-        "role": "alvo"
-      },
-      {
-        "muscle": "vastus_medialis",
-        "role": "alvo"
-      },
-      {
-        "muscle": "vastus_intermedius",
-        "role": "alvo"
-      }
-    ],
-    "length": {
-      "emphasis": "alongado",
-      "text": "Hipótese mecânica. A faixa puxa os joelhos para a frente enquanto o quadríceps estende os joelhos.",
       "source": [
         {
           "refId": "sbl_reasoning"

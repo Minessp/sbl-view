@@ -134,7 +134,7 @@ export class EquipmentView {
       case 'block':
         return this.buildBlock(e, index);
       case 'pad':
-        return this.buildPads(e);
+        return this.buildPads(e, frames);
       case 'rail':
         return this.buildRail(e);
       case 'swing':
@@ -272,13 +272,19 @@ export class EquipmentView {
       const g = new Group();
       this.group.add(g);
       if (e.shape === 'ankle') {
-        this.mesh(this.geo(rod(0.068, 0.15, 28)), this.mat('pad'), g);
-        const strap = this.mesh(this.geo(rod(0.071, 0.04, 28)), this.mat('rubber'), g);
-        strap.position.y = 0.01;
-        for (const s of [-1, 1]) {
-          const seam = this.mesh(this.geo(rod(0.0695, 0.004, 28)), this.mat('steel'), g);
-          seam.position.y = s * 0.073;
+        const liner = this.geo(new CylinderGeometry(0.049, 0.049, 0.105, 28, 1, true));
+        this.mesh(liner, this.mat('pad'), g);
+        const pocket = this.geo(padGeometry(0.052, 0.115, 0.023, 0.008));
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          const bag = this.mesh(pocket, this.mat('pad'), g);
+          bag.position.set(0.052 * Math.sin(angle), 0, 0.052 * Math.cos(angle));
+          bag.rotation.y = angle;
         }
+        const strap = this.geo(new CylinderGeometry(0.065, 0.065, 0.032, 32, 1, true));
+        this.mesh(strap, this.mat('rubber'), g);
+        const tab = this.mesh(this.geo(padGeometry(0.046, 0.033, 0.011, 0.004)), this.mat('rubber'), g);
+        tab.position.z = 0.067;
       } else {
         const plate = this.mesh(this.geo(plateGeometry(0.3, 0.03)), this.mat('iron'), g);
         plate.rotation.x = Math.PI / 2;
@@ -791,15 +797,20 @@ export class EquipmentView {
   }
 
   /** Rolos de espuma; com alavanca, o braço da máquina sai do eixo (na altura do joelho) por fora da perna. */
-  private buildPads(e: Extract<ResolvedEquipment, { kind: 'pad' }>) {
+  private buildPads(e: Extract<ResolvedEquipment, { kind: 'pad' }>, frames: readonly MotionFrame[]) {
     const len = e.centers.length > 1 ? 0.16 : 0.34;
     const rollGeo = this.geo(rollerGeometry(0.048, len));
     const rolls = e.centers.map(() => this.mesh(rollGeo, this.mat('pad')));
     const axles = e.centers.map(() => this.mesh(this.geo(rod(0.012, len + 0.06, 12)), this.mat('chrome')));
     const lever = this.mesh(this.geo(padGeometry(1, 1, 1, 0.12)), this.mat('steel'));
+    const crank = this.mesh(this.geo(rod(0.024, 0.15, 16)), this.mat('steel'));
+    const driveShaft = this.tube('chrome');
     const hub = this.mesh(this.geo(rod(0.055, 0.06, 28)), this.mat('chrome'));
     const horn = this.mesh(this.geo(rod(0.025, 0.16, 18)), this.mat('chrome'));
     const plate = this.mesh(this.geo(plateGeometry(0.3, 0.03)), this.mat('iron'));
+    // Quando o rolo parte abaixo do pivô e sobe na concêntrica (flexora em pé, extensora), o peso acompanha +tB para sempre subir contra a gravidade.
+    const lastPad = frames.at(-1)?.equipment.find((item): item is Extract<ResolvedEquipment, { kind: 'pad' }> => item.kind === 'pad');
+    const hornSign = e.pivot && e.centers[0] && lastPad?.centers[0] && e.centers[0][1] < e.pivot[1] && lastPad.centers[0][1] > e.centers[0][1] ? 1 : -1;
     this.updaters.push((r) => {
       if (r.kind !== 'pad') return;
       rolls.forEach((m, i) => {
@@ -810,7 +821,7 @@ export class EquipmentView {
       });
       const c0 = r.centers[0];
       const on = !!(r.pivot && c0);
-      for (const m of [lever, hub, horn, plate]) m.visible = on;
+      for (const m of [lever, hub, crank, driveShaft, horn, plate]) m.visible = on;
       if (!r.pivot || !c0) return;
       // Braço da máquina por fora da perna (lado direito do sujeito = −X).
       const off = 0.22;
@@ -824,7 +835,11 @@ export class EquipmentView {
       orient(hub, [p0.x, p0.y, p0.z], [1, 0, 0]);
       // Chifre de carga do outro lado do eixo, por fora da torre da estação (que fica por fora do braço), com uma anilha.
       tB.normalize();
-      const hornAt: Vec3 = [p0.x - 0.19, p0.y - tB.y * 0.12, p0.z - tB.z * 0.12];
+      const arm = hornSign > 0 ? 0.15 : 0.12;
+      const hornAt: Vec3 = [p0.x - 0.19, p0.y + hornSign * tB.y * arm, p0.z + hornSign * tB.z * arm];
+      const outerPivot: Vec3 = [hornAt[0], p0.y, p0.z];
+      stretch(driveShaft, [p0.x, p0.y, p0.z], outerPivot, 0.023);
+      orient(crank, [hornAt[0], (p0.y + hornAt[1]) / 2, (p0.z + hornAt[2]) / 2], [0, hornSign * tB.y, hornSign * tB.z]);
       orient(horn, hornAt, [1, 0, 0]);
       orient(plate, [hornAt[0] - 0.03, hornAt[1], hornAt[2]], [1, 0, 0]);
       tB.set(c0[0] - off, c0[1], c0[2]);

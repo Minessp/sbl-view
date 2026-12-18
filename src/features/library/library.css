@@ -31,6 +31,14 @@
   line-height: var(--lh-text);
 }
 
+@media (min-width: 900px) {
+  .lib__head:has(+ .lib__wall) {
+    position: static;
+    max-width: none;
+    padding: calc(var(--header-h) + var(--s-3)) var(--s-6) 0;
+  }
+}
+
 /* ---------- Arara ---------- */
 .rack {
   position: relative;

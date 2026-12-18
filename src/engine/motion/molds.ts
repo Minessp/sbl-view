@@ -424,7 +424,7 @@ export interface SquatParams {
   readonly implement?: 'barbell' | 'dumbbell';
   /** Barra guiada nas colunas do Smith (a estação troca a gaiola). */
   readonly smith?: boolean;
-  /** Braços só por FK pelo `hold` (apoio frontal): a barra fica no ombro (`bar`), as mãos só encostam. O IK com a mão colada no ombro não tem ramo estável. */
+  /** Braços pelo `hold`, com a barra apoiada no tronco em `bar`. Mantém a pegada na mesma pose ao inclinar o tronco. */
   readonly fkArms?: boolean;
   readonly hold?: Readonly<Record<string, number>>;
   readonly tempo: Tempo;
@@ -483,14 +483,14 @@ export function squatClip(p: SquatParams, ctx: MoldContext): Base {
           },
         ],
     // Goblet: as palmas aparam a cabeça de cima do halter, dedos meio fechados em volta dela.
-    // Apoio frontal: a barra assenta no ombro e os dedos ficam meio abertos junto dela (o punho para em 70° de extensão).
+    // Na pegada autorada, a barra acompanha o tronco e os dedos fecham parcialmente em volta dela.
     ...(p.implement === 'dumbbell' ? { fingers: { r: 0.4, l: 0.4 } } : p.fkArms ? { fingers: { r: 0.7, l: 0.7 } } : {}),
     equipment:
       p.implement === 'dumbbell'
         ? [
             { kind: 'dumbbell', hands: 'shared' },
             ...(p.heelWedgeDeg
-              ? [{ kind: 'block' as const, role: 'step' as const, center: [0, 0.019, 0.004] as Vec3, size: [0.44, 0.036, 0.28] as Vec3, pitch: p.heelWedgeDeg }]
+              ? [{ kind: 'block' as const, role: 'step' as const, center: [0, 0.021, 0.004] as Vec3, size: [0.74, 0.036, 0.34] as Vec3, pitch: p.heelWedgeDeg }]
               : []),
           ]
         : [

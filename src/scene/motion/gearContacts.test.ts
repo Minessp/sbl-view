@@ -33,7 +33,10 @@ const GEAR_ENFORCED = new Set<string>([
   'incline_dumbbell_curl', 'bayesian_curl', 'preacher_curl', 'hammer_curl', 'spider_curl', 'reverse_curl', 'overhead_triceps_extension', 'triceps_pushdown',
   'skull_crusher', 'overhead_dumbbell_extension', 'wrist_curl', 'reverse_wrist_curl',
   'dumbbell_rdl', 'b_stance_rdl', 'single_leg_rdl', 'sumo_deadlift', 'low_bar_squat', 'single_leg_extension',
-  'glute_bridge', 'single_leg_hip_thrust', 'heel_elevated_squat', 'glute_ham_raise', 'step_down', 'cossack_squat',
+  'glute_bridge', 'single_leg_hip_thrust', 'heel_elevated_squat', 'glute_ham_raise', 'cossack_squat',
+  'front_foot_elevated_split_squat', 'forward_lunge', 'step_up',
+  'smith_squat', 'single_leg_press', 'belt_squat', 'machine_hip_thrust', 'standing_leg_curl',
+  'reverse_hyper', 'glute_back_extension',
 ]);
 const GEAR_EXCEPTIONS: Record<string, string> = {
   bayesian_curl: 'o cabo da polia baixa passa rente ao braço atrás do tronco; clipe aprovado pelo usuário, a cápsula acusa ~4 cm a mais que a pele',
@@ -42,7 +45,7 @@ const GEAR_EXCEPTIONS: Record<string, string> = {
 const SHOULDER_PAD = [/^trunk×pad\d$/, 'ombreira no trapézio: o domo da cápsula do tronco acusa ~5 cm a mais que a pele (`foco=ombro`)'] as const;
 const LEG_PRESS_SEAT = [/^pelvis×block0$/, 'glúteo no assento: com o quadril fletido a cápsula da pelve passa da pele (`foco=quadril`)'] as const;
 const PREACHER = [/^((forearm_[rl]|trunk)×block0|(thigh_[rl]|pelvis)×block1)$/, 'peito no alto do estofado e pelve no assento (apoios do exercício): as cápsulas acusam até 4 cm a mais que a pele (`foco=ombro`)'] as const;
-const SMITH_GUIDE = [/^barbell0×smith_machine$/, 'a barra e o carro se encaixam nas guias'] as const;
+const SMITH_GUIDE = [/^barbell0×smith_carriage$/, 'a barra encaixa no mancal do carro'] as const;
 const LANDMINE_PIVOT = [/^barbell0×landmine_base$/, 'a extremidade da barra encaixa no pivô'] as const;
 const SCOTT_PAD = [/^(upperarm_[rl]×block0|pelvis×block1)$/, 'braço na almofada Scott e pelve no assento'] as const;
 const RIGHT_ANKLE_WEIGHT = [/^shank_r×weight0$/, 'a caixa da caneleira inclui a própria canela'] as const;
@@ -63,6 +66,7 @@ const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
   side_back_extension: [/^(thigh_l×(block0|decline_bench)|(foot_l|shank_l)×(block1|decline_bench))$/, 'coxa no estofado e perna inferior no apoio inclinado'],
   smith_bench_press: SMITH_GUIDE,
   smith_incline_press: SMITH_GUIDE,
+  smith_squat: SMITH_GUIDE,
   inverted_row: SMITH_GUIDE,
   meadows_row: LANDMINE_PIVOT,
   landmine_press: LANDMINE_PIVOT,
@@ -72,6 +76,8 @@ const SOFT_PAIRS: Record<string, readonly [RegExp, string]> = {
   standing_calf_raise: SHOULDER_PAD,
   leg_press: LEG_PRESS_SEAT,
   leg_press_calf_raise: LEG_PRESS_SEAT,
+  single_leg_press: LEG_PRESS_SEAT,
+  standing_leg_curl: [/^shank_r×pad0$/, 'a canela encosta no rolo distal durante a flexão'],
 };
 
 describe('atravessamento contra o equipamento desenhado', () => {

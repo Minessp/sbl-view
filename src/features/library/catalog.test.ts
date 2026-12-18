@@ -54,6 +54,10 @@ describe('catálogo de exercícios', () => {
     expect(ids({ pattern: 'empurrar_vertical', group: 'hamstrings' })).toEqual([]);
   });
 
+  it.each(['glute ham raise', 'Glute-ham Raise', 'glute_ham_raise', 'glute‑ham raise', 'flexao no GHD'])('encontra a flexão no GHD com %s', (query) => {
+    expect(ids({ query, pattern: 'isolado' })).toContain('glute_ham_raise');
+  });
+
   it('opções de grupo saem dos alvos e seguem a ordem das regiões', () => {
     const g = targetGroups();
     const order = REGIONS.flatMap((r) => r.groups);

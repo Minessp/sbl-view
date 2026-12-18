@@ -498,7 +498,8 @@ const fragment = /* glsl */ `
         float edge = pow(1.0 - clamp(abs(dot(n, v)), 0.0, 1.0), 2.2);
         vec3 cold = toLinear(uRimColor) * mix(1.4, 0.35, uRimMode);
         vec3 gc = mix(cold, col, clamp(lit + 0.25, 0.0, 1.0));
-        gl_FragColor = vec4(finish(gc * (0.35 + 1.3 * edge)), clamp(a * (0.1 + 1.6 * edge), 0.0, 0.9));
+        gl_FragColor = uGlass > 1.5 ? vec4(finish(col), a)
+          : vec4(finish(gc * (0.35 + 1.3 * edge)), clamp(a * (0.1 + 1.6 * edge), 0.0, 0.9));
       #elif defined(TRANSLUCENT)
         float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.0);
         // Translúcida (vulto, mais opaca na silhueta) até a metade; dali até 1 vai junto para opaca. Antes o alfa pulava

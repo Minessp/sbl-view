@@ -135,6 +135,7 @@ function applyLook(body: BodyInstance, model: BodyModel) {
     body.fill('highlight', 0.18, slotsOf(model, primary));
   }
   // Fáscias por cima dos ventres (trato iliotibial, aponeuroses) viram vulto: a cor do comprimento aparece.
+  body.setGlass(!st.isolate, true);
   for (const s of model.slots) if (s.kind === 'tendon' && s.layer === 'superficial') body.set(s.index, 'opacity', Math.min(body.get(s.index, 'opacity'), 0.35));
   body.commit();
 }

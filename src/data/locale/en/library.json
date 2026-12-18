@@ -1519,17 +1519,6 @@
     "length.text": "Mechanical hypothesis. The leg on the box extends the hip and knee to lift your body.",
     "aliases.1": "box step-up"
   },
-  "step_down": {
-    "name": "Step-down",
-    "aliases.0": "step-down",
-    "summary": "Bend the stance knee until the free heel approaches the floor. Extend the stance knee to return to the top.",
-    "how.setup.0": "Stand on a step with your free leg beside the edge.",
-    "how.execution.0.text": "Bend the stance knee until the free heel approaches the floor.",
-    "how.execution.1.text": "Extend the stance knee to return to the top.",
-    "how.mistakes.0": "Keep the descent controlled.",
-    "length.text": "Mechanical hypothesis. The leg on the step controls the descent of your body weight.",
-    "aliases.1": "single-leg step-down"
-  },
   "cossack_squat": {
     "name": "Cossack squat",
     "aliases.0": "cossack squat",
@@ -1540,17 +1529,6 @@
     "how.mistakes.0": "Keep the descent controlled.",
     "length.text": "Mechanical hypothesis. The lateral shift concentrates hip and knee flexion on one leg.",
     "aliases.1": "lateral squat"
-  },
-  "spanish_squat": {
-    "name": "Spanish squat",
-    "aliases.0": "spanish squat",
-    "summary": "Descend with the band under tension and your feet planted. Extend your knees to return to standing.",
-    "how.setup.0": "Secure a band to a stable anchor in front of you and loop it behind your knees.",
-    "how.execution.0.text": "Descend with the band under tension and your feet planted.",
-    "how.execution.1.text": "Extend your knees to return to standing.",
-    "how.mistakes.0": "Keep the descent controlled.",
-    "length.text": "Mechanical hypothesis. The band pulls the knees forward while the quadriceps extend the knees.",
-    "aliases.1": "banded Spanish squat"
   },
   "cable_lateral_raise": {
     "name": "Cable lateral raise",

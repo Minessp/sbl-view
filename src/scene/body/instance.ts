@@ -65,9 +65,7 @@ export class BodyInstance {
   /** Material do pré-passe de profundidade da pele (descartado junto no `dispose`). */
   private skinDepth: ShaderMaterial | undefined;
   /** Passe de vidro de cada camada sólida (filho da malha; só visível com `setGlass(true)`). */
-  private readonly glassMeshes: Mesh[] = [];
-  /** Opacidade abaixo de 1 vira vidro em vez de pontilhado. */
-  readonly glass = { value: 0 };
+  private readonly glassMeshes: { layer: BodyLayer; mesh: Mesh }[] = [];
   /** Mão que fecha: direita (x), esquerda (y). */
   readonly grip = { value: new Vector2(0, 0) };
   /** Pronação repartida no antebraço: direita (x), esquerda (y), rad. */
@@ -132,7 +130,7 @@ export class BodyInstance {
       uLensK: { value: 0 },
       uLensIn: { value: 0 },
       uGrow: this.grow,
-      uGlass: this.glass,
+      uGlass: { value: 0 },
       uGrip: this.grip,
       uTwist: this.twist,
       uToe: this.toe,
@@ -177,7 +175,7 @@ export class BodyInstance {
           g.renderOrder = 2.5;
           g.visible = false;
           m.add(g);
-          this.glassMeshes.push(g);
+          this.glassMeshes.push({ layer: l, mesh: g });
         }
         m.onBeforeRender = (renderer, _scene, camera) => this.checkDetail(renderer, camera);
         return [l, m];
@@ -369,18 +367,20 @@ export class BodyInstance {
     this.toe.value.set(r, l);
   }
 
-  /** Vidro no lugar do pontilhado (opacidade abaixo de 1). */
-  setGlass(on: boolean) {
-    this.glass.value = on ? 1 : 0;
-    for (const g of this.glassMeshes) g.visible = on;
+  /** Vidro estilizado ou composição alfa apenas na camada superficial. */
+  setGlass(on: boolean, superficial = false) {
+    for (const { layer, mesh } of this.glassMeshes) {
+      const style = !on ? 0 : !superficial ? 1 : layer === 'superficial' ? 2 : 0;
+      this.layers[layer].uGlass.value = style;
+      mesh.visible = style > 0;
+    }
   }
 
   /** Seleção e silhueta não podem misturar cor: o vidro sai durante o passe. */
   private withoutGlass(run: () => void) {
-    const on = this.glass.value > 0.5;
-    for (const g of this.glassMeshes) g.visible = false;
+    for (const { mesh } of this.glassMeshes) mesh.visible = false;
     run();
-    for (const g of this.glassMeshes) g.visible = on;
+    for (const { layer, mesh } of this.glassMeshes) mesh.visible = this.layers[layer].uGlass.value > 0;
   }
 
   /** Silhueta do corpo (material de seleção, sem lente) no alvo atual: mapa de sombra. */
@@ -519,7 +519,7 @@ export class BodyInstance {
       this.picking[l].dispose();
     }
     this.skinDepth?.dispose();
-    for (const g of this.glassMeshes) (g.material as ShaderMaterial).dispose();
+    for (const { mesh } of this.glassMeshes) (mesh.material as ShaderMaterial).dispose();
     this.texture.dispose();
     this.target?.dispose();
     this.grid?.dispose();

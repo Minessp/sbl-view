@@ -549,10 +549,93 @@ describe('clipes de movimento', () => {
 
   it('a cunha inclina o pé apoiado durante toda a repetição', () => {
     const clip = compiled('heel_elevated_squat');
+    const wedge = clip.clip.equipment.find((item) => item.kind === 'block' && item.role === 'step');
+    if (wedge?.kind !== 'block') throw new Error('Cunha ausente');
     for (const u of [0, 0.5, 1]) {
-      const foot = must(evaluateClip(clip, u).pose.world, 'foot_r', 'segmento');
-      const forward = rotate(foot.rotation, [0, 0, 1]);
-      expect(Math.atan2(-forward[1], Math.hypot(forward[0], forward[2])) / DEG).toBeCloseTo(15, 0);
+      const { pose } = evaluateClip(clip, u);
+      for (const side of ['r', 'l']) {
+        const def = must(sk.byId, `foot_${side}`, 'segmento');
+        const foot = must(pose.world, def.id, 'segmento');
+        const forward = rotate(foot.rotation, [0, 0, 1]);
+        expect(Math.atan2(-forward[1], Math.hypot(forward[0], forward[2])) / DEG).toBeCloseTo(15, 0);
+        const toe = pointToWorld(pose, def.id, def.tip);
+        expect(Math.abs(toe[0] - wedge.center[0])).toBeLessThan(wedge.size[0] / 2);
+      }
+    }
+  });
+
+  it('no avanço à frente, o pé dianteiro pousa antes da descida', () => {
+    const clip = compiled('forward_lunge');
+    const standing = evaluateClip(clip, 1);
+    const bottom = evaluateClip(clip, 0);
+    const ground = bottom.balls.r?.[1] ?? 0;
+    const airborne = Array.from({ length: 49 }, (_, i) => evaluateClip(clip, i / 48)).filter((frame) => (frame.balls.r?.[1] ?? 0) > ground + 0.004);
+    const backKnee = standing.deg.knee_flex_l ?? 0;
+    expect(airborne.length).toBeGreaterThan(0);
+    expect(Math.max(...airborne.map((frame) => frame.deg.knee_flex_l ?? 0))).toBeLessThan(backKnee + 5);
+    expect(bottom.deg.knee_flex_l).toBeGreaterThan(backKnee + 50);
+  });
+
+  it('a barra do terra sumô parte do chão e sobe no mesmo prumo', () => {
+    const clip = compiled('sumo_deadlift');
+    expect(clip.clip.tempo.start).toBe('stretched');
+    const bars = Array.from({ length: 49 }, (_, i) => {
+      const bar = evaluateClip(clip, i / 48).equipment.find((item) => item.kind === 'barbell');
+      if (bar?.kind !== 'barbell') throw new Error('Barra ausente');
+      return bar;
+    });
+    const first = at(bars, 0).center;
+    expect(first[1]).toBeCloseTo(0.225, 3);
+    for (const [i, bar] of bars.entries()) {
+      expect(Math.hypot(bar.center[0] - first[0], bar.center[2] - first[2])).toBeLessThan(0.003);
+      expect(bar.axis[0]).toBeGreaterThan(0.999);
+      if (i > 0) expect(bar.center[1]).toBeGreaterThanOrEqual(at(bars, i - 1).center[1]);
+    }
+  });
+
+  it('a barra do agachamento Smith acompanha a inclinação das guias', () => {
+    const clip = compiled('smith_squat');
+    const barAt = (u: number) => {
+      const bar = evaluateClip(clip, u).equipment.find((item) => item.kind === 'barbell');
+      if (bar?.kind !== 'barbell') throw new Error('Barra ausente');
+      return bar.center;
+    };
+    const [x0, y0, z0] = barAt(0);
+    for (let i = 1; i <= 48; i++) {
+      const [x, y, z] = barAt(i / 48);
+      expect(Math.hypot(x - x0, z - z0 + (y - y0) * Math.tan(7 * DEG))).toBeLessThan(0.002);
+    }
+  });
+
+  it('o pé livre do leg press unilateral permanece no apoio lateral', () => {
+    const clip = compiled('single_leg_press');
+    const step = clip.clip.equipment.find((item) => item.kind === 'block' && item.role === 'step');
+    if (step?.kind !== 'block') throw new Error('Apoio ausente');
+    const initial = must(evaluateClip(clip, 0).pose.world, 'foot_l', 'pé').position;
+    for (let i = 0; i <= 48; i++) {
+      const frame = evaluateClip(clip, i / 48);
+      const foot = must(frame.pose.world, 'foot_l', 'pé');
+      const toe = pointToWorld(frame.pose, 'foot_l', must(sk.byId, 'foot_l', 'pé').tip);
+      expect(Math.hypot(...sub(foot.position, initial))).toBeLessThan(0.004);
+      expect(Math.abs(toe[0] - step.center[0])).toBeLessThan(step.size[0] / 2);
+      expect(Math.abs(toe[2] - step.center[2])).toBeLessThan(step.size[2] / 2);
+      expect(toe[1] - (step.center[1] + step.size[1] / 2)).toBeCloseTo(0.012, 2);
+    }
+  });
+
+  it('no agachamento barra baixa, as mãos acompanham a barra sem forçar a cintura escapular', () => {
+    const clip = compiled('low_bar_squat');
+    for (const u of [0, 0.5, 1]) {
+      const frame = evaluateClip(clip, u);
+      const bar = frame.equipment.find((item) => item.kind === 'barbell');
+      if (bar?.kind !== 'barbell') throw new Error('Barra ausente');
+      for (const side of ['r', 'l'] as const) {
+        const grip = sub(frame.grips[side], bar.center);
+        expect(Math.hypot(...sub(grip, scale(bar.axis, dot(grip, bar.axis))))).toBeLessThan(0.005);
+        expect(frame.deg[`shoulder_rot_${side}`]).toBeGreaterThan(-90);
+        expect(Math.abs(frame.deg[`clav_prot_${side}`] ?? 0)).toBeLessThanOrEqual(5);
+        expect(Math.abs(frame.deg[`clav_elev_${side}`] ?? 0)).toBeLessThanOrEqual(5);
+      }
     }
   });
 

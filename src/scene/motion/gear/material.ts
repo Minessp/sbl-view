@@ -12,16 +12,18 @@ import { LIGHT_GLSL } from '../../body/material';
 import { palette, rig } from '../../body/rig';
 
 export type Finish = 'chrome' | 'steel' | 'iron' | 'pad' | 'rubber' | 'cable';
-/** 0 liso; 1 recartilhado (cilindro em Y; `scale` = raio); 2 chapa xadrez (plano XZ; `scale` = passo); 3 costura (`size` = caixa). */
-export type Pattern = 0 | 1 | 2 | 3;
+/** 0 liso; 1 recartilhado; 2 chapa xadrez; 3 costura de estofado; 4 trama e costura da cinta. */
+export type Pattern = 0 | 1 | 2 | 3 | 4;
 
 const vertex = /* glsl */ `
   varying vec3 vN;
   varying vec3 vView;
   varying vec3 vO;
+  varying vec2 vUv;
   varying float vWy;
   void main() {
     vO = position;
+    vUv = uv;
     vWy = (modelMatrix * vec4(position, 1.0)).y;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vView = mv.xyz;
@@ -51,6 +53,7 @@ const fragment = /* glsl */ `
   varying vec3 vN;
   varying vec3 vView;
   varying vec3 vO;
+  varying vec2 vUv;
   varying float vWy;
   ${LIGHT_GLSL}
 
@@ -101,6 +104,18 @@ const fragment = /* glsl */ `
       vec2 e = uSize.xz * 0.5 - abs(vO.xz);
       float seam = smoothstep(0.003, 0.0, abs(min(e.x, e.y) - 0.015)) * step(uSize.y * 0.5 - 0.004, vO.y);
       albedo *= 1.0 - seam * 0.45;
+    } else if (uPattern == 4) {
+      // Cinta de nylon/tecido: trama fosca escura e costura dupla nas bordas, sem brilho metálico.
+      vec2 q = vUv * vec2(170.0, 26.0);
+      float tw = sin((q.x + q.y) * 6.2831853) * 0.5 + sin((q.x - q.y) * 6.2831853) * 0.3;
+      float aa = 1.0 - smoothstep(0.25, 0.85, max(fwidth(q.x), fwidth(q.y)));
+      float band = step(abs(vUv.y), 0.49);
+      float edgeLine = 1.0 - smoothstep(0.014, 0.036, abs(abs(vUv.y) - 0.37));
+      float dash = smoothstep(0.18, 0.34, abs(fract(vUv.x * 75.0) - 0.5));
+      float stitch = edgeLine * dash * band;
+      albedo = (albedo * 0.85 + vec3(0.004, 0.0038, 0.0035)) * (1.0 + 0.22 * tw * aa);
+      albedo = mix(albedo, vec3(0.16, 0.14, 0.11), stitch * 0.8);
+      spec *= 0.04;
     }
 
     float ndl;
@@ -115,8 +130,8 @@ const fragment = /* glsl */ `
     vec3 H = normalize(normalize(uKeyDir) + v);
     float sp = pow(max(dot(n, H), 0.0), gloss) * spec;
     vec3 key = toLinear(uKeyColor) * smoothstep(0.25, 1.0, uLight) * sp * mix(vec3(1.0), albedo * 3.0 + 0.2, uMetal);
-    // Brilho rasante (couro, borracha): só na borda.
-    vec3 sheen = toLinear(uRimColor) * uSheen * fres * 0.6;
+    // Brilho rasante (couro, borracha): só na borda; tecido fosco da cinta não reflete azul.
+    vec3 sheen = uPattern == 4 ? vec3(0.0) : toLinear(uRimColor) * uSheen * fres * 0.6;
     float edge = uAppear < 1.0 ? smoothstep(0.035, 0.0, front - vWy) : 0.0;
     vec3 seam = toLinear(uKeyColor) * edge * 3.0;
     gl_FragColor = vec4(finish(diffuse + refl + key + sheen + seam), 1.0);

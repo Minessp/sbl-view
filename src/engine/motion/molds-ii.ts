@@ -306,6 +306,7 @@ export interface HingeParams {
   readonly knee: readonly [number, number];
   readonly lumbar?: readonly [number, number];
   readonly thorax?: readonly [number, number];
+  readonly dumbbellOut?: number;
   /** Recuo da perna de trás no B-stance e no unilateral (graus de quadril da perna livre, em u = 0 e 1). */
   readonly free?: readonly [number, number];
   readonly hold?: Readonly<Record<string, number>>;
@@ -322,7 +323,7 @@ export function hingeClip(p: HingeParams): Base {
   const uni = p.variant === 'unilateral';
   const sumo = p.variant === 'sumo';
   const bar = p.implement === 'barbell';
-  const target: Reach['target'] = bar ? { kind: 'plumb' } : { kind: 'hang', out: p.implement === 'hex' ? 0.1 : 0.12 };
+  const target: Reach['target'] = bar ? { kind: 'plumb' } : { kind: 'hang', out: p.dumbbellOut ?? (p.implement === 'hex' ? 0.1 : 0.12) };
   const tracks = [
     { dof: uni ? 'hip_flex_l' : 'hip_flex', keys: keys2(p.hip) },
     { dof: uni ? 'knee_flex_l' : 'knee_flex', keys: keys2(p.knee) },

@@ -289,7 +289,16 @@ await step('biblioteca: alvo da arara filtra por músculo; setas trocam o foco; 
 await step('biblioteca: filtros pela URL + busca deixam um exercício', async () => {
   await page.goto(`${base}/exercicios?longo=1&status=consolidado`, { waitUntil: 'networkidle' });
   await page.getByRole('status').filter({ hasText: /^\s*\d+ exercícios/ }).waitFor();
-  await page.getByLabel('Buscar', { exact: true }).fill('extensora reclinada');
+  const search = page.getByLabel('Buscar', { exact: true });
+  await search.fill('exercício inexistente');
+  await page.getByText('Nenhum exercício com essa combinação', { exact: true }).waitFor();
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const head = await page.locator('.lib__head').boundingBox();
+    const wall = await page.locator('.lib__wall').boundingBox();
+    if (!head || !wall || head.y + head.height > wall.y + 1) throw new Error(`O cabeçalho sobrepõe o estado vazio em ${width} px`);
+  }
+  await search.fill('extensora reclinada');
   await page.getByRole('status').filter({ hasText: '1 exercício' }).waitFor();
   if (new URL(page.url()).searchParams.get('q') !== 'extensora reclinada') throw new Error(`URL sem a busca: ${page.url()}`);
   await page.locator('.wall').getByRole('link', { name: /Cadeira extensora reclinada/ }).click();

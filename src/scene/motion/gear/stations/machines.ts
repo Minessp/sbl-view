@@ -7,10 +7,11 @@
  * - `calf_standing`, `calf_seated`: carro das ombreiras nas guias com pilha; braço com eixo sob o assento, entre as pernas, poste dos rolos dos joelhos e pino das anilhas na ponta.
  * - `hip_abductor` (abdução, adução, inclinada), `pec_deck` (e o inverso), `chest_press`, `shoulder_press`.
  */
-import { Group, Matrix4, type Mesh, Vector3 } from 'three';
+import { BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, Matrix4, type Mesh, TorusGeometry, Vector3 } from 'three';
 import { skeletonDef } from '@/data';
 import { jointPosition, pointToWorld } from '@/engine/kinematics/fk';
 import { buildSkeleton } from '@/engine/kinematics/skeleton';
+import { at, must } from '@/engine/math/arr';
 import type { MotionFrame } from '@/engine/motion/evaluate';
 import { add, cross, dot, length, lerp, normalize, rotate, scale, sub, type Vec3 } from '@/engine/math/vec';
 import { orient, placeBeam, stretch, type GearKit } from '../kit';
@@ -319,12 +320,107 @@ export const legCurlStanding: StationBuilder = ({ frames, kit }) => {
   const g = new Group();
   const f = frames[0];
   if (f) {
-    leverTower(kit, g, f, [-0.38, F, 0.36]);
-    for (const x of [-0.32, 0.32]) kit.beam(g, [x, F, 0.36], [x, f.grips.r[1], 0.36], 0.055);
-    fixedHandles(kit, g, f, (s, m) => [sx(s) * 0.32, m[1], 0.36]);
+    leverTower(kit, g, f, [-0.43, F, 0.56]);
+    for (const s of SIDES) {
+      const x = sx(s) * 0.34;
+      kit.beam(g, [x, F, 0.56], [x, 1.06, 0.29], 0.075);
+      kit.beam(g, [x, F, -0.35], [x, F, 0.63], 0.065);
+      const elbow = kit.mesh(kit.geo(padGeometry(0.19, 0.07, 0.31, 0.022)), kit.mat('pad'), g);
+      elbow.position.set(sx(s) * 0.275, 1.115, 0.30);
+      elbow.rotation.x = -0.34;
+      elbow.userData.item = 'leg_curl_elbow_pad';
+      kit.beam(g, [x, 1.06, 0.29], [sx(s) * 0.245, 1.06, 0.29], 0.052);
+      const thigh = kit.mesh(kit.geo(padGeometry(0.15, 0.22, 0.08, 0.028)), kit.mat('pad'), g);
+      thigh.position.set(sx(s) * 0.115, 0.68, 0.119);
+      thigh.userData.item = 'leg_curl_thigh_pad';
+      kit.beam(g, [x, 0.68, 0.41], [sx(s) * 0.115, 0.68, 0.16], 0.045);
+    }
+    for (const s of SIDES) {
+      const x = sx(s) * 0.34;
+      const p = f.grips[s];
+      const [base] = handle(kit, g)(p, normalize([0, 1, -0.38]));
+      const nose: Vec3 = [x, base[1] - 0.055, 0.55];
+      kit.rod(g, [x, 1.06, 0.29], nose, 0.026);
+      kit.rod(g, nose, [p[0], nose[1], base[2] - 0.012], 0.021);
+      kit.rod(g, [p[0], nose[1], base[2] - 0.012], base, 0.021);
+    }
   }
   return { group: g };
 };
+
+/** Cinta contínua em malha suave ao redor da pelve (fechada ou arco aberto), fatiada em arcos com normais contínuas. */
+function beltGeometries(curve: CatmullRomCurve3, rings = 72, chunks = 18, closed = true, widthFn?: (p: Vector3) => number): BufferGeometry[] {
+  // Perfil arredondado: [espessura normalizada (-0.5..0.5), largura normalizada (-0.5..0.5), coordenada V do tecido]
+  const profile: readonly (readonly [number, number, number])[] = [
+    [-0.5, -0.44, -0.44], [-0.5, 0.0, 0.0], [-0.5, 0.44, 0.44],
+    [-0.25, 0.5, 0.52], [0.25, 0.5, 0.52],
+    [0.5, 0.44, 0.44], [0.5, 0.0, 0.0], [0.5, -0.44, -0.44],
+    [0.25, -0.5, -0.52], [-0.25, -0.5, -0.52],
+  ];
+  // Normais de perfil (rad, binorm) para sombreamento suave idêntico nas emendas entre arcos.
+  const profN: readonly (readonly [number, number])[] = [
+    [-0.95, -0.31], [-1, 0], [-0.95, 0.31],
+    [-0.45, 0.89], [0.45, 0.89],
+    [0.95, 0.31], [1, 0], [0.95, -0.31],
+    [0.45, -0.89], [-0.45, -0.89],
+  ];
+  const m = profile.length;
+  const pts = curve.getSpacedPoints(rings);
+  const totalLen = curve.getLength();
+  const up = new Vector3(0, 1, 0);
+  const tang = new Vector3();
+  const rad = new Vector3();
+  const binorm = new Vector3();
+  const p = new Vector3();
+  const n = new Vector3();
+  const perChunk = rings / chunks;
+  const out: BufferGeometry[] = [];
+  for (let ch = 0; ch < chunks; ch++) {
+    const start = ch * perChunk;
+    const pos: number[] = [];
+    const nrm: number[] = [];
+    const uvs: number[] = [];
+    const idx: number[] = [];
+    for (let k = 0; k <= perChunk; k++) {
+      const i = start + k;
+      const u = i / rings;
+      const c = at(pts, closed ? i % rings : Math.min(i, rings));
+      const prev = at(pts, closed ? (i - 1 + rings) % rings : Math.max(0, i - 1));
+      const next = at(pts, closed ? (i + 1) % rings : Math.min(rings, i + 1));
+      tang.copy(next).sub(prev).normalize();
+      rad.crossVectors(up, tang).normalize();
+      binorm.crossVectors(tang, rad).normalize();
+      const width = widthFn ? widthFn(c) : 0.068 + 0.03 * Math.max(0, Math.min(1, (-c.z + 0.14) / 0.27));
+      const thick = 0.011;
+      for (let j = 0; j < m; j++) {
+        const [rt, wt, vt] = at(profile, j);
+        const [nr, nb] = at(profN, j);
+        p.copy(c).addScaledVector(rad, rt * thick).addScaledVector(binorm, wt * width);
+        n.copy(rad).multiplyScalar(nr).addScaledVector(binorm, nb).normalize();
+        pos.push(p.x, p.y, p.z);
+        nrm.push(n.x, n.y, n.z);
+        uvs.push(u * totalLen, vt);
+      }
+    }
+    for (let k = 0; k < perChunk; k++) {
+      for (let j = 0; j < m; j++) {
+        const jn = (j + 1) % m;
+        const a = k * m + j;
+        const b = (k + 1) * m + j;
+        const c = (k + 1) * m + jn;
+        const d = k * m + jn;
+        idx.push(a, b, d, b, c, d);
+      }
+    }
+    const geo = new BufferGeometry();
+    geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new Float32BufferAttribute(nrm, 3));
+    geo.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
+    geo.setIndex(idx);
+    out.push(geo);
+  }
+  return out;
+}
 
 export const beltSquat: StationBuilder = ({ frames, kit }) => {
   const g = new Group();
@@ -332,31 +428,77 @@ export const beltSquat: StationBuilder = ({ frames, kit }) => {
   const platform = blocks(frames).find((b) => b.role === 'platform');
   if (!f || !platform) return { group: g };
   const z = platform.center[2] + platform.size[2] / 2;
-  const half = platform.size[0] / 2;
-  const axle: Vec3 = [0, 0.13, z + 0.38];
-  tLeg(kit, g, 0, axle[2], axle[1], half);
+  const half = Math.abs(platform.center[0]) + platform.size[0] / 2;
+  const axle: Vec3 = [0, 0.35, 0.79];
+  tLeg(kit, g, 0, axle[2], axle[1], half + 0.04);
   hub(kit, g, axle, X);
-  for (const x of [-half, half]) kit.beam(g, [x, F, z - platform.size[2]], [x, F, axle[2]], 0.07);
-  fixedHandles(kit, g, f, (s, m) => {
-    const end: Vec3 = [sx(s) * half, m[1], z + 0.1];
-    kit.beam(g, end, [end[0], F, end[2]], 0.055);
-    return end;
-  });
-  const lever = mover(kit, g);
-  const belt = kit.tube(g, 'rubber');
-  const tether = kit.tube(g, 'cable');
-  const weight = horn(kit, g);
+  for (const x of [-half, half]) {
+    kit.beam(g, [x, F, z - platform.size[2] - 0.04], [x, F, axle[2] + 0.10], 0.07);
+    kit.beam(g, [x, F, z - 0.11], [x, 0.68, 0.54], 0.07);
+  }
+  for (const s of SIDES) {
+    const ends = handle(kit, g)(f.grips[s], X);
+    const m = mount(ends, s);
+    const end: Vec3 = [sx(s) * half, m[1], 0.58];
+    kit.beam(g, m, end, 0.03);
+    kit.beam(g, end, [end[0], F, 0.81], 0.065);
+  }
+  const lever = mover(kit, g, 0.068);
+  // Contorno rente à crista ilíaca (+5 mm sobre a pele em y=0,14–0,16), livre das coxas no fundo do agachamento.
+  const waist = new CatmullRomCurve3([
+    [0, 0.156, 0.145],
+    [-0.078, 0.154, 0.123],
+    [-0.132, 0.150, 0.092],
+    [-0.162, 0.146, 0.032],
+    [-0.163, 0.144, -0.032],
+    [-0.138, 0.142, -0.091],
+    [-0.084, 0.140, -0.119],
+    [0, 0.140, -0.111],
+    [0.084, 0.140, -0.119],
+    [0.138, 0.142, -0.091],
+    [0.163, 0.144, -0.032],
+    [0.162, 0.146, 0.032],
+    [0.132, 0.150, 0.092],
+    [0.078, 0.154, 0.123],
+  ].map((point) => new Vector3(...point)), true);
+  const beltGroup = new Group();
+  g.add(beltGroup);
+  const beltMat = kit.mat('rubber', 4);
+  for (const arc of beltGeometries(waist)) kit.mesh(kit.geo(arc), beltMat, beltGroup);
+  const dRing = kit.mesh(kit.geo(new TorusGeometry(0.022, 0.0048, 10, 24)), kit.mat('chrome'), beltGroup);
+  dRing.position.set(0, 0.146, 0.156);
+  dRing.rotation.x = Math.PI * 0.15;
+  const anchorLocal: Vec3 = [0, 0.134, 0.160];
+  const armLength = 0.70;
+  const chainLength = 0.55;
+  const linkShape = kit.geo(new TorusGeometry(0.012, 0.0028, 6, 12));
+  const chainMaterial = kit.mat('chrome');
+  const links = Array.from({ length: 30 }, () => kit.mesh(linkShape, chainMaterial, g));
+  const crossbar = mover(kit, g, 0.045);
+  const weights = SIDES.map(() => horn(kit, g));
   return {
     group: g,
     update(frame) {
-      const left = pointToWorld(frame.pose, 'pelvis', [-0.15, -0.014, 0.13]);
-      const right = pointToWorld(frame.pose, 'pelvis', [0.15, -0.014, 0.13]);
-      const center = lerp(left, right, 0.5);
-      const tip: Vec3 = [0, 0.18 + (center[1] - 0.6) * 0.5, center[2] + 0.06];
+      const pel = must(frame.pose.world, 'pelvis', 'segmento');
+      beltGroup.position.set(pel.position[0], pel.position[1], pel.position[2]);
+      beltGroup.quaternion.set(pel.rotation[0], pel.rotation[1], pel.rotation[2], pel.rotation[3]);
+      const center = pointToWorld(frame.pose, 'pelvis', anchorLocal);
+      // A ponta é a interseção dos arcos do braço rígido e da corrente esticada.
+      const d = sub(center, axle);
+      const distance = length(d);
+      const axis = normalize(d);
+      const along = (armLength ** 2 - chainLength ** 2 + distance ** 2) / (2 * distance);
+      const across = Math.sqrt(Math.max(0, armLength ** 2 - along ** 2));
+      const tip = add(add(axle, scale(axis, along)), scale([0, axis[2], -axis[1]], across));
       lever(axle, tip);
-      stretch(belt, left, right, 0.025);
-      stretch(tether, center, tip, 0.008);
-      weight(lerp(axle, tip, 0.6), X);
+      links.forEach((link, i) => {
+        link.position.set(...lerp(center, tip, (i + 0.5) / links.length));
+        link.rotation.set(Math.atan2(tip[2] - center[2], tip[1] - center[1]), 0, 0);
+        if (i % 2) link.rotateY(Math.PI / 2);
+      });
+      const load = lerp(axle, tip, 0.24);
+      crossbar(add(load, [-0.5, 0, 0]), add(load, [0.5, 0, 0]));
+      SIDES.forEach((s, i) => at(weights, i)(add(load, [sx(s) * 0.56, 0, 0]), [sx(s), 0, 0]));
     },
   };
 };
@@ -371,34 +513,125 @@ export const ghdBench: StationBuilder = (ctx, params) => {
     group.add(g);
     tLeg(kit, g, x, z, y, 0.28);
     kit.beam(g, [x, F, z], [x, F, z + 0.45], 0.07);
+    const plate = blocks(frames).find((block) => block.role === 'platform');
+    if (plate) kit.beam(g, [x, y - 0.16, z], toWorld(plate, [0, -plate.size[1] / 2, 0]), 0.055);
   }
   return { group };
 };
 
-export const hipThrustMachine: StationBuilder = (ctx, params) => {
-  const { kit, frames } = ctx;
-  const { group } = flatBench(ctx, params);
+/**
+ * Elevação pélvica na máquina (arquitetura Nautilus Glute Drive): encosto basculante montado sobre eixo central traseiro,
+ * longarina rígida contínua levando o eixo horizontal das anilhas sob o quadril (subindo com a extensão), cinta pélvica
+ * ancorada na barra móvel e montantes laterais inclinados com pegadores verticais no topo.
+ */
+export const hipThrustMachine: StationBuilder = ({ frames, kit }) => {
   const g = new Group();
-  group.add(g);
-  const pivot: Vec3 = [-0.36, 0.28, -0.13];
-  tLeg(kit, g, pivot[0], pivot[2], pivot[1], 0.16);
-  hub(kit, g, pivot, X);
-  const lever = mover(kit, g);
-  const hornAt = horn(kit, g);
   const f = frames[0];
-  if (f) fixedHandles(kit, g, f, (s, m) => {
-    const end: Vec3 = [sx(s) * 0.4, m[1] - 0.08, m[2]];
-    kit.beam(g, end, [end[0], F, end[2]], 0.055);
-    return end;
-  });
+  const back = f && movingBlock(f, 'back');
+  const platform = blocks(frames).find((block) => block.role === 'platform');
+  if (!f || !back || !platform) return { group: g };
+
+  // Pivô central sob a parte média do encosto (Fig. 6/8 do manual Glute Drive).
+  const pivY = 0.545;
+  const pivZ = -0.19;
+  const sideX = 0.36;
+  const rearZ = -0.52;
+  const frontZ = platform.center[2] + 0.14;
+
+  // Base fixa no chão: longarinas laterais, travessa traseira, travessa sob os montantes e apoios da plataforma.
+  for (const s of SIDES) {
+    const x = sx(s);
+    const sxSide = x * sideX;
+    kit.beam(g, [sxSide, F, rearZ], [sxSide, F, 0.50], 0.075);
+    foot(kit, g, sxSide, rearZ);
+    foot(kit, g, sxSide, 0.48);
+    // Pilares centrais do pivô traseiro (subindo direto da base até os mancais do eixo sob o encosto).
+    const px = x * 0.15;
+    kit.beam(g, [px, F, pivZ], [px, pivY, pivZ], 0.07);
+    kit.beam(g, [px, F, pivZ], [px, F, rearZ], 0.065);
+    hub(kit, g, [px, pivY, pivZ], X, 0.045, 0.06);
+    // Montante lateral inclinado para trás a partir da base (passando à frente da barra de anilhas), com pegador direto no topo.
+    const p = f.grips[s];
+    const [base] = handle(kit, g)(p, normalize([0, 1, -0.28]));
+    const topCap: Vec3 = [p[0], base[1] - 0.02, base[2] + 0.008];
+    const uprightBase: Vec3 = [sxSide, F, 0.44];
+    kit.beam(g, uprightBase, topCap, 0.068);
+    kit.rod(g, topCap, base, 0.02, 'steel');
+    // Tirante traseiro ligando o montante à longarina lateral.
+    kit.beam(g, [sxSide, F, 0.14], lerp(uprightBase, topCap, 0.42), 0.055);
+  }
+  kit.beam(g, [-sideX, F, rearZ], [sideX, F, rearZ], 0.07);
+  kit.beam(g, [-sideX, F, 0.44], [sideX, F, 0.44], 0.07);
+  kit.beam(g, [-0.15, F, pivZ], [0.15, F, pivZ], 0.065);
+  // Eixo cromado fixo do pivô central atravessando os dois pilares traseiros.
+  kit.rod(g, [-0.21, pivY, pivZ], [0.21, pivY, pivZ], 0.024, 'chrome');
+  // Apoio em T da plataforma dos pés (elevada e conectada à travessa dianteira).
+  kit.beam(g, [0, F, 0.44], [0, F, frontZ - 0.1], 0.075);
+  cross_(kit, g, 0, frontZ - 0.1, 0.42);
+  for (const s of SIDES) {
+    const x = sx(s) * 0.24;
+    kit.beam(g, [x, F, frontZ - 0.1], [x, platform.center[1] - platform.size[1] / 2, platform.center[2]], 0.06);
+  }
+
+  // Conjunto móvel único (encosto + extensão da longarina sob o quadril + barra horizontal de anilhas, Fig. 5).
+  const spines = SIDES.map(() => mover(kit, g, 0.05));
+  const pivots = SIDES.map(() => mover(kit, g, 0.048));
+  const barCollar = mover(kit, g, 0.06);
+  const weightBar = kit.tube(g, 'chrome');
+  const plates = SIDES.map(() => kit.mesh(kit.geo(plateGeometry(0.36, 0.038)), kit.mat('iron'), g));
+  const collars = SIDES.map(() => kit.tube(g, 'steel'));
+  const beltLoops = SIDES.map(() => kit.mesh(kit.geo(new TorusGeometry(0.022, 0.0045, 8, 20)), kit.mat('chrome'), g));
+  const strapSides = SIDES.map(() => kit.tube(g, 'rubber'));
+
+  // Cinta pélvica frontal (tecido nylon fosco com costura dupla) ligada às laterais da barra móvel.
+  const lapCurve = new CatmullRomCurve3([
+    [0.168, 0.078, 0.035],
+    [0.132, 0.088, 0.102],
+    [0.072, 0.094, 0.136],
+    [0, 0.096, 0.148],
+    [-0.072, 0.094, 0.136],
+    [-0.132, 0.088, 0.102],
+    [-0.168, 0.078, 0.035],
+  ].map((pt) => new Vector3(...pt)), false);
+  const beltGroup = new Group();
+  g.add(beltGroup);
+  const beltMat = kit.mat('rubber', 4);
+  for (const arc of beltGeometries(lapCurve, 32, 8, false, () => 0.085)) kit.mesh(kit.geo(arc), beltMat, beltGroup);
+  const buckle = kit.mesh(kit.geo(padGeometry(0.06, 0.072, 0.018, 0.004)), kit.mat('steel'), beltGroup);
+  buckle.position.set(0, 0.096, 0.156);
+
   return {
-    group,
+    group: g,
     update(frame) {
-      const pad = find(frame, 'pad')?.centers[0];
-      if (!pad) return;
-      const contact: Vec3 = [pivot[0], pad[1], pad[2]];
-      lever(pivot, contact);
-      hornAt(lerp(pivot, contact, 0.7), [-1, 0, 0]);
+      const cushion = movingBlock(frame, 'back');
+      if (!cushion) return;
+      const pel = must(frame.pose.world, 'pelvis', 'segmento');
+      beltGroup.position.set(pel.position[0], pel.position[1], pel.position[2]);
+      beltGroup.quaternion.set(pel.rotation[0], pel.rotation[1], pel.rotation[2], pel.rotation[3]);
+
+      const railY = -cushion.size[1] / 2 - 0.02;
+      const barCenter = toWorld(cushion, [0, railY - 0.01, 0.39]);
+      barCollar([barCenter[0] - 0.18, barCenter[1], barCenter[2]], [barCenter[0] + 0.18, barCenter[1], barCenter[2]]);
+      stretch(weightBar, [-0.64, barCenter[1], barCenter[2]], [0.64, barCenter[1], barCenter[2]], 0.024);
+
+      SIDES.forEach((s, i) => {
+        const x = sx(s);
+        // Longarina contínua do topo das costas até o mancal da barra de anilhas sob o quadril.
+        const backTop = toWorld(cushion, [x * 0.15, railY, -0.20]);
+        const barJoint = toWorld(cushion, [x * 0.15, railY - 0.01, 0.39]);
+        const mid = toWorld(cushion, [x * 0.15, railY, 0]);
+        at(spines, i)(backTop, barJoint);
+        at(pivots, i)([x * 0.15, pivY, pivZ], mid);
+        // Anilhas e presilhas montadas nas duas pontas externas da barra horizontal móvel.
+        orient(at(plates, i), [x * 0.49, barCenter[1], barCenter[2]], [x, 0, 0]);
+        stretch(at(collars, i), [x * 0.515, barCenter[1], barCenter[2]], [x * 0.545, barCenter[1], barCenter[2]], 0.034);
+        // Ancoragem lateral da cinta pélvica na barra móvel.
+        const loopAt: Vec3 = [x * 0.21, barCenter[1] + 0.025, barCenter[2]];
+        at(beltLoops, i).position.set(loopAt[0], loopAt[1], loopAt[2]);
+        at(beltLoops, i).rotation.y = Math.PI / 2;
+        const beltEnd = pointToWorld(frame.pose, 'pelvis', [x * 0.168, 0.078, 0.035]);
+        stretch(at(strapSides, i), loopAt, beltEnd, 0.013);
+      });
     },
   };
 };
@@ -1103,6 +1336,12 @@ export const legPress: StationBuilder = ({ frames, kit }, params) => {
   if (!f0 || !rail || !seat) return { group: g };
   const ch = chair(kit, g, seat, all.find((e) => e.role === 'back'));
   kit.beam(g, [ch.x, F, ch.front], [ch.x, F, Math.min(rail.from[2], rail.to[2])], 0.08);
+  const step = all.find((e) => e.role === 'step');
+  if (step) {
+    const [x, y, z] = step.center;
+    kit.beam(g, [x, F, z], [x, y, z], 0.06);
+    kit.beam(g, [x, F, z], [ch.x, F, z], 0.06);
+  }
   seatHandles(kit, g, f0, seat, ch.low);
   const s = sled(kit, g, rail);
   const n = s.n;

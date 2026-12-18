@@ -425,14 +425,15 @@ const softMax = (a: number, b: number, k = 0.02) => (Number.isFinite(a) && Numbe
  * Pegada no prumo: na vertical sobre o meio do pé, à distância do ombro que o braço tem; se a perna estiver mais à
  * frente nessa altura, a barra encosta nela.
  */
-function plumbTarget(c: CompiledClip, pose: Pose, side: 'r' | 'l', shoulder: Vec3, reach: number, ahead: number): Vec3 {
+function plumbTarget(c: CompiledClip, pose: Pose, side: 'r' | 'l', shoulder: Vec3, reach: number, target: Extract<Reach['target'], { kind: 'plumb' }>): Vec3 {
+  const heightAt = (z: number) => shoulder[1] - Math.sqrt(Math.max(0, reach * reach - (z - shoulder[2]) ** 2));
+  if (target.lineZ !== undefined) return [shoulder[0], heightAt(target.lineZ), target.lineZ];
   const ankle = must(pose.world, `foot_${side}`, 'segmento').position;
-  const z0 = ankle[2] + MIDFOOT_AHEAD_OF_ANKLE * (c.sk.stature / 1.75) + ahead;
+  const z0 = ankle[2] + MIDFOOT_AHEAD_OF_ANKLE * (c.sk.stature / 1.75) + (target.ahead ?? 0);
   let z = z0,
     y = shoulder[1] - reach;
   for (let i = 0; i < 4; i++) {
-    const dz = z - shoulder[2];
-    y = shoulder[1] - Math.sqrt(Math.max(0, reach * reach - dz * dz));
+    y = heightAt(z);
     z = softMax(z0, legFront(pose, side, y) + BAR_CLEAR);
   }
   return [shoulder[0], y, z];
@@ -652,7 +653,7 @@ function solveFrame(c: CompiledClip, u: number, ankleOffset: number, pinFeet = t
             target = add(shoulder, [side === 'r' ? -out : out, -Math.sqrt(len * len - out * out), 0]);
           }
           // Alcance do cotovelo reto: a distância do quadro realimenta a dobra e o cotovelo pisca.
-          else if (tg.kind === 'plumb') target = plumbTarget(c, pose, side, shoulder, length(r.chains[side].mid.jointOffset) + length(endLocal), tg.ahead ?? 0);
+          else if (tg.kind === 'plumb') target = plumbTarget(c, pose, side, shoulder, length(r.chains[side].mid.jointOffset) + length(endLocal), tg);
           else throw new Error(`Braço não aceita alvo "${tg.kind}" (${c.clip.id})`);
           const pole = side === 'l' ? mirrorX(r.spec.pole) : r.spec.pole;
           Object.assign(rad, solveTwoBone(r.chains[side], pose, endLocal, target, pole, rad).angles);
