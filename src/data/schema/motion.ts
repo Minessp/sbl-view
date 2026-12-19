@@ -130,7 +130,6 @@ export const StationId = z.enum([
   'tbar_row_machine',
   'high_row_machine',
   'lateral_raise_machine',
-  'seal_row_bench',
   'landmine_base',
   'neutral_pullup_station',
   'preacher_machine',

@@ -109,11 +109,11 @@ describe.each(LODS)('pacote anatômico SBL5 (%s)', (lod) => {
     expect(tip && heel && tip[2] > heel[2]).toBe(true);
   });
 
-  it('juntas = segmentos do motor + patelas, na pose de ligação do skeleton.json; marcos = centros articulares', () => {
-    expect(pack.joints.map((j) => j.id)).toEqual([...sk.segments.map((s) => s.id), 'patella_r', 'patella_l']);
+  it('juntas = segmentos do motor + virtuais (patela, glúteo), na pose de ligação do skeleton.json; marcos = centros articulares', () => {
+    expect(pack.joints.map((j) => j.id)).toEqual([...sk.segments.map((s) => s.id), 'patella_r', 'patella_l', 'glute_r', 'glute_l']);
     for (const j of pack.joints) {
-      // A patela gira em volta do centro do joelho (origem da canela).
-      const o = sk.neutralOrigin.get(j.id.replace('patella', 'shank'));
+      // A patela gira em volta do centro do joelho (canela); o glúteo em volta do quadril (coxa).
+      const o = sk.neutralOrigin.get(j.id.replace('patella', 'shank').replace('glute', 'thigh'));
       for (let k = 0; k < 3; k++) expect(j.origin[k]).toBeCloseTo(o?.[k] ?? NaN, 4);
     }
     const L = pack.landmarks;

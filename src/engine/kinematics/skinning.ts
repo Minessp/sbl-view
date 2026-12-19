@@ -1,5 +1,5 @@
 import { must } from '../math/arr';
-import { quatSlerp, rotate, type Transform, type Vec3 } from '../math/vec';
+import { quatConj, quatFromAxisAngle, quatMul, quatSlerp, rotate, type Transform, type Vec3 } from '../math/vec';
 import type { EngineSkeleton, Pose } from './types';
 
 /**
@@ -19,20 +19,51 @@ export interface SkinMatrixOptions {
 /** Fração da flexão do joelho que a patela acompanha (a patela flete ~70% do ângulo do joelho). */
 export const PATELLA_FOLLOW = 0.7;
 
+/** Metade da flexão do quadril: evita o colapso LBS do glúteo em flexão alta. */
+export const GLUTE_FOLLOW = 0.5;
+
+/** Correção escapulotorácica na elevação alta (fração da rotação superior desfeita em Z e convertida em inclinação posterior X). */
+export const SCAPULA_HUG = { kZ: 0.5, kX: 0.35 } as const;
+
 /**
  * Juntas que só existem no skinning: giram entre `from` e `to` em volta da origem de `to`. A patela desliza pela
- * tróclea: mesma distância ao centro do joelho, orientação entre a coxa e a canela.
+ * tróclea; o glúteo preserva o raio na dobra do quadril em vez de colapsar pela mistura linear.
  */
 const VIRTUAL: Readonly<Record<string, { from: string; to: string; f: number }>> = {
   patella_r: { from: 'thigh_r', to: 'shank_r', f: PATELLA_FOLLOW },
   patella_l: { from: 'thigh_l', to: 'shank_l', f: PATELLA_FOLLOW },
+  glute_r: { from: 'pelvis', to: 'thigh_r', f: GLUTE_FOLLOW },
+  glute_l: { from: 'pelvis', to: 'thigh_l', f: GLUTE_FOLLOW },
 };
 
-function worldOf(sk: EngineSkeleton, pose: Pose, id: string): { t: Transform; o: Vec3; scaleId: string } {
+function scapulaHug(sk: EngineSkeleton, pose: Pose, id: string, side: 'r' | 'l'): { t: Transform; o: Vec3; oId: string; scaleId: string } | undefined {
+  const trunk = pose.world.get('trunk');
+  const sh = pose.world.get(`upperarm_${side}`);
+  const sc = pose.world.get(id);
+  if (!trunk || !sh || !sc) return undefined;
+  const qRel = quatMul(quatConj(trunk.rotation), sc.rotation);
+  const relZ = Math.atan2(-2 * (qRel[0] * qRel[1] - qRel[3] * qRel[2]), 1 - 2 * (qRel[1] * qRel[1] + qRel[2] * qRel[2]));
+  const up = Math.max(0, side === 'r' ? -relZ : relZ);
+  if (up <= 0) return undefined;
+  // Gira em volta da cabeça do úmero: mantém a glenoide travada no ombro e encosta o ângulo inferior nas costelas.
+  const s = side === 'r' ? 1 : -1;
+  const qCorr = quatMul(quatFromAxisAngle([0, 0, 1], s * up * SCAPULA_HUG.kZ), quatFromAxisAngle([1, 0, 0], -up * SCAPULA_HUG.kX));
+  const rotation = quatMul(trunk.rotation, quatMul(qCorr, qRel));
+  const oId = `upperarm_${side}`;
+  return { t: { position: sh.position, rotation }, o: must(sk.neutralOrigin, oId, 'segmento'), oId, scaleId: id };
+}
+
+function worldOf(sk: EngineSkeleton, pose: Pose, id: string): { t: Transform; o: Vec3; oId: string; scaleId: string } {
   const v = VIRTUAL[id];
-  if (!v) return { t: must(pose.world, id, 'segmento'), o: must(sk.neutralOrigin, id, 'segmento'), scaleId: id };
+  if (!v) {
+    if (id === 'scapula_r' || id === 'scapula_l') {
+      const hug = scapulaHug(sk, pose, id, id === 'scapula_r' ? 'r' : 'l');
+      if (hug) return hug;
+    }
+    return { t: must(pose.world, id, 'segmento'), o: must(sk.neutralOrigin, id, 'segmento'), oId: id, scaleId: id };
+  }
   const a = must(pose.world, v.from, 'segmento'), b = must(pose.world, v.to, 'segmento');
-  return { t: { position: b.position, rotation: quatSlerp(a.rotation, b.rotation, v.f) }, o: must(sk.neutralOrigin, v.to, 'segmento'), scaleId: v.from };
+  return { t: { position: b.position, rotation: quatSlerp(a.rotation, b.rotation, v.f) }, o: must(sk.neutralOrigin, v.to, 'segmento'), oId: v.to, scaleId: v.from };
 }
 
 /**
@@ -44,7 +75,7 @@ export function skinMatrices(sk: EngineSkeleton, pose: Pose, jointIds: readonly 
   jointIds.forEach((id, j) => {
     const w = worldOf(sk, pose, id);
     const t = w.t;
-    const o = opts.bind?.get(id) ?? w.o;
+    const o = opts.bind?.get(w.oId) ?? w.o;
     const [sx, sy, sz] = opts.scale?.(w.scaleId) ?? [1, 1, 1];
     const ex = rotate(t.rotation, [sx, 0, 0]);
     const ey = rotate(t.rotation, [0, sy, 0]);

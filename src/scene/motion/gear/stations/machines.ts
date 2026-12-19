@@ -1020,35 +1020,83 @@ export const chestPress: StationBuilder = ({ frames, kit }, params) => {
 
 export const tbarRow: StationBuilder = ({ frames, kit }, params) => {
   const g = new Group();
-  const chest = blocks(frames).find((e) => e.role === 'back' || e.role === 'bench');
-  if (!chest) return { group: g };
-  const [x, y, z] = chest.center;
-  const upright = chest.size[1] > chest.size[2];
-  const under = upright ? toWorld(chest, [0, 0, -chest.size[2] / 2 - 0.04]) : [x, y - chest.size[1] / 2 - 0.03, z] as Vec3;
-  const pivot: Vec3 = [x, params.pivotY ?? 0.15, params.pivotZ ?? z - 0.92];
-  const support: Vec3 = [under[0], F, under[2] - 0.22];
-  kit.beam(g, under, support, 0.08);
-  kit.beam(g, support, [x, F, pivot[2]], 0.08);
-  tLeg(kit, g, x, pivot[2], pivot[1], 0.35);
-  cross_(kit, g, x, support[2], 0.28);
-  hub(kit, g, pivot, X);
-  const lever = mover(kit, g, 0.07);
-  const crossbar = mover(kit, g, 0.04);
-  const grips = SIDES.map(() => handle(kit, g));
-  const links = SIDES.map(() => mover(kit, g, 0.03));
-  const plate = horn(kit, g);
+  const first = frames[0];
+  const all = blocks(frames);
+  const chest = all.find((e) => e.role === 'back' || e.role === 'bench');
+  const plat = all.find((e) => e.role === 'platform');
+  if (!first || !chest) return { group: g };
+  const [x] = chest.center;
+  const pivot: Vec3 = [x, params.pivotY ?? 0.2, params.pivotZ ?? -0.86];
+  const L_M = params.armLen ?? 1.32;
+  const H_BAR = params.handleRise ?? 0.08;
+  const L_END = params.endLen ?? 1.44;
+  const m0 = lerp(first.grips.r, first.grips.l, 0.5);
+  const theta0 = Math.atan2(m0[1] - pivot[1], m0[2] - pivot[2]) - Math.atan2(H_BAR, L_M);
+  const frontZ = params.frontZ ?? pivot[2] + L_END * Math.cos(theta0) + 0.02;
+  const catchZ = params.catchZ ?? frontZ - 0.08;
+  // Duas colunas laterais fora do canal central (x = ±0.095) para a alavanca passar livremente entre elas.
+  const RAIL_X = 0.095;
+  const baseRearZ = pivot[2];
+  cross_(kit, g, x, catchZ + 0.06, 0.36);
+  cross_(kit, g, x, baseRearZ, 0.34);
+  for (const s of [-1, 1]) {
+    const rx = x + s * RAIL_X;
+    const padTop = toWorld(chest, [s * RAIL_X, chest.size[1] * 0.3, chest.size[2] * 0.5 + 0.025]);
+    const padBot = toWorld(chest, [s * RAIL_X, -chest.size[1] * 0.36, chest.size[2] * 0.5 + 0.025]);
+    kit.beam(g, [rx, F, catchZ + 0.06], [rx, F, baseRearZ], 0.055);
+    // Coluna frontal inclinada e coluna traseira de suporte do estofado.
+    kit.beam(g, [rx, F, catchZ - 0.2], padTop, 0.052);
+    kit.beam(g, [rx, F, baseRearZ + 0.2], padBot, 0.048);
+    // Longarina sob o estofado do peito.
+    kit.beam(g, padTop, padBot, 0.048);
+    // Orelha do pivô traseiro (fora do eixo da alavanca).
+    kit.beam(g, [x + s * 0.05, F, pivot[2]], [x + s * 0.05, pivot[1] + 0.02, pivot[2]], 0.04);
+    if (plat) kit.beam(g, [rx, F, baseRearZ], [rx, plat.center[1] - 0.035, plat.center[2]], 0.045);
+  }
+  // Travessas da estrutura acima e abaixo do curso da alavanca, mantendo o canal central desobstruído.
+  const topCross = toWorld(chest, [0, chest.size[1] * 0.3, chest.size[2] * 0.5 + 0.025]);
+  const botCross = toWorld(chest, [0, -chest.size[1] * 0.36, chest.size[2] * 0.5 + 0.025]);
+  kit.beam(g, [x - RAIL_X, topCross[1], topCross[2]], [x + RAIL_X, topCross[1], topCross[2]], 0.04);
+  kit.beam(g, [x - RAIL_X, botCross[1], botCross[2]], [x + RAIL_X, botCross[1], botCross[2]], 0.04);
+  // Apoio frontal de descanso da alavanca exatamente sob o ponto de repouso (u = 0).
+  const leverY0 = pivot[1] + (catchZ - pivot[2]) * Math.tan(theta0);
+  const bumperY = Math.max(F + 0.06, leverY0 - 0.024 - 0.015);
+  for (const s of [-1, 1]) kit.beam(g, [x + s * 0.065, F, catchZ], [x + s * 0.065, bumperY, catchZ], 0.042);
+  kit.rod(g, [x - 0.088, bumperY, catchZ], [x + 0.088, bumperY, catchZ], 0.016, 'rubber');
+  // Eixo cromado atravessando as orelhas e o cubo da alavanca.
+  hub(kit, g, pivot, X, 0.042, 0.14);
+
+  // Conjunto móvel 100% rígido: todas as peças soldadas num único grupo que só gira em torno do eixo X do pivô.
+  const arm = new Group();
+  arm.position.set(pivot[0], pivot[1], pivot[2]);
+  g.add(arm);
+  kit.beam(arm, [0, 0, 0], [0, 0, L_END], 0.048);
+  kit.beam(arm, [0, 0, L_M], [0, H_BAR, L_M], 0.038);
+  const maxHalf = Math.max(...frames.map((f) => Math.max(Math.abs(f.grips.r[0]), Math.abs(f.grips.l[0])))) + 0.08;
+  kit.rod(arm, [-maxHalf, H_BAR, L_M], [maxHalf, H_BAR, L_M], 0.015, 'steel');
+  for (const s of [-1, 1]) {
+    const gx = Math.max(0.24, maxHalf - 0.08);
+    kit.rod(arm, [s * (gx - 0.075), H_BAR, L_M], [s * (gx + 0.075), H_BAR, L_M], 0.017, 'rubber');
+    const cap = kit.mesh(kit.geo(ball(0.021)), kit.mat('steel'), arm);
+    cap.position.set(s * (gx + 0.075), H_BAR, L_M);
+    const collar = kit.mesh(kit.geo(ball(0.02)), kit.mat('steel'), arm);
+    collar.position.set(s * (gx - 0.075), H_BAR, L_M);
+  }
+  const flange = kit.mesh(kit.geo(rod(0.044, 0.022, 24)), kit.mat('steel'), arm);
+  orient(flange, [0, 0, L_END], [0, 0, 1]);
+  kit.rod(arm, [0, 0, L_END], [0, 0, L_END + 0.075], 0.033, 'steel');
+  kit.rod(arm, [0, 0, L_END], [0, 0, L_END + 0.24], 0.025, 'chrome');
+  const plate = kit.mesh(kit.geo(plateGeometry(0.36, 0.035)), kit.mat('iron'), arm);
+  orient(plate, [0, 0, L_END + 0.09], [0, 0, 1]);
+  kit.rod(arm, [0, 0, L_END + 0.115], [0, 0, L_END + 0.145], 0.034, 'steel');
+
+  const off = Math.atan2(H_BAR, L_M);
   return {
     group: g,
     update(f) {
       const m = lerp(f.grips.r, f.grips.l, 0.5);
-      const end: Vec3 = [m[0], m[1] - 0.08, m[2] + 0.13];
-      lever(pivot, end);
-      crossbar([f.grips.r[0], end[1], end[2]], [f.grips.l[0], end[1], end[2]]);
-      SIDES.forEach((s, i) => {
-        const ends = grips[i]?.(f.grips[s], handAxis(f, s));
-        if (ends) links[i]?.(mount(ends, s), [f.grips[s][0], end[1], end[2]]);
-      });
-      plate(end, [0, 1, 0]);
+      const theta = Math.atan2(m[1] - pivot[1], m[2] - pivot[2]) - off;
+      arm.rotation.x = -theta;
     },
   };
 };
@@ -1063,15 +1111,19 @@ export const highRow: StationBuilder = ({ frames, kit }, params) => {
   const base = chair(kit, g, seat, back);
   const pY = params.pivotY ?? first.grips.r[1] + 0.28;
   const pZ = params.pivotZ ?? first.grips.r[2] + 0.23;
-  const half = Math.abs(first.grips.r[0]) + 0.17;
-  kit.beam(g, [-half, F, pZ], [half, F, pZ], 0.07);
-  kit.beam(g, [base.x, F, base.front], [base.x, F, pZ], 0.08);
+  const half = Math.abs(first.grips.r[0]) + 0.14;
+  // Portal traseiro inclinado (base mais recuada que o topo), travessa no chão e rolo de coxas à frente.
+  const footZ = pZ - 0.24;
+  kit.beam(g, [-half, F, footZ], [half, F, footZ], 0.07);
+  kit.beam(g, [base.x, F, base.front], [base.x, F, footZ], 0.08);
   kit.beam(g, [-half, pY + 0.07, pZ], [half, pY + 0.07, pZ], 0.07);
   const levers = SIDES.map((s) => {
     const p: Vec3 = [sx(s) * half, pY, pZ];
-    tLeg(kit, g, p[0], pZ, pY + 0.07, 0.1);
+    kit.beam(g, [p[0], F, footZ], [p[0], pY + 0.07, pZ], 0.075);
+    kit.beam(g, [p[0], F, footZ - 0.14], [p[0], F, footZ + 0.14], 0.055);
     hub(kit, g, p, X);
     const arm = mover(kit, g, 0.055);
+    const rearArm = mover(kit, g, 0.048);
     const link = mover(kit, g, 0.032);
     const grip = handle(kit, g);
     const plate = horn(kit, g);
@@ -1080,7 +1132,12 @@ export const highRow: StationBuilder = ({ frames, kit }, params) => {
       const end: Vec3 = [p[0], m[1], m[2]];
       arm(p, end);
       link(end, m);
-      plate(lerp(p, end, 0.65), [sx(s), 0, 0]);
+      // Contrapeso/pino de anilhas atrás e acima do pivô (prolongamento oposto ao braço frontal).
+      const dx = p[0] - end[0], dy = p[1] - end[1], dz = p[2] - end[2];
+      const len = Math.hypot(dx, dy, dz) || 1;
+      const tail: Vec3 = [p[0] + (dx / len) * 0.34, p[1] + (dy / len) * 0.34, p[2] + (dz / len) * 0.34];
+      rearArm(p, tail);
+      plate(tail, [sx(s), 0, 0]);
     };
   });
   return { group: g, update: (f) => levers.forEach((lever) => lever(f)) };

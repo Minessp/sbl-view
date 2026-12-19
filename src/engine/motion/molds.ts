@@ -353,6 +353,7 @@ export interface RowParams {
   readonly handle: Handle;
   readonly feet: { readonly point: Vec3; readonly pitch?: Angle };
   readonly hold?: Readonly<Record<string, number>>;
+  readonly tracks?: MotionClip['tracks'];
   readonly blocks?: readonly Equipment[];
   readonly tempo: Tempo;
   readonly view: View;
@@ -370,7 +371,7 @@ export function rowClip(p: RowParams): Base {
       pitch: p.pitch,
     },
     hold: { hip_flex: p.hipFlex, ...(side === 'r' ? LEFT_ARM_RELAXED : {}), ...p.hold },
-    tracks: p.lean ? [{ dof: 'lumbar_flex', keys: p.lean }] : [],
+    tracks: [...(p.lean ? [{ dof: 'lumbar_flex', keys: p.lean }] : []), ...(p.tracks ?? [])],
     reach: [
       {
         limb: 'leg',

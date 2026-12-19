@@ -203,10 +203,14 @@ for (const s of skeleton.segments) {
     joints.push({ id: mirrorId(s.id), parent: s.parent === null ? null : mirrorId(s.parent), origin: [-s.origin[0], s.origin[1], s.origin[2]] });
   }
 }
-// Patela: junta só do skinning (o motor gira entre coxa e canela em volta do joelho, engine/kinematics/skinning.ts).
+// Patela e glúteo: juntas só do skinning (engine/kinematics/skinning.ts).
 for (const side of ['r', 'l']) {
   const knee = joints.find((j) => j.id === `shank_${side}`);
   joints.push({ id: `patella_${side}`, parent: `thigh_${side}`, origin: knee.origin });
+}
+for (const side of ['r', 'l']) {
+  const hip = joints.find((j) => j.id === `thigh_${side}`);
+  joints.push({ id: `glute_${side}`, parent: 'pelvis', origin: hip.origin });
 }
 const J = joints.length;
 const jIndex = new Map(joints.map((j, i) => [j.id, i]));
@@ -899,9 +903,15 @@ function muscleAxis(p, W) {
   const endJoint = (lo, hi) => {
     const acc2 = new Float64Array(J);
     for (let v = 0; v < n; v++) if (t[v] >= lo && t[v] <= hi) for (let j = 0; j < J; j++) acc2[j] += W[v * J + j];
-    // A patela não é segmento do motor: conta como coxa (pontas e caminhos como antes).
+    // Patela e glúteo não são segmentos do motor: voltam às juntas reais para manter pontas e caminhos.
     for (const side of ['r', 'l']) acc2[jIndex.get(`thigh_${side}`)] += acc2[jIndex.get(`patella_${side}`)];
     for (const side of ['r', 'l']) acc2[jIndex.get(`patella_${side}`)] = 0;
+    for (const side of ['r', 'l']) {
+      const g = acc2[jIndex.get(`glute_${side}`)];
+      acc2[jIndex.get('pelvis')] += g * 0.5;
+      acc2[jIndex.get(`thigh_${side}`)] += g * 0.5;
+      acc2[jIndex.get(`glute_${side}`)] = 0;
+    }
     let b = 0;
     for (let j = 1; j < J; j++) if (acc2[j] > acc2[b]) b = j;
     return b;
@@ -956,6 +966,22 @@ function followPatella(p) {
   }
 }
 
+// --- Glúteo: converte a mistura linear pelve↔coxa em junta de meia rotação (evita colapso em flexão alta). ---
+const GLUTES = ['gluteus_maximus', 'gluteus_medius', 'gluteus_minimus'];
+function followGlute(p) {
+  const pel = jIndex.get('pelvis'), th = jIndex.get('thigh_r'), gl = jIndex.get('glute_r');
+  for (let v = 0; v < p.mesh.pos.length / 3; v++) {
+    const b = v * J;
+    const wp = p.W[b + pel], wt = p.W[b + th];
+    const g = 2 * Math.min(wp, wt);
+    if (g > 0) {
+      p.W[b + gl] += g;
+      p.W[b + pel] = wp - g * 0.5;
+      p.W[b + th] = wt - g * 0.5;
+    }
+  }
+}
+
 // --- Costura entre partes vizinhas ---------------------------------------------------------------------
 // Cada músculo segue o esqueleto pelo próprio perfil; dois vizinhos presos a segmentos diferentes (parte clavicular do
 // peitoral na clavícula, esternocostal no tórax) abrem um vão entre si. Perto da costura o vértice leva parte dos pesos
@@ -982,6 +1008,9 @@ const SEAMS = [
   ...cover('trapezius_transverse', ['bones_scapula_r', 'supraspinatus', 'infraspinatus', 'rhomboid_major', 'rhomboid_minor']),
   ...cover('trapezius_ascending', ['bones_scapula_r', 'infraspinatus', 'rhomboid_major']),
   ...cover('latissimus_dorsi', ['bones_scapula_r', 'infraspinatus']),
+  ...pair('gluteus_maximus', 'gluteus_medius'),
+  ...cover('gluteus_maximus', ['bones_pelvis_side', 'bones_pelvis', 'bones_thigh_r', 'gluteus_medius']),
+  ...cover('gluteus_medius', ['bones_pelvis_side', 'bones_thigh_r']),
 ];
 function applySeams() {
   const byId = new Map(parts.map((p) => [p.id, p]));
@@ -1063,6 +1092,7 @@ for (const p of parts) {
 }
 applySeams();
 for (const p of parts) {
+  if (GLUTES.includes(p.id)) followGlute(p);
   if (p.mirror && p.kind !== 'bone') symmetrize(p, p.W, p.kind === 'muscle' || p.kind === 'tendon' ? 0.01 : MIDBAND);
   p.skin = quantize(p.W, p.mesh.pos.length / 3, p.mesh.pos, p.mirror);
 }

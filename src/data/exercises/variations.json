@@ -520,40 +520,6 @@
     }
   },
   {
-    "exercise": "wide_grip_pulldown",
-    "id": "grip_width",
-    "kind": "grip",
-    "label": "Largura da pegada",
-    "options": [
-      {
-        "id": "wide",
-        "base": true,
-        "label": "Aberta",
-        "patches": []
-      },
-      {
-        "id": "medium",
-        "label": "Média",
-        "patches": [
-          {
-            "path": "params.halfWidth",
-            "op": "set",
-            "value": 0.365
-          }
-        ]
-      }
-    ],
-    "text": "Ao estreitar a pegada, os cotovelos passam mais próximos do tronco.",
-    "evidence": {
-      "source": [
-        {
-          "refId": "sbl_reasoning"
-        }
-      ],
-      "confidence": "especulativo"
-    }
-  },
-  {
     "exercise": "wide_grip_cable_row",
     "id": "grip_width",
     "kind": "grip",

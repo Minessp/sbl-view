@@ -6,8 +6,10 @@
  * Montado uma vez por clipe; cada quadro só move as peças. Medidas de catálogo (barra de 2,2 m, anilha de 45 cm).
  */
 import { BoxGeometry, type BufferGeometry, type Camera, CylinderGeometry, Group, Matrix4, TorusGeometry, type Material, Mesh, MeshBasicMaterial, type Object3D, Quaternion, SRGBColorSpace, Vector3, type WebGLRenderer } from 'three';
+import { skeletonDef } from '@/data';
+import { jointPosition, pointToWorld } from '@/engine/kinematics/fk';
 import type { MotionFrame, ResolvedEquipment } from '@/engine/motion/evaluate';
-import type { Vec3 } from '@/engine/math/vec';
+import { cross, sub, type Vec3 } from '@/engine/math/vec';
 import { palette } from '../body/rig';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GearKit, orient, stretch } from './gear/kit';
@@ -494,11 +496,11 @@ export class EquipmentView {
       else this.crossTop = t;
     }
     const maxLift = Math.max(0.5, guideTop - stackTop - 0.12);
-    this.updaters.push((r, i) => {
+    this.updaters.push((r, i, f) => {
       if (r.kind !== 'cable' || i !== index) return;
       const lift = Math.min(maxLift, Math.max(0, cableLength(r) - Lmin));
       stack.lift(lift);
-      const knot = link(handle.update(r), P);
+      const knot = link(handle.update(r, f), P);
       // Roda no plano que o cabo faz com a vertical, tangente ao cabo que sobe pela coluna.
       tA.set(knot[0] - P[0], knot[1] - P[1], knot[2] - P[2]).normalize();
       tB.set(tA.z, 0, -tA.x);
@@ -543,7 +545,7 @@ export class EquipmentView {
     };
   }
 
-  private buildHandle(kind: Extract<ResolvedEquipment, { kind: 'cable' }>['handle'], index: number): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>) => Vec3 } {
+  private buildHandle(kind: Extract<ResolvedEquipment, { kind: 'cable' }>['handle'], index: number): { update: (r: Extract<ResolvedEquipment, { kind: 'cable' }>, f: MotionFrame) => Vec3 } {
     const chrome = this.mat('chrome');
     const rubber = this.mat('rubber');
     if (kind === 'bar') {
@@ -562,14 +564,14 @@ export class EquipmentView {
           const p = (k: number): Vec3 => [mid[0] + a[0] * k, mid[1] + a[1] * k, mid[2] + a[2] * k];
           stretch(bar, p(-half), p(half), 0.012);
           grips.forEach((m, i) => orient(m, i === 0 ? g0 : g1, a));
-          // Pontas dobradas da barra larga (puxada).
+          // Pontas dobradas da barra larga apontam no sentido oposto ao cabo (para baixo na puxada, para o tronco na remada).
           tA.set(r.pulley[0] - mid[0], r.pulley[1] - mid[1], r.pulley[2] - mid[2]).normalize();
           ends.forEach((m, i) => {
             const s = i === 0 ? -1 : 1;
             const e0 = p(s * half);
             const wide = half > 0.4;
             m.visible = wide;
-            if (wide) stretch(m, e0, [e0[0] + a[0] * s * 0.06 + tA.x * 0.06, e0[1] + a[1] * s * 0.06 + tA.y * 0.06, e0[2] + a[2] * s * 0.06 + tA.z * 0.06], 0.012);
+            if (wide) stretch(m, e0, [e0[0] + a[0] * s * 0.06 - tA.x * 0.06, e0[1] + a[1] * s * 0.06 - tA.y * 0.06, e0[2] + a[2] * s * 0.06 - tA.z * 0.06], 0.012);
           });
           const knot: Vec3 = [mid[0] + tA.x * 0.03, mid[1] + tA.y * 0.03, mid[2] + tA.z * 0.03];
           ring.position.set(knot[0], knot[1], knot[2]);
@@ -604,27 +606,69 @@ export class EquipmentView {
       };
     }
     if (kind === 'v' || kind === 'parallel') {
-      const arms = [this.tube('chrome'), this.tube('chrome')];
-      const grips = [this.mesh(this.geo(rod(0.016, 0.1, 18)), rubber), this.mesh(this.geo(rod(0.016, 0.1, 18)), rubber)];
+      const grips = [this.mesh(this.geo(rod(0.016, 0.13, 18)), rubber), this.mesh(this.geo(rod(0.016, 0.13, 18)), rubber)];
+      const arms = kind === 'parallel' ? [0, 1, 2, 3].map(() => this.tube('chrome')) : [this.tube('chrome'), this.tube('chrome')];
+      const caps = kind === 'parallel' ? [0, 1, 2, 3].map(() => this.mesh(this.geo(ball(0.018)), chrome)) : [];
+      const ring = kind === 'parallel' ? this.mesh(this.geo(ball(0.015)), chrome) : null;
       return {
-        update: (r) => {
+        update: (r, f) => {
           const [g0, g1] = [r.grips[0] ?? r.pulley, r.grips[1] ?? r.grips[0] ?? r.pulley];
           const mid: Vec3 = [(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2, (g0[2] + g1[2]) / 2];
           tA.set(r.pulley[0] - mid[0], r.pulley[1] - mid[1], r.pulley[2] - mid[2]).normalize();
-          const knot: Vec3 = [mid[0] + tA.x * 0.09, mid[1] + tA.y * 0.09, mid[2] + tA.z * 0.09];
+          const knot: Vec3 = [mid[0] + tA.x * (kind === 'parallel' ? 0.15 : 0.09), mid[1] + tA.y * (kind === 'parallel' ? 0.15 : 0.09), mid[2] + tA.z * (kind === 'parallel' ? 0.15 : 0.09)];
           if (kind === 'parallel') {
-            const through = r.through[0] ?? [0, 0, 1];
-            tB.set(...r.axis);
-            tC.set(...through).addScaledVector(tB, -tB.dot(tC));
-            if (tC.lengthSq() < 1e-6) tC.crossVectors(tB, tA);
-            tB.copy(tC.normalize());
+            // Eixo de referência perpendicular à linha entre as mãos e ao cabo; depois acompanha a torção real das mãos.
+            tB.set(...r.axis).cross(tA);
+            if (tB.lengthSq() < 1e-6) tB.set(0, 0, 1);
+            else tB.normalize();
+            const handDef = skeletonDef.hand;
+            const sideThrough = (s: 'r' | 'l'): Vec3 | null => {
+              const seg = `hand_${s}`;
+              if (!handDef || !f.pose.world.has(seg)) return null;
+              const w = jointPosition(f.pose, seg);
+              const fg = sub(pointToWorld(f.pose, seg, handDef.axis), w);
+              const pm = sub(pointToWorld(f.pose, seg, handDef.palm), w);
+              const th = cross(fg, pm);
+              const l = Math.hypot(...th);
+              return l > 1e-6 ? [th[0] / l, th[1] / l, th[2] / l] : null;
+            };
+            const tr = sideThrough('r');
+            const tl = sideThrough('l');
+            if (tr) {
+              tC.set(tr[0], tr[1], tr[2]);
+              if (tl) {
+                const s = tC.x * tl[0] + tC.y * tl[1] + tC.z * tl[2] >= 0 ? 1 : -1;
+                tC.set((tC.x + tl[0] * s) * 0.5, (tC.y + tl[1] * s) * 0.5, (tC.z + tl[2] * s) * 0.5);
+              }
+              const axL = Math.hypot(...r.axis);
+              if (axL > 1e-4) {
+                const axX = r.axis[0] / axL, axY = r.axis[1] / axL, axZ = r.axis[2] / axL;
+                const d = tC.x * axX + tC.y * axY + tC.z * axZ;
+                tC.set(tC.x - axX * d, tC.y - axY * d, tC.z - axZ * d);
+              }
+              if (tC.lengthSq() > 1e-4) {
+                tC.normalize();
+                if (tC.dot(tB) < 0) tC.negate();
+                tB.copy(tC);
+              }
+            }
+            const axis: Vec3 = [tB.x, tB.y, tB.z];
+            [g0, g1].forEach((g, i) => {
+              orient(grips[i] as Mesh, g, axis);
+              for (let j = 0; j < 2; j++) {
+                const s = j === 0 ? -1 : 1;
+                const end: Vec3 = [g[0] + tB.x * s * 0.072, g[1] + tB.y * s * 0.072, g[2] + tB.z * s * 0.072];
+                stretch(arms[i * 2 + j] as Mesh, knot, end, 0.01);
+                caps[i * 2 + j]?.position.set(end[0], end[1], end[2]);
+              }
+            });
+            ring?.position.set(knot[0], knot[1], knot[2]);
+          } else {
+            [g0, g1].forEach((g, i) => {
+              stretch(arms[i] as Mesh, knot, g, 0.011);
+              orient(grips[i] as Mesh, g, [g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]]);
+            });
           }
-          [g0, g1].forEach((g, i) => {
-            const axis: Vec3 = kind === 'parallel' ? [tB.x, tB.y, tB.z] : [g[0] - knot[0], g[1] - knot[1], g[2] - knot[2]];
-            const end: Vec3 = kind === 'parallel' ? [g[0] + tB.x * 0.05, g[1] + tB.y * 0.05, g[2] + tB.z * 0.05] : g;
-            stretch(arms[i] as Mesh, knot, end, 0.011);
-            orient(grips[i] as Mesh, g, axis);
-          });
           return knot;
         },
       };
